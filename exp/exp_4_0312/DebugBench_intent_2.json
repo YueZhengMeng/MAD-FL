@@ -1,0 +1,818 @@
+[
+    {
+        "id": 5,
+        "intentOfThisCode": "The code is intended to compute, for each node in a directed acyclic graph (DAG), the list of all its ancestors—defined as nodes that can reach it via a directed path—and return these ancestor lists with elements sorted in ascending order. To achieve this, the algorithm constructs an adjacency list representing outgoing edges from each node, then performs a depth-first search (DFS) starting from each node i, propagating i as an ancestor to all nodes reachable from it (excluding itself). During each DFS traversal, when a node is visited, the starting node of the DFS is added to the ancestor list of the current node if they are different. The expected output is a list of lists, where each sublist contains the ancestors of the corresponding node in sorted order, though the current implementation fails to sort the results and incorrectly reuses the visited array across DFS calls, leading to incorrect behavior."
+    },
+    {
+        "id": 6,
+        "intentOfThisCode": "The program is intended to compute, for each node in a directed acyclic graph (DAG), the list of its ancestors — that is, all nodes that can reach it via a directed path. To achieve this, the code constructs an adjacency list representation of the graph from the given edges. Then, for each node, it performs a depth-first search (DFS) starting from that node to explore all reachable descendant nodes. During the traversal, the starting node is recorded as an ancestor of every visited descendant node (except itself). The results are collected in a list of lists, where each sublist corresponds to a node and should contain its ancestors in ascending order. However, due to bugs — specifically, the incorrect decrement of the ancestor identifier during recursion and the lack of sorting before return — the output may be incorrect."
+    },
+    {
+        "id": 9,
+        "intentOfThisCode": "To rotate the given array nums to the right by k steps, where each element is moved k positions forward with wrap-around, and the rotated result is stored back into the original array."
+    },
+    {
+        "id": 11,
+        "intentOfThisCode": "The code intends to solve the problem of finding the maximum number of cells that can be visited in a matrix by starting from any cell and moving only to cells in the same row or column with strictly greater values. It processes all cells in increasing order of their values using a priority queue, and for each cell, computes the longest increasing path ending at that cell by leveraging dynamic programming state stored per row and column. The state includes the highest and second-highest values encountered so far in each row and column, along with the corresponding maximum path lengths, to correctly handle transitions when values are equal and ensure strict increase. The algorithm updates these states as it processes each cell and tracks the overall maximum path length observed."
+    },
+    {
+        "id": 18,
+        "intentOfThisCode": "To reverse the node values at each odd level (where the root is at level 0) of a perfect binary tree by performing a level-order traversal (BFS), collecting nodes at odd levels using a toggle flag, and then in-place reversing the values of the collected nodes by swapping symmetrically around the center of the level."
+    },
+    {
+        "id": 21,
+        "intentOfThisCode": "To solve the 'Shortest Path to Get All Keys' problem by performing a breadth-first search (BFS) over a state space defined by the agent's position and the set of keys collected, represented as a bitmask. The algorithm aims to compute the minimum number of moves required to collect all keys in the grid, starting from the '@' symbol, while respecting movement constraints imposed by walls ('#') and locks (uppercase letters), which can only be traversed if their corresponding lowercase key has been collected. The solution tracks visited states using a 3D array to prevent revisiting the same cell with the same set of keys, and returns the shortest distance when all keys are acquired (i.e., when the current key state equals the full key mask), or -1 if it is impossible to collect all keys."
+    },
+    {
+        "id": 25,
+        "intentOfThisCode": "To find the longest common prefix among an array of strings by sorting the array lexicographically and then comparing the characters of the first and last strings in the sorted array, leveraging the fact that the common prefix of the entire array is the same as the common prefix of the lexicographically smallest and largest strings, and returning this prefix (or an empty string if there is none)."
+    },
+    {
+        "id": 26,
+        "intentOfThisCode": "To find the longest common prefix among an array of strings by sorting the array lexicographically and then comparing the characters of the first and last strings in the sorted array, leveraging the fact that the common prefix of all strings is equivalent to the common prefix of the lexicographically smallest and largest strings, accumulating matching characters until a mismatch is found or the end of the first string is reached."
+    },
+    {
+        "id": 31,
+        "intentOfThisCode": "The program is intended to compute the number of distinct ways to tile a 2 x n board using 2 x 1 dominoes and L-shaped trominoes, allowing rotations, with the result returned modulo 10^9 + 7. It aims to solve this combinatorial tiling problem using dynamic programming with memoization, leveraging recurrence relations and base cases consistent with the known structure of the domino and tromino tiling problem, despite containing implementation errors such as incorrect array indexing and an inaccurate recurrence relation."
+    },
+    {
+        "id": 45,
+        "intentOfThisCode": "To find the length of the longest substring between two equal characters in a given string, excluding the two equal characters. If no such substring exists (i.e., no character appears more than once), return -1. The code aims to track the first occurrence of each character using a HashMap and, upon encountering a repeated character, calculate the distance between the current and first occurrence (with an incorrect formula due to a bug adding 1 instead of subtracting 1), updating the maximum length accordingly."
+    },
+    {
+        "id": 54,
+        "intentOfThisCode": "The program is intended to group anagrams from a given list of strings by using the sorted version of each string as a canonical key. Strings that are anagrams of each other will have the same sorted form, and thus be grouped together in the same sublist within the output. The code aims to return a list of these grouped anagram lists, where each sublist contains the original unsorted strings that are anagrams of one another."
+    },
+    {
+        "id": 55,
+        "intentOfThisCode": "The code is intended to add two non-negative integers represented as singly-linked lists in reverse order, where each node contains a single digit, and return the sum as a new linked list also in reverse order. It performs digit-by-digit addition starting from the least significant digit, handles carry propagation, processes nodes when one list is longer than the other, and aims to include any final carry in the result."
+    },
+    {
+        "id": 59,
+        "intentOfThisCode": "The code is intended to calculate the total amount of money Hercy will have deposited in the Leetcode bank after n days, following a specific saving pattern: starting with $1 on the first Monday, increasing the daily deposit by $1 each day for the rest of the week, and on each subsequent Monday, depositing $1 more than the previous Monday. The implementation attempts to simulate this process day by day, using a list to store daily deposits and adjusting the current deposit amount at the start of each new week based on historical values, although the logic for resetting the deposit amount on Mondays contains an error."
+    },
+    {
+        "id": 61,
+        "intentOfThisCode": "The code is intended to search for a node with a given value in a binary search tree (BST). It recursively traverses the tree: if the current node's value matches the target value, it returns that node (and by extension the subtree rooted at it); if the target is less than the current node's value, it searches the left subtree; otherwise, it searches the right subtree. If the value is not found, it returns null."
+    },
+    {
+        "id": 65,
+        "intentOfThisCode": "To compute the bitwise AND of all integers in the inclusive range [left, right] by recursively identifying and preserving the common most significant bits of the binary representations of left and right, while eliminating differing higher-order bits that would result in a zero contribution to the final AND result."
+    },
+    {
+        "id": 74,
+        "intentOfThisCode": "The program is intended to convert a given integer (within the range 1–3999) into its equivalent Roman numeral representation as a string by decomposing the number into thousands, hundreds, tens, and ones digits, then mapping each digit to its corresponding Roman numeral substring using pre-defined arrays for each decimal place."
+    },
+    {
+        "id": 75,
+        "intentOfThisCode": "The program is intended to compute the number of permutations of the integers from 1 to n such that all prime numbers are placed at prime indices (1-indexed), where the result is returned modulo 10^9 + 7. This is achieved by counting the number of primes up to n, then computing the product of the factorial of the prime count and the factorial of the non-prime count, which corresponds to the number of ways to arrange the primes in prime indices and non-primes in the remaining indices."
+    },
+    {
+        "id": 81,
+        "intentOfThisCode": "The intended purpose of the code is to solve the 'Loud and Rich' problem: for each person x, find the person y with the smallest quietness value (i.e., the least quiet) among all individuals who have at least as much money as x, including x themselves. The solution attempts to achieve this by constructing a directed graph from the richer array where an edge from ai to bi indicates ai is richer than bi, then processing individuals in increasing order of quietness using a priority queue. For each unvisited node processed in this order, a depth-first search (DFS) is initiated to assign that node as the answer to all reachable descendants (poorer individuals), ensuring that the quietest qualifying individual is assigned first due to the processing order. The use of the ans array initialized to -1, the map for adjacency representation, and the pair class for tracking quietness values all align with this strategy, despite errors in implementation such as incorrect loop bounds and a flawed comparator."
+    },
+    {
+        "id": 93,
+        "intentOfThisCode": "The intended purpose of the code is to count the number of contiguous subarrays in the given array for which the XOR of all elements is zero, using a prefix XOR and hash map frequency counting technique. This approach is based on the mathematical property that a subarray from index i to j has a XOR of zero if the prefix XOR at i-1 is equal to the prefix XOR at j, allowing the use of a running XOR and a map to track how many times each prefix XOR value has occurred. The code aims to leverage this method to identify such subarrays efficiently."
+    },
+    {
+        "id": 97,
+        "intentOfThisCode": "To return the lexicographically largest string that can be obtained by swapping consecutive special substrings of a given special binary string, by recursively decomposing the string into primitive special substrings, transforming each inner segment into its lexicographically largest form, and sorting the top-level components in descending order before concatenation."
+    },
+    {
+        "id": 99,
+        "intentOfThisCode": "The code is intended to implement a last-in-first-out (LIFO) stack using a single queue, where the push operation rearranges the queue elements through rotation so that the most recently added element is at the front, enabling pop and top operations to access the stack's top element efficiently. The implementation aims to support all standard stack operations—push, pop, top, and empty—using only queue operations, with the rotation technique ensuring LIFO semantics despite using a FIFO structure internally."
+    },
+    {
+        "id": 100,
+        "intentOfThisCode": "To implement a last-in-first-out (LIFO) stack using a single queue, supporting the standard stack operations—push (implemented as 'add'), pop, top, and empty—by maintaining the most recently added element at the front of the queue through rotation during insertion."
+    },
+    {
+        "id": 101,
+        "intentOfThisCode": "To compute the number of combinations (order does not matter) that sum to the given amount using an infinite number of each coin denomination, implementing a dynamic programming solution for the classic 'Coin Change 2' problem."
+    },
+    {
+        "id": 122,
+        "intentOfThisCode": "To compute, for each index i, the length of the longest non-decreasing subsequence that ends at position i in the input array, by maintaining a list of the smallest tail values of increasing subsequences and using binary search to efficiently determine the insertion point for each element."
+    },
+    {
+        "id": 123,
+        "intentOfThisCode": "The code is intended to compute, for each index i in the input array obstacles, the length of the longest non-decreasing subsequence (where each element is greater than or equal to the previous one) that ends at position i. It uses a binary search-based approach with a dynamic 'lis' array to maintain the smallest tail values of increasing subsequences of various lengths, and for each element, determines the position where it can extend or replace a subsequence tail using upper_bound, then records the corresponding subsequence length (intended to be idx + 1) into the answer array."
+    },
+    {
+        "id": 133,
+        "intentOfThisCode": "The code is intended to sort a singly linked list in non-decreasing (ascending) order by extracting the values of the nodes into a vector, sorting the vector using standard comparison-based sorting, and then assigning the sorted values back to the original linked list nodes in order."
+    },
+    {
+        "id": 135,
+        "intentOfThisCode": "The code is intended to compute the number of distinct ways to climb a staircase of n steps, where each move allows climbing either 1 or 2 steps, using a top-down dynamic programming (memoization) approach based on the recurrence relation f(n) = f(n-1) + f(n-2), which corresponds to the (n+1)-th Fibonacci number."
+    },
+    {
+        "id": 137,
+        "intentOfThisCode": "The code is intended to validate whether a given string represents a valid number according to the rules of numeric literals, including integers, decimal numbers, and scientific notation. It processes optional leading whitespace, an optional sign (+ or -), and then attempts to parse either an integer or a decimal number (with at least one digit before or after a decimal point). Optionally, if such a number is present, it handles an exponent part introduced by 'e' or 'E', which must be followed by an integer (with optional sign and at least one digit). The function aims to skip trailing whitespace and return true only if the entire string is consumed and at least one digit was encountered during parsing, aligning with the problem's definition of a valid number despite containing implementation bugs."
+    },
+    {
+        "id": 138,
+        "intentOfThisCode": "The program is intended to determine whether a given string s represents a valid number according to the specified rules: it should consist of an optional sign, followed by a decimal number or integer (with at least one digit, either before or after a decimal point, or both), optionally followed by an 'e' or 'E' and an integer (with optional sign and at least one digit), with optional leading and trailing whitespace allowed. The function aims to return true if the entire string conforms to this pattern and false otherwise, ensuring that all non-whitespace characters form a valid numeric representation as defined."
+    },
+    {
+        "id": 145,
+        "intentOfThisCode": "To compute an array where each element at index i is the product of all elements of the input array except the element at i, without using division and in O(n) time, by utilizing prefix and suffix product arrays to store cumulative products from the start and end of the array respectively, and then multiplying corresponding prefix and suffix values to form the final result."
+    },
+    {
+        "id": 158,
+        "intentOfThisCode": "To find and return the first palindromic string in the given array of strings. A palindromic string reads the same forward and backward. If no such string exists, return an empty string."
+    },
+    {
+        "id": 168,
+        "intentOfThisCode": "The code is intended to solve the classic 'Perfect Squares' problem: given a positive integer n, compute the minimum number of perfect-square numbers (such as 1, 4, 9, ...) that sum to n. It employs a dynamic programming approach with memoization, generating all perfect squares up to n and recursively exploring combinations of these squares to minimize their count, treating the problem similarly to an unbounded knapsack or minimum coin change variant where each square can be used multiple times."
+    },
+    {
+        "id": 169,
+        "intentOfThisCode": "The program is intended to compute the minimum number of perfect-square numbers that sum to a given integer n. It achieves this by generating all perfect squares up to n and applying a dynamic programming approach with memoization in a recursive helper function, which explores both including and excluding each square (with reuse allowed) to find the least count that sums to n, treating the problem similarly to an unbounded knapsack or minimum coin change variant using perfect squares as the available values."
+    },
+    {
+        "id": 173,
+        "intentOfThisCode": "The program is intended to implement the 'Get Lucky' operation: convert each character of the input string into its alphabetical index (a→1, b→2, …, z→26), concatenate those indices to form a large integer, then repeatedly replace the integer by the sum of its decimal digits exactly k times, finally returning the resulting integer. The initial digit sum is computed by aggregating the digit sums of each individual letter's position (which is equivalent to the digit sum of the concatenated number), and then the digit-sum transformation is applied up to k-1 additional times using the helper function, with early termination when the result becomes a single digit."
+    },
+    {
+        "id": 178,
+        "intentOfThisCode": "To compute the minimum and maximum number of moves required to make all stones occupy consecutive integer positions, following the rule that a move consists of picking an endpoint stone (smallest or largest position) and moving it to an unoccupied position such that it is no longer an endpoint stone, until no more moves can be made (i.e., the stones form a contiguous block). The solution aims to return an array where the first element is the minimum number of moves needed and the second element is the maximum number of moves possible."
+    },
+    {
+        "id": 181,
+        "intentOfThisCode": "To compute the maximum difference between two successive elements in the sorted form of the input array, returning 0 if the array contains fewer than two elements, by first sorting the array using a frequency map (countsort approach) and then iterating through the sorted elements to find the largest adjacent difference."
+    },
+    {
+        "id": 189,
+        "intentOfThisCode": "Count the number of points from the given list that lie inside each circle defined by the queries, including points on the border, by checking if the Euclidean distance condition (x2 - x1)² + (y2 - y1)² ≤ r² is satisfied, despite incorrectly using Manhattan distance in the implementation."
+    },
+    {
+        "id": 191,
+        "intentOfThisCode": "To sort the input array of integers in ascending order using the merge sort algorithm, achieving O(n log n) time complexity and O(n) space complexity without using any built-in sorting functions."
+    },
+    {
+        "id": 192,
+        "intentOfThisCode": "To sort the array using a counting sort algorithm by counting the frequency of each integer in the input array, then reconstructing the sorted array by iterating from the minimum to the maximum value and repeating each integer according to its frequency, with the use of Counter for frequency counting and chain for flattening the repeated elements into a single sorted list."
+    },
+    {
+        "id": 193,
+        "intentOfThisCode": "To sort the given list of integers in ascending order using a counting sort approach by first counting the frequency of each integer with a Counter, then reconstructing the sorted array by iterating from the minimum to maximum value in the range and repeating each integer according to its frequency, despite a bug where `ctr[i+1]` is incorrectly used instead of `ctr[i]`."
+    },
+    {
+        "id": 194,
+        "intentOfThisCode": "To sort the input list of integers in ascending order using a custom O(n log n) time complexity sorting algorithm with minimal space overhead, as required by the problem constraints, by implementing an in-place sorting method that does not rely on built-in functions."
+    },
+    {
+        "id": 195,
+        "intentOfThisCode": "To sort the input list of integers in ascending order and return the sorted list."
+    },
+    {
+        "id": 196,
+        "intentOfThisCode": "To sort the input list of integers in ascending order and return the fully sorted array."
+    },
+    {
+        "id": 197,
+        "intentOfThisCode": "To compute the maximum profit from buying and selling a stock with a transaction fee using a dynamic programming approach that maintains two states: the maximum profit when holding a stock (buy) and the maximum profit when not holding a stock (sell). The algorithm iterates through the prices, updating these states based on whether buying or selling at the current price yields higher profit, while accounting for the fee on each sale. The intended logic follows the standard solution for the 'Best Time to Buy and Sell Stock with Transaction Fee' problem (LeetCode 714), where each transaction incurs a fixed fee, and only one stock may be held at a time."
+    },
+    {
+        "id": 202,
+        "intentOfThisCode": "The intended purpose of the code is to find the index of any peak element in a 0-indexed integer array using a binary search approach, where a peak element is defined as one that is strictly greater than its neighbors, with boundary elements considered valid peaks if they are greater than their single adjacent element, and the algorithm aims to achieve O(log n) time complexity by narrowing the search space based on comparisons with neighboring elements."
+    },
+    {
+        "id": 204,
+        "intentOfThisCode": "The code aims to calculate the minimum number of swaps required to transform a given even-length string with an equal number of '[' and ']' characters into a balanced bracket sequence. It does so by simulating a greedy traversal that counts unmatched opening brackets, incrementing a counter for each '[' and decrementing it only when a closing ']' can match an existing unmatched '['. The final result is intended to be derived from the remaining count of unmatched opening brackets, using a formula that should return half of this count rounded up, though the implementation contains an off-by-one error in the formula by using (size+2)/2 instead of the correct (size+1)/2."
+    },
+    {
+        "id": 214,
+        "intentOfThisCode": "The code is intended to implement a binary search algorithm on a sorted array of distinct integers to find the index of a given target value. If the target is found, it returns the index; otherwise, it returns the index where the target would be inserted to maintain the sorted order, with an expected time complexity of O(log n)."
+    },
+    {
+        "id": 216,
+        "intentOfThisCode": "To find the index where a target value should be inserted in a sorted array of distinct integers such that the array remains sorted after insertion; if the target is already present, return its current index, otherwise return the position where it would be inserted to maintain order. The approach involves converting the array into a list, inserting the target, sorting the list, and then determining the index of the target in this sorted list as the desired result."
+    },
+    {
+        "id": 217,
+        "intentOfThisCode": "The code is intended to solve the 'Search Insert Position' problem by determining the index at which a target value should be inserted into a sorted array of distinct integers to maintain its sorted order. This is attempted by transferring the array elements into a list, adding the target value, sorting the combined list, and then returning the index of the target in the sorted list—effectively identifying the correct insertion or match position, albeit with incorrect initialization and inefficient O(n log n) complexity instead of the required O(log n)."
+    },
+    {
+        "id": 220,
+        "intentOfThisCode": "Given a list of digits representing a non-negative integer without leading zeros, the code aims to add one to the integer and return the resulting list of digits. It is intended to handle incrementing the least significant digit, propagate any carry from right to left, and manage cases where an additional digit is needed due to overflow (e.g., 9 becoming 10 or 99 becoming 100), despite containing implementation errors such as accessing an invalid array index."
+    },
+    {
+        "id": 221,
+        "intentOfThisCode": "To increment the large integer represented by the input array of digits by one, handling carry propagation appropriately from the least significant digit to the most significant digit, and return the resulting array of digits, including handling cases where an additional digit is required due to overflow."
+    },
+    {
+        "id": 222,
+        "intentOfThisCode": "The intended purpose of the code is to increment a large integer represented as an array of digits by one and return the resulting number as a new array of digits, where the digits are in the same left-to-right order from most significant to least significant."
+    },
+    {
+        "id": 224,
+        "intentOfThisCode": "To find the length of the longest strictly increasing subsequence in the given integer array using a dynamic programming approach, where each element in the dp array is intended to store the length of the longest increasing subsequence ending at that index, by iteratively comparing each element with all previous elements and updating the maximum length accordingly."
+    },
+    {
+        "id": 225,
+        "intentOfThisCode": "To compute the length of the longest strictly increasing subsequence in the given integer array using a dynamic programming approach where dp[i] represents the length of the longest increasing subsequence ending at index i, by iterating over all previous elements to update dp values and tracking the maximum length encountered."
+    },
+    {
+        "id": 243,
+        "intentOfThisCode": "The code is intended to solve the 'Hand of Straights' problem (LeetCode 846), determining whether a given array of integers can be partitioned into groups of exactly k consecutive numbers. It uses a greedy algorithm that repeatedly selects the smallest available number and attempts to form a consecutive sequence of length k by checking for the presence and sufficient frequency of subsequent numbers in a sorted frequency map."
+    },
+    {
+        "id": 245,
+        "intentOfThisCode": "To determine whether it is possible to divide an array of integers into sets of k consecutive numbers by sorting the array, checking divisibility of the array size by k, using a frequency map to track counts of each number, and greedily forming consecutive sequences of length k starting from the smallest available number."
+    },
+    {
+        "id": 248,
+        "intentOfThisCode": "To compute and update the board to the next state in Conway's Game of Life, where each cell's next state is determined by its current state and the number of live neighbors according to the standard rules: live cells with fewer than two or more than three live neighbors die; live cells with two or three live neighbors survive; dead cells with exactly three live neighbors become alive. The implementation intends to use a copy of the original board to preserve the current state while applying simultaneous updates to the next state in-place."
+    },
+    {
+        "id": 258,
+        "intentOfThisCode": "The code is intended to compute the minimum number of moves required for a snake, represented as two adjacent cells starting in a horizontal orientation at (0,0) and (0,1), to reach the target position in an n×n grid where the snake must end horizontally at (n-1, n-2) and (n-1, n-1). The snake can move right or down if the destination cells are empty, or rotate clockwise from horizontal to vertical (if the two cells below are empty) or counterclockwise from vertical to horizontal (if the two cells to the right are empty). The solution employs depth-first search with memoization (top-down dynamic programming), maintaining separate memoization tables for horizontal (hmemo) and vertical (vmemo) states, each indexed by the top-left (for horizontal) or top (for vertical) cell coordinate (r, c). The algorithm returns the minimum number of moves if the target is reachable, otherwise -1."
+    },
+    {
+        "id": 263,
+        "intentOfThisCode": "The code is intended to compute the minimum number of arrow modifications (each costing 1) required to create at least one valid path from the top-left cell (0, 0) to the bottom-right cell (m-1, n-1) in an m x n grid, where each cell contains a directional sign (1: right, 2: left, 3: down, 4: up). It uses a 0-1 BFS approach with a deque to find the shortest path in terms of modification cost, treating movement along the current cell's indicated direction as cost 0 and movement in any other direction as cost 1, which corresponds to changing the sign. The algorithm updates distances using a priority based on edge weights and leverages deque properties to maintain optimal traversal order, aiming to minimize the total number of changes needed to establish a valid path following the grid's signs."
+    },
+    {
+        "id": 279,
+        "intentOfThisCode": "The program is intended to solve the 'Find All Numbers Disappeared in an Array' problem by performing an in-place cyclic sort to place each number v at index v-1, then identifying and returning all integers in the range [1, n] that do not appear in the array by checking for indices where nums[i] != i+1 after rearrangement."
+    },
+    {
+        "id": 280,
+        "intentOfThisCode": "The code is intended to solve the 'Find All Numbers Disappeared in an Array' problem by using an in-place cyclic sort algorithm to rearrange the input array such that each number nums[i] is placed at index nums[i]-1. After sorting, the algorithm identifies indices where nums[i] != i+1, indicating that the number i+1 is missing from the array, and collects these missing numbers into a result vector to be returned."
+    },
+    {
+        "id": 288,
+        "intentOfThisCode": "To find the smallest positive integer that cannot be expressed as the bitwise OR of any subsequence of the input array, by leveraging the insight that such a number must be the smallest power of two not present in the array, since any expressible value can be formed by OR-ing elements and powers of two are the minimal building blocks in bitwise operations."
+    },
+    {
+        "id": 291,
+        "intentOfThisCode": "Given an array of integers, for each element at index i, compute the sum of absolute differences between its index and the indices of all other elements in the array that have the same value as arr[i]. The implementation intends to use a two-pass approach with prefix sums: first aggregating total frequency and total index sum for each distinct value, then using running counts and sums during a second pass to compute, in linear time, the left and right contributions to the total distance sum for each occurrence based on its position relative to others with the same value."
+    },
+    {
+        "id": 292,
+        "intentOfThisCode": "Given an array arr, for each index i, compute the sum of absolute differences between i and all other indices j where arr[j] equals arr[i]. The code aims to return an array intervals of length n, where intervals[i] is the total sum of |i - j| for every j such that arr[j] = arr[i] and j ≠ i."
+    },
+    {
+        "id": 293,
+        "intentOfThisCode": "To count the number of 2x2 blocks in an m x n grid that contain exactly i black cells for i = 0, 1, 2, 3, 4, given a list of black cell coordinates. The code attempts to achieve this by iterating over each black cell, identifying all 2x2 blocks that include the cell, and ensuring each block is counted only once using a set to track processed cells. For each valid and unprocessed block, it counts how many of its four cells are black by checking against a precomputed set of black coordinates, then updates the corresponding count in the result array. Finally, the count of blocks with zero black cells is computed by subtracting the sum of blocks with 1–4 black cells from the total number of possible 2x2 blocks, which is (m-1)*(n-1)."
+    },
+    {
+        "id": 299,
+        "intentOfThisCode": "To count the number of 4-directional walks from the starting cell (1) to the ending cell (2) in a grid that visit every non-obstacle cell (0) exactly once, using depth-first search with backtracking and a visited-tracking mechanism, ensuring all empty squares are covered before counting a path as valid."
+    },
+    {
+        "id": 311,
+        "intentOfThisCode": "The code is intended to find all 'good days' to rob a bank, where a day i is considered good if there are at least 'time' (k) days before and after it, the security values for the k days before i are non-increasing, and the security values for the k days after i are non-decreasing. To achieve this, the algorithm precomputes two arrays: 'left', which stores the length of the non-increasing streak ending at each index, and 'right', which is meant to store the length of the non-decreasing streak starting at each index. The result is built by checking, for each valid day i, whether both the left and right streaks are at least k+1 in length, ensuring the required conditions are met on both sides of day i."
+    },
+    {
+        "id": 312,
+        "intentOfThisCode": "The program is intended to solve the 'Car Pooling' problem by determining whether a car with a given capacity can pick up and drop off all passengers for a list of trips without exceeding its capacity at any point. It attempts to simulate the process by sorting trips based on pickup and drop-off locations, using a priority queue to manage active trips and track when passengers are dropped off, updating the current passenger count as trips are processed in order of their pickup location, and checking that the capacity constraint is not violated at any time during the journey."
+    },
+    {
+        "id": 314,
+        "intentOfThisCode": "The code is intended to solve the unique folder naming problem by processing a list of folder names in sequence, ensuring each assigned name is unique: if a requested name has not been used, it is assigned as-is; otherwise, the smallest positive integer k is appended in the form '(k)' to make it unique, with k starting from the last used value for that base name, and the result is returned as a list of actually assigned names."
+    },
+    {
+        "id": 315,
+        "intentOfThisCode": "The intended purpose of this code is to simulate a file system that generates unique folder names by appending the smallest possible positive integer suffix in parentheses when a name conflict occurs. It processes each requested folder name in sequence, checks for existing names (both base names and suffixed variants), and ensures uniqueness by incrementing the suffix until an unused name is found. The function returns a list of the actual assigned names, maintaining a record of used names and the next candidate suffix for each base name to efficiently resolve conflicts."
+    },
+    {
+        "id": 323,
+        "intentOfThisCode": "The program is intended to find the minimum absolute difference between any two elements in the array such that their indices are at least x positions apart (i.e., abs(i - j) >= x). It attempts to achieve this by using a sliding window approach with a multiset to maintain candidate elements that are at least x indices ahead of the current position, querying for the closest value to the current element using lower_bound. To compensate for only checking one side of the nearest value (greater-or-equal), it runs the same logic on both the original and reversed array, combining results to capture differences from both directions, thereby aiming to cover all valid index pairs meeting the distance constraint."
+    },
+    {
+        "id": 324,
+        "intentOfThisCode": "The code is intended to solve the problem of finding the minimum absolute difference between any two elements in an integer array such that their indices are at least x positions apart. It attempts to achieve this by using a sliding window approach with a multiset to maintain candidate elements located at least x indices ahead of the current position, querying for the closest value to the current element using binary search. The solution processes the array in both original and reversed directions to account for pairs where the second element is either to the right or left of the first, ensuring all valid index separations (i, j) with |i - j| >= x are considered."
+    },
+    {
+        "id": 325,
+        "intentOfThisCode": "The code is intended to count the number of distinct integers present in a given string by extracting every maximal contiguous sequence of digits, normalizing each sequence by removing leading zeros, and using a set to track unique normalized integer strings. The final result is the count of distinct normalized integers, where sequences like '01' and '001' are treated as equivalent to '1'."
+    },
+    {
+        "id": 347,
+        "intentOfThisCode": "The code is intended to solve the 'k closest points to the origin' problem by computing the Euclidean distance of each point from the origin (0, 0), storing the points in a min-heap prioritized by ascending distance, and extracting the k points with the smallest distances to return as the result."
+    },
+    {
+        "id": 349,
+        "intentOfThisCode": "To count the number of connected components (provinces) in an undirected graph represented by an adjacency matrix, where each city is a node and connections between cities are edges, by using depth-first search (DFS) to explore each component starting from unvisited nodes and incrementing a counter for each new connected component found."
+    },
+    {
+        "id": 350,
+        "intentOfThisCode": "To count the number of provinces (connected components) in an undirected graph represented by an n x n adjacency matrix, where each city is a node and connections between cities are edges, using depth-first search to explore and mark all directly or indirectly connected cities, and incrementing a counter each time a new unvisited component is discovered."
+    },
+    {
+        "id": 355,
+        "intentOfThisCode": "To find the unique element that appears exactly once in an array where every other element appears exactly twice, by counting frequencies using a hash map, with a possible intention to include an alternative constant-space solution through a placeholder function."
+    },
+    {
+        "id": 356,
+        "intentOfThisCode": "To find the single integer in the array that appears only once, given that every other integer appears exactly twice."
+    },
+    {
+        "id": 361,
+        "intentOfThisCode": "To count the number of elements in the array that have both a strictly smaller and a strictly greater element by excluding all occurrences of the minimum and maximum values, as elements equal to the minimum cannot have a strictly smaller element and elements equal to the maximum cannot have a strictly greater element. The intended approach is to compute the total size of the array minus the counts of the minimum and maximum elements, returning zero if the result is non-positive, which aligns with the problem's requirement."
+    },
+    {
+        "id": 364,
+        "intentOfThisCode": "The code is intended to determine if reversing an integer twice results in the original integer. Specifically, it aims to reverse the digits of the input integer to obtain reversed1, then reverse reversed1 to obtain reversed2, and return true if reversed2 equals the original input number, false otherwise. This is equivalent to checking whether the original number has no trailing zeros (except for the number 0 itself), as trailing zeros would be lost during the first reversal and not restored in the second reversal."
+    },
+    {
+        "id": 365,
+        "intentOfThisCode": "To compute the average salary of employees after excluding the minimum and maximum salary from the given array of unique integers."
+    },
+    {
+        "id": 367,
+        "intentOfThisCode": "The program is intended to determine whether there exists a valid binary array 'original' that could have produced the given derived array by checking a condition on the number of 1's in the derived array. The code counts the number of 1's and evaluates divisibility by 3, indicating an attempt to enforce a mathematical constraint for the existence of the original array. However, the correct condition should be based on the parity of the 1's count (i.e., evenness), suggesting that the use of modulus 3 instead of modulus 2 is a bug in an otherwise correctly structured approach to verify the existence of a valid original array through the XOR closure property."
+    },
+    {
+        "id": 372,
+        "intentOfThisCode": "To evaluate a brace-expansion expression according to a formal grammar where single letters represent singleton sets, comma-separated lists within braces represent unions of sets, and concatenation of expressions represents the Cartesian product of their respective sets, ultimately returning a lexicographically sorted list of all distinct words generated by the expression."
+    },
+    {
+        "id": 380,
+        "intentOfThisCode": "The code is intended to compute the concatenation value of an array of integers by repeatedly pairing the first and last elements, concatenating their string representations into a single number, adding that number to a running total, and removing both elements from consideration. If the array has an odd length and one element remains at the center, that element's value is added directly to the total. The process uses two pointers starting at the ends of the array, moving inward until all elements are processed."
+    },
+    {
+        "id": 383,
+        "intentOfThisCode": "The code intends to determine whether a singly linked list is a palindrome by recursively traversing to the end of the list and then comparing nodes from the tail back toward the head with corresponding nodes from the head forward, using a global pointer (Head) to track the current position from the beginning during the recursive unwinding phase. The comparison updates a flag to false if any pair of values does not match, ultimately returning whether the list reads the same forwards and backwards."
+    },
+    {
+        "id": 384,
+        "intentOfThisCode": "The program is intended to transform a given title string so that each word follows specific capitalization rules: words of length 1 or 2 are converted entirely to lowercase, while words of length 3 or more have their first character capitalized and the remaining characters converted to lowercase. The resulting words are then joined back together with single spaces to produce the properly capitalized title."
+    },
+    {
+        "id": 386,
+        "intentOfThisCode": "Compute the nth Fibonacci number using memoized recursion (top-down dynamic programming)."
+    },
+    {
+        "id": 389,
+        "intentOfThisCode": "The code intends to solve the 'Perfect Rectangle' problem by determining whether a given set of axis-aligned rectangles forms an exact cover of a rectangular region without gaps or overlaps. It attempts to achieve this by counting the occurrences of each corner point from all rectangles, under the principle that in a valid perfect rectangle, only the four outer corners of the overall bounding rectangle should appear an odd number of times (ideally once), while all internal corner points (where rectangles meet) should appear an even number of times. The algorithm checks that exactly four points have a count with absolute value 1 and that all other points have counts of 0 or even values, returning true if these conditions are met."
+    },
+    {
+        "id": 390,
+        "intentOfThisCode": "The intended purpose of this code is to determine whether a given set of axis-aligned rectangles forms an exact cover of a rectangular region by using a corner counting technique, where the bottom-left and top-right corners of each rectangle are incremented and the top-left and bottom-right corners are decremented in a map; the algorithm aims to verify that only the four outermost corners of the overall bounding rectangle have a net count of ±1, while all other points either cancel out to zero or do not have invalid counts, thus ensuring no gaps or overlaps exist in the coverage."
+    },
+    {
+        "id": 409,
+        "intentOfThisCode": "To compute the maximum number of operations where each operation removes a pair of numbers from the array that sum to k, using a two-pointer technique on the sorted array to find disjoint pairs whose elements add up to the target value k."
+    },
+    {
+        "id": 411,
+        "intentOfThisCode": "To find an integer x such that exactly x numbers in the given array are greater than or equal to x, returning x if such an integer exists, otherwise returning -1."
+    },
+    {
+        "id": 412,
+        "intentOfThisCode": "Find the unique integer x (1 ≤ x ≤ n) such that exactly x numbers in the array are greater than or equal to x. If such an x exists, return it; otherwise, return -1."
+    },
+    {
+        "id": 413,
+        "intentOfThisCode": "To determine if there exists a unique integer x such that exactly x elements in the array are greater than or equal to x, by performing a binary search over possible values of x (from 1 to the maximum element in the array) and using a helper function to count qualifying elements, returning x if found and -1 otherwise."
+    },
+    {
+        "id": 415,
+        "intentOfThisCode": "To compute the maximum number of pairs of equal integers that can be formed from the array, and the number of leftover integers after forming all possible pairs. The code aims to achieve this by sorting the array to bring equal elements adjacent to each other, then iterating through the sorted array to identify and mark consecutive equal elements as paired (using a sentinel value -1), counting such pairs, and finally returning the count of pairs and the remaining unpaired elements."
+    },
+    {
+        "id": 416,
+        "intentOfThisCode": "The function `numberOfPairs` is intended to compute the maximum number of pairs of equal integers that can be formed from the input array `nums`, and to determine the number of leftover integers after all possible pairs have been removed. The approach involves sorting the array to bring identical elements adjacent to each other, then iterating through the sorted array to count consecutive duplicate values as pairs. For each identified pair, a counter is incremented, and the final result is constructed by returning the pair count and the leftover count, calculated as the total number of elements minus twice the number of pairs."
+    },
+    {
+        "id": 421,
+        "intentOfThisCode": "The intended purpose of this code is to take an input string consisting of uppercase words separated by single spaces and return a list of strings that represent the words printed vertically. Each output string corresponds to a column formed by taking the i-th character from each word (using spaces as padding when a word is shorter than the maximum length), with trailing spaces removed from each column string before returning the result."
+    },
+    {
+        "id": 422,
+        "intentOfThisCode": "To solve the 3Sum Closest problem by finding three integers in the given array such that their sum is closest to the target value, using a standard algorithmic approach: first sorting the array, then iterating through each element while applying a two-pointer technique on the remaining elements to efficiently explore possible triplets and track the sum with the smallest absolute difference from the target."
+    },
+    {
+        "id": 424,
+        "intentOfThisCode": "To compute the maximum product of the sums of two subtrees obtained by removing one edge in a binary tree, where the product is calculated as the sum of one subtree multiplied by the sum of the remaining part of the tree, and return the maximum product modulo 10^9+7."
+    },
+    {
+        "id": 426,
+        "intentOfThisCode": "To compute the maximum number of complete copies of the string 'target' that can be formed by taking characters from string 's' (each character can be used at most as many times as it appears in 's'), where each copy is a permutation of 'target', by determining the limiting character based on the ratio of available counts in 's' to required counts in 'target'."
+    },
+    {
+        "id": 437,
+        "intentOfThisCode": "The program is intended to solve the 'maximal rectangle' problem: given a binary matrix (with elements '0' and '1'), it computes the area of the largest rectangle that contains only '1's. It does so by treating each row as the base of a histogram, where the height at each column is the number of consecutive 1's from that row upward. For each such histogram, it calculates the maximum rectangular area using a stack-based algorithm that finds the nearest smaller bar to the left and right of each bar. The overall result is the maximum area encountered across all rows."
+    },
+    {
+        "id": 438,
+        "intentOfThisCode": "The class Foo is intended to synchronize the execution order of three methods—first, second, and third—when called by three separate threads, ensuring they run sequentially in the order first → second → third. It uses a volatile shared integer 'num' as a state indicator, with each method employing a busy-wait loop to spin until 'num' reaches the expected value for its execution. Upon completion, second() and third() increment 'num' to signal the next phase, relying on this shared state to coordinate progression and guarantee that the output is always 'firstsecondthird', regardless of thread scheduling."
+    },
+    {
+        "id": 441,
+        "intentOfThisCode": "To reorder the given string by repeatedly performing forward and backward passes over the alphabet: in each forward pass, append the smallest available characters in ascending order; in each backward pass, append the largest available characters in descending order; continue these alternating passes until all characters from the input string are used, thereby implementing an increasing-decreasing transformation as described in the problem."
+    },
+    {
+        "id": 442,
+        "intentOfThisCode": "To reorder the string by repeatedly picking one occurrence of each available distinct character in increasing order, then one occurrence of each remaining distinct character in decreasing order, continuing until all characters are used, implementing the algorithm described in the problem statement which alternates between ascending and descending passes over the distinct characters based on their frequency."
+    },
+    {
+        "id": 443,
+        "intentOfThisCode": "To reorder the string according to the described algorithm: repeatedly collect characters by first taking the smallest available distinct characters in increasing order (one instance each) and then the largest available distinct characters in decreasing order (one instance each), continuing until all characters from the input string are used. This implements an alternating ascending-descending selection process on the multiset of characters in the input string, as specified in problems like LeetCode 1370 (Increasing-Decreasing String), where each iteration consists of a forward pass appending the smallest remaining characters in sorted order followed by a backward pass appending the largest remaining characters in reverse sorted order, until all character instances are exhausted."
+    },
+    {
+        "id": 444,
+        "intentOfThisCode": "The intended purpose of this code is to reorder a given string by repeatedly performing alternating ascending and descending passes over the available characters: first appending the smallest remaining characters in increasing order until the largest is reached, then appending the largest remaining characters in decreasing order until the smallest is reached, continuing this process until all characters from the input string are used exactly once, as specified in the described algorithm."
+    },
+    {
+        "id": 447,
+        "intentOfThisCode": "To return all elements of the input 2D list in diagonal order, where diagonals are defined by the sum of row and column indices (i+j). Elements are grouped by their diagonal index (i+j), and within each diagonal, they are ordered from bottom to top (i.e., in reverse order of insertion, which corresponds to descending row index) by reversing the list during output, thus achieving a traversal that starts from the lowest row and moves upward within each diagonal."
+    },
+    {
+        "id": 449,
+        "intentOfThisCode": "The code is intended to solve the 'Number of Weak Characters in the Game' problem: given a 2D integer array 'properties' where each element [attacki, defensei] represents a character's attack and defense, it should count how many characters are weak—defined as those for which there exists another character with both strictly greater attack and strictly greater defense. The algorithm attempts to achieve this by sorting the characters in descending order of attack, and for characters with equal attack, in descending order of defense. It then iterates through the sorted array, maintaining the maximum defense encountered so far; if a character's defense is less than this maximum, it is counted as weak, under the assumption that a character with higher attack (due to sort order) and higher defense has already been seen."
+    },
+    {
+        "id": 450,
+        "intentOfThisCode": "To find an integer value v such that when all elements in the array greater than v are replaced with v, the sum of the modified array is as close as possible to the target value in terms of absolute difference. If there are two values that yield the same absolute difference, the smaller value is returned. The algorithm uses binary search over the range [0, max(arr)] to efficiently locate a candidate value, and after the search, compares the sums obtained by using the final candidate (lo) and its predecessor (lo - 1) to ensure the optimal choice according to the tie-breaking rule."
+    },
+    {
+        "id": 463,
+        "intentOfThisCode": "The code intends to solve the problem of making arr1 strictly increasing by computing the minimum number of operations required, where each operation replaces an element in arr1 with an element from arr2. It uses dynamic programming with memoization over states defined by the current index and the previous value in the sequence. At each step, it considers two choices: keeping the current element in arr1 if it maintains the strictly increasing property, or replacing it with the smallest available element from arr2 that is greater than the previous value (using a TreeSet for efficient lookup). The solution returns the minimum number of replacements needed, or -1 if it is impossible to achieve a strictly increasing sequence, as determined by comparing the result against a large threshold (5000)."
+    },
+    {
+        "id": 467,
+        "intentOfThisCode": "To return the lexicographically smallest string achievable by repeatedly moving one of the first k characters of the string to the end. If k > 1, the code intends to return the sorted version of the string, as any permutation can be achieved, making the sorted order optimal. If k == 1, the code attempts to find the lexicographically smallest rotation of the string by iterating through all possible rotations and tracking the smallest one encountered."
+    },
+    {
+        "id": 468,
+        "intentOfThisCode": "The intended purpose of this code is to compute the maximum product difference between two pairs of distinct elements from the given integer array, defined as (a * b) - (c * d), by selecting the two largest values for the first pair to maximize their product and the two smallest values for the second pair to minimize their product. After sorting the array in non-decreasing order, the algorithm aims to return the difference between the product of the two largest elements and the product of the two smallest elements. The implementation contains a bug where it incorrectly uses the third largest element (nums[n-3]) instead of the second largest (nums[n-2]), but the overall strategy reflects an intent to leverage sorted extreme values to achieve the maximum product difference."
+    },
+    {
+        "id": 476,
+        "intentOfThisCode": "To reverse the order of words in the input string, while normalizing spaces by reducing multiple spaces between words to a single space and removing any leading or trailing spaces."
+    },
+    {
+        "id": 478,
+        "intentOfThisCode": "To reverse the order of words in a given string while handling multiple spaces between words and trimming leading/trailing spaces, producing a string with single spaces between words."
+    },
+    {
+        "id": 483,
+        "intentOfThisCode": "To solve the problem of removing duplicates from a sorted integer array in-place such that each unique element appears at most twice, while maintaining the relative order of elements and returning the length of the modified array, using O(1) extra memory."
+    },
+    {
+        "id": 484,
+        "intentOfThisCode": "To remove duplicates from a sorted integer array such that each unique element appears at most twice, while maintaining the relative order of elements, and return the new length k of the modified array. The solution should modify the input array in-place, placing the resulting elements in the first k positions of the array without using extra space for another array."
+    },
+    {
+        "id": 485,
+        "intentOfThisCode": "To remove duplicates from a sorted integer array in-place such that each unique element appears at most twice, preserving the relative order of elements, modifying the input array to place the result in its first k positions, and returning the length k of the resulting valid prefix, in accordance with the constraints of the problem 'Remove Duplicates from Sorted Array II' (e.g., LeetCode 80), despite violating the O(1) space requirement due to the use of Counter."
+    },
+    {
+        "id": 486,
+        "intentOfThisCode": "The function is intended to solve the 'Remove Duplicates from Sorted Array II' problem by modifying a sorted integer array in-place such that each unique element appears at most twice, while maintaining the relative order of elements. It uses a two-pointer technique where one pointer (ans) tracks the position for the next valid element, starting at index 2 under the assumption that the first two elements are always valid. The algorithm iterates through the array starting from index 2 and checks if the current element differs from the element located two positions before the insertion pointer (nums[ans-2]), ensuring no element appears more than twice. Valid elements are copied to the insertion position, and the pointer is advanced. The function returns the count of valid elements (k), which defines the length of the modified array prefix, with special handling attempted for arrays of length less than 3."
+    },
+    {
+        "id": 487,
+        "intentOfThisCode": "To remove duplicates from a sorted array in-place so that each unique element appears at most twice, preserving the relative order of elements, and return the new length of the modified array where the first k elements contain the result, using O(1) extra memory."
+    },
+    {
+        "id": 489,
+        "intentOfThisCode": "To construct a binary tree from its inorder and postorder traversal arrays by using a hashmap to store the indices of inorder elements for efficient root position lookup, then recursively building the tree starting from the last element of the postorder array (which represents the root), and dividing the inorder array into left and right subtrees based on the root's position."
+    },
+    {
+        "id": 490,
+        "intentOfThisCode": "To construct and return a binary tree from its inorder and postorder traversal arrays by recursively identifying the root from the postorder array, using an inorder value-to-index map to partition left and right subtrees, and building the tree in a bottom-up manner starting from the last element of the postorder sequence."
+    },
+    {
+        "id": 493,
+        "intentOfThisCode": "The intended purpose of the code is to compute the length of the longest valid (well-formed) parentheses substring in a given string containing only '(' and ')' characters. It uses a stack-based algorithm that maintains indices of unmatched parentheses, initialized with a sentinel value (-1), to track the starting positions of potential valid substrings. As it iterates through the string, it pushes indices of '(' onto the stack. When encountering ')', it pops the top element to attempt matching; if the stack becomes empty, it sets the current index as a new base by pushing it onto the stack. Otherwise, it calculates the length of the current valid substring as the difference between the current index and the index at the top of the stack (which should be the most recent unmatched index), updating the maximum length accordingly. The presence of the method name, stack initialization, character-specific handling, and result tracking all align with standard approaches to solving this problem, despite a bug where 'st.pop()' is incorrectly used instead of 'st.peek()' during length calculation."
+    },
+    {
+        "id": 501,
+        "intentOfThisCode": "The code intends to solve the 'Jump Game IV' problem by finding the minimum number of steps required to reach the last index of an array starting from the first index, where each step can move to adjacent indices (i+1 or i-1) within bounds or jump to any other index with the same value as the current element. It attempts to use Breadth-First Search (BFS) to explore all reachable indices level by level, ensuring the shortest path is found, leveraging a hashmap to group indices by their values for efficient same-value jumps."
+    },
+    {
+        "id": 502,
+        "intentOfThisCode": "The program is intended to solve the 'New 21 Game' problem by calculating the probability that Alice’s total points, obtained by drawing numbers uniformly at random from 1 to maxPts until her score reaches at least k, will be less than or equal to n. It uses dynamic programming with a sliding window optimization to efficiently compute the probabilities of reaching each possible score, accumulating the results for scores within the desired range [k, n] while handling edge cases where the result is trivially 1.0."
+    },
+    {
+        "id": 505,
+        "intentOfThisCode": "Implement a mutable directed weighted graph that supports initializing with a set of nodes and edges, dynamically adding new directed weighted edges, and querying the minimum-cost path between two specified nodes using Dijkstra's algorithm, returning the shortest path cost or -1 if no path exists."
+    },
+    {
+        "id": 506,
+        "intentOfThisCode": "The code is intended to implement a mutable directed weighted graph that supports initialization with a specified number of nodes and a set of weighted edges, dynamically adding new directed edges via the addEdge operation, and computing the shortest path between two given nodes using Dijkstra's algorithm. The graph is represented using an adjacency list where each node maintains a list of outgoing edges as (destination, cost) pairs. The shortestPath method aims to calculate the minimum cost path from a source to a target node by applying a priority queue-based relaxation process typical of Dijkstra's algorithm, returning -1 if no path exists."
+    },
+    {
+        "id": 507,
+        "intentOfThisCode": "The code is intended to implement a directed weighted graph that supports initializing the graph with a given number of nodes and edges, dynamically modifying the graph structure by adding or removing edges, and computing the shortest path between any two nodes using Dijkstra's algorithm for non-negative edge weights."
+    },
+    {
+        "id": 508,
+        "intentOfThisCode": "The method `isSameTree` is intended to determine whether two binary trees are the same by checking if they are structurally identical and have the same node values at each corresponding position. This is achieved through recursive comparison: returning true when both nodes are null (indicating equivalent empty subtrees), false when only one is null (indicating structural mismatch), comparing node values to ensure equality, and recursively verifying that both left and right subtrees are identical."
+    },
+    {
+        "id": 513,
+        "intentOfThisCode": "To compute the sum, over all contiguous subarrays of the given array 'strength', of the product of the minimum element in the subarray and the sum of the subarray, modulo 1,000,000,007, by leveraging a monotonic stack to identify the range where each element is the minimum and using prefix-of-prefix sums to efficiently calculate the total contribution of each element."
+    },
+    {
+        "id": 521,
+        "intentOfThisCode": "To compute, for each day in the given temperatures array, the number of days one has to wait until a warmer temperature. If there is no future day with a warmer temperature, the result for that day should be 0. The intended approach uses a monotonic stack to store temperature and index pairs while iterating from the end of the array toward the beginning, leveraging the stack to efficiently find the next warmer day by maintaining elements in decreasing order of temperature."
+    },
+    {
+        "id": 529,
+        "intentOfThisCode": "The code is intended to solve the problem 'How Many Numbers Are Smaller Than the Current Number' by computing, for each element in the input array, the count of elements that are strictly smaller than it (excluding itself), and returning an array where each position contains the corresponding count for the respective element in the input."
+    },
+    {
+        "id": 530,
+        "intentOfThisCode": "To solve the problem of counting, for each element in the input array, how many numbers in the array are strictly smaller than it, by using a frequency array of size 101 to count occurrences of each value and then computing the sum of frequencies of all values less than the current element, likely through a helper function intended to calculate the prefix sum up to (but not including) the current element's value."
+    },
+    {
+        "id": 542,
+        "intentOfThisCode": "The intended purpose of the code is to rearrange the given array by sorting the values at even indices in non-decreasing order and the values at odd indices in non-increasing order, then placing them back into their respective even and odd index positions based on the original array's index parity."
+    },
+    {
+        "id": 548,
+        "intentOfThisCode": "To count the number of triplets (i, j, k) from the array nums such that the values nums[i], nums[j], nums[k] can form a triangle, where the sum of any two sides is greater than the third side. The code aims to solve this by sorting the array and using a two-pointer technique to efficiently find valid triplets, with the outer loop fixing the largest side and the inner loop searching for pairs of smaller sides that satisfy the triangle inequality condition."
+    },
+    {
+        "id": 555,
+        "intentOfThisCode": "The code intends to compute the convex hull of a set of 2D points representing tree locations, returning all points that lie on the perimeter of the minimum enclosing fence. It implements the Monotone Chain (Andrew's) algorithm by sorting the points lexicographically, constructing upper and lower hulls using cross product checks for orientation, and merging the resulting hull points into a unique set to eliminate duplicates, thereby identifying all trees on the convex hull boundary."
+    },
+    {
+        "id": 557,
+        "intentOfThisCode": "The program is intended to solve the 'Maximum Ice Cream Bars' problem by using counting sort to compute the maximum number of ice cream bars that can be purchased with a given amount of coins. It aims to first count the frequency of each cost, then iterate through the costs in ascending order, greedily purchasing as many bars as possible starting from the cheapest. Specifically, it attempts to buy all bars of a given cost in bulk when affordable, and if not, purchase individual bars one at a time until the available coins are insufficient to buy any more bars."
+    },
+    {
+        "id": 569,
+        "intentOfThisCode": "The class is intended to model a supermarket cashier that maintains a price list for products using a HashMap, calculates the subtotal of a customer's purchase by multiplying the quantity of each product by its price, and applies a percentage discount to every nth customer. Specifically, after processing every n customers, the system should apply a discount equal to the given percentage by reducing the total bill using a factor of (100 - discount) / 100. A counter tracks the number of customers served, and upon reaching the nth customer, the discount is applied and the counter is reset to prepare for the next discount cycle."
+    },
+    {
+        "id": 576,
+        "intentOfThisCode": "The code is intended to solve the problem of finding the largest element possible in the final array after performing any number of merge operations, where an operation merges element nums[i] into nums[i+1] if nums[i] <= nums[i+1], replacing nums[i+1] with their sum and removing nums[i]. The intended algorithm uses a greedy right-to-left traversal: starting from the last element, it maintains a running sum (dat) of consecutive elements that can be merged (i.e., non-decreasing sequence from left to right in the current context), adding the current element to the sum if it is less than or equal to the accumulated sum; otherwise, it resets the running sum to the current element. Throughout this process, it tracks the maximum value of the running sum encountered, which is returned as the answer, reflecting the known optimal strategy for maximizing the final array element."
+    },
+    {
+        "id": 577,
+        "intentOfThisCode": "The program is intended to solve the 'Group Strings' problem by computing the number of connected components (groups) and the size of the largest component among the given array of strings, where two strings are considered connected if their sets of letters can be transformed into each other via exactly one operation: adding one letter, deleting one letter, or replacing one letter. Each string is represented as a bitmask of its letter set, and a union-find (disjoint set) data structure is used to group mutually reachable strings by exploring all valid one-operation transformations. The result is an array where the first element is the total number of groups and the second element is the size of the largest group."
+    },
+    {
+        "id": 582,
+        "intentOfThisCode": "The code is intended to compute the maximum product of any non-empty subset of the given list `nums` using a dynamic programming approach that maintains the maximum and minimum product achievable from subsets of the processed elements. At each step, it updates these values by considering the current element alone or in combination with the previous maximum and minimum products, handling negative numbers and zeros appropriately. Despite structural similarities to the maximum product subarray problem, the recurrence and intent align with maximizing over all possible non-empty subsets rather than contiguous subarrays, as evidenced by the expected outputs matching subset-based results."
+    },
+    {
+        "id": 592,
+        "intentOfThisCode": "The code is intended to solve the 'Path Sum II' problem by finding all root-to-leaf paths in a binary tree where the sum of the node values in each path equals the given targetSum. It uses a depth-first search approach to traverse the tree, maintaining a current path using a list, and when a leaf node is reached, it checks if the sum of the values in the current path equals the targetSum. If so, the path is added to the result list. The solution aims to return all such valid paths as a list of integer lists."
+    },
+    {
+        "id": 593,
+        "intentOfThisCode": "To find all root-to-leaf paths in a binary tree such that the sum of node values along each path equals a given targetSum, and return those paths as a list of lists of integers."
+    },
+    {
+        "id": 598,
+        "intentOfThisCode": "The code intends to solve the described matrix sum problem: given a 2D array, repeatedly remove the largest number from each row and add the maximum among the removed numbers to the score until the matrix is empty. The intended algorithm is to sort each row in non-decreasing order and then, for each column index (representing a removal step), compute the maximum value across all rows at that column index, summing these maxima to form the final score."
+    },
+    {
+        "id": 602,
+        "intentOfThisCode": "To find the maximum number of consecutive 1's in a binary array by scanning through the array, counting consecutive 1's, resetting the count when encountering a 0, and keeping track of the highest count observed."
+    },
+    {
+        "id": 603,
+        "intentOfThisCode": "To find the maximum number of consecutive 1's in a binary array."
+    },
+    {
+        "id": 604,
+        "intentOfThisCode": "The program is intended to count the number of passengers who are strictly more than 60 years old by extracting the two-digit age from the 12th and 13th characters (indices 11 and 12) of each 15-character passenger detail string and checking if the age exceeds 60."
+    },
+    {
+        "id": 605,
+        "intentOfThisCode": "The program is intended to solve the problem of finding the minimum possible value of the maximum absolute difference among p disjoint pairs of indices in the given array. It aims to achieve this by first sorting the array and then performing a binary search on the possible values of the maximum difference, ranging from 0 to the difference between the largest and smallest elements. For each candidate maximum difference during the binary search, a helper function is used to count how many pairs of adjacent elements (in the sorted array) can be formed such that their absolute difference does not exceed the candidate value, using a greedy strategy that ensures indices are not reused. The binary search identifies the smallest candidate difference for which at least p such pairs can be formed, which corresponds to the minimized maximum difference."
+    },
+    {
+        "id": 608,
+        "intentOfThisCode": "To calculate the maximum profit from buying and selling stock multiple times by summing all positive differences between consecutive days' prices, based on the greedy strategy of capturing every upward price movement in the 'Best Time to Buy and Sell Stock II' problem."
+    },
+    {
+        "id": 626,
+        "intentOfThisCode": "To sort the input array in increasing order of the frequencies of its values, with ties broken by decreasing order of the values themselves."
+    },
+    {
+        "id": 632,
+        "intentOfThisCode": "To count the number of columns in the grid formed by the given array of strings (all of the same length) that are not sorted in non-decreasing lexicographic order from top to bottom, so as to determine the minimum number of columns that must be deleted to ensure all remaining columns are lexicographically sorted."
+    },
+    {
+        "id": 638,
+        "intentOfThisCode": "The code intends to solve the classic 'missing number' problem by calculating the difference between the sum of integers from 1 to n (where n is the length of the array) and the sum of the elements in the array. This is achieved by accumulating the expression (i + 1) - nums[i] for each index i, which, when summed over valid indices, should yield the missing number due to the arithmetic identity that the sum of numbers in the range [0, n] is n(n+1)/2. The intended result is the single missing number in the range [0, n] that is not present in the array."
+    },
+    {
+        "id": 648,
+        "intentOfThisCode": "The intended purpose of the code is to solve the 'Remove Element' problem by removing all occurrences of a specified value `val` from an integer array `nums` in-place, such that the first `k` elements of `nums` contain all elements not equal to `val` (in any order), and return the count `k` of these elements. The algorithm attempts to use a two-pointer technique where one pointer (`j`) iterates through the array and another (`i`) tracks the position for placing non-`val` elements, but due to a logical error in the condition, it incorrectly swaps elements when `nums[j] == val` instead of when `nums[j] != val`."
+    },
+    {
+        "id": 653,
+        "intentOfThisCode": "The program is intended to solve the 'Distribute Candies' problem by computing the maximum number of distinct candy types Alice can eat, which is the minimum of the number of unique candy types in the array and half the total number of candies (n/2)."
+    },
+    {
+        "id": 655,
+        "intentOfThisCode": "The code is intended to compute the maximum number of different types of candies Alice can eat, given that she can only eat n / 2 candies (where n is the total number of candies, which is always even). The correct logic should return the minimum between the number of distinct candy types available and n / 2, as Alice cannot eat more types than the distinct ones present nor exceed the allowed quantity of candies. Although the buggy implementation incorrectly uses max instead of min, both debaters agree that the intended purpose revolves around determining this upper bound on diverse candy consumption under the doctor's constraint."
+    },
+    {
+        "id": 658,
+        "intentOfThisCode": "To find all unique combinations of candidates (with unlimited reuse of each candidate) that sum to a given target."
+    },
+    {
+        "id": 664,
+        "intentOfThisCode": "The intended purpose of this code is to find the intersection node of two singly linked lists by first calculating the lengths of both lists, then advancing the head pointer of the longer list by the difference in lengths to align both pointers at equal distance from the end, and finally traversing both lists simultaneously until the pointers meet at the common intersection node (or reach null if there is no intersection)."
+    },
+    {
+        "id": 666,
+        "intentOfThisCode": "The program is intended to solve the 'Set Matrix Zeroes' problem by modifying an m x n integer matrix in-place such that if any element is 0, its entire row and column are set to 0. The implementation aims to use O(1) additional space by utilizing the first row and first column of the matrix as marker arrays to record which rows and columns need to be zeroed, along with two flags (x and y) to track whether the original first row or first column contained zeros, so they can be properly handled at the end."
+    },
+    {
+        "id": 674,
+        "intentOfThisCode": "The method is intended to solve the 'Move Zeroes' problem by rearranging the elements of the input integer array in-place such that all zero values are moved to the end of the array while preserving the relative order of the non-zero elements. The algorithm uses a two-pointer technique where the pointer 'm' tracks the position of the leftmost zero, and when a non-zero element is encountered, it is swapped with the element at index 'm', effectively moving non-zero elements forward and zeros toward the end, maintaining the order of non-zero elements through sequential swapping."
+    },
+    {
+        "id": 676,
+        "intentOfThisCode": "To move all zeros in the input list to the end while preserving the relative order of non-zero elements, using an in-place two-pointer swapping technique where the 'fast' pointer scans for non-zero elements and the 'slow' pointer tracks the position of the next zero to be replaced, ensuring efficient reordering without creating a copy of the array."
+    },
+    {
+        "id": 682,
+        "intentOfThisCode": "The code is intended to solve the problem of finding the largest possible integer by mutating at most one contiguous substring of the input string `num`, where each digit in the substring is replaced with its corresponding value from the `change` array if doing so results in a larger digit. The algorithm scans from left to right, starting the mutation when it encounters a digit whose mapped value is greater than itself, continuing the mutation as long as the mapped digits are not smaller than the original ones, and stopping immediately when a digit would decrease in value during an ongoing mutation, thus ensuring only a single contiguous segment is transformed to achieve the lexicographically largest result."
+    },
+    {
+        "id": 690,
+        "intentOfThisCode": "To determine if string s can be transformed into string t by repeatedly sorting any non-empty substring in ascending order. The algorithm checks if both strings have identical character counts, maps each character in s to its corresponding position in t, and uses a Fenwick Tree (Binary Indexed Tree) to track inversion counts. It verifies a specific ordering constraint: for each digit processed, no smaller digit that has been encountered earlier should have a relative rank (based on processed positions) that would prevent the transformation via allowed sorting operations, ensuring the feasibility of converting s into t under the given rules."
+    },
+    {
+        "id": 696,
+        "intentOfThisCode": "The code intends to solve the problem of determining whether a binary matrix can be made disconnected by flipping at most one cell (excluding the start and end cells), where disconnection means no path exists from (0, 0) to (m-1, n-1) when moving only down or right through cells with value 1. To achieve this, it first performs a reverse DFS from the bottom-right corner (m-1, n-1) using directions up and left to mark all cells that can reach the destination with the value 2. Then, it conducts a BFS from the top-left corner (0, 0), traversing only through cells marked 2 (i.e., cells part of some valid path to the end). During the BFS level-by-level traversal, if at any point the queue contains exactly one cell (and it is not the destination), this indicates a bottleneck — a single critical cell whose removal would disconnect the grid — prompting a return of true. If the BFS reaches the destination, it returns false, indicating no single flip can disconnect the grid. If the BFS exhausts without reaching the destination, it returns true, indicating the grid is already disconnected."
+    },
+    {
+        "id": 703,
+        "intentOfThisCode": "The code intends to perform a bottom-up level order traversal of a binary tree by first conducting a standard top-down breadth-first search (BFS) to collect node values level by level from left to right, and then reversing the resulting list of levels so that the final output starts from the deepest level (leaf nodes) and ends at the root level."
+    },
+    {
+        "id": 707,
+        "intentOfThisCode": "To perform a bottom-up level order traversal of a binary tree, returning a list of lists where each inner list contains the values of nodes at a given level, ordered from left to right, with the levels arranged from the deepest level (leaves) to the root level, by using a breadth-first search approach and reversing the final list of levels."
+    },
+    {
+        "id": 713,
+        "intentOfThisCode": "To find all starting indices of substrings in s that are a concatenation of all words from the given list, where each word has the same length, by using a sliding window approach with multiple starting offsets modulo word length, ensuring that each substring contains every word exactly as many times as it appears in the input list."
+    },
+    {
+        "id": 714,
+        "intentOfThisCode": "The code is intended to solve the problem of finding all starting indices in a string `s` where a substring is formed by the concatenation of every word in the array `words` exactly once, in any order (i.e., a permutation of `words`). It uses a sliding window approach with windows of fixed length equal to the total length of all words combined. The algorithm processes the string in offsets modulo the word length to handle all possible alignments, maintains a frequency count of words within the current window using a dictionary `track`, and compares it against the target frequency distribution from `collections.Counter(words)`. A helper function `test()` checks if the current window's word frequencies match the required frequencies, and valid starting indices are recorded accordingly."
+    },
+    {
+        "id": 715,
+        "intentOfThisCode": "The code is intended to merge k sorted linked lists into a single sorted linked list in ascending order by collecting all node values into an array, sorting them, and then constructing a new linked list from the sorted values."
+    },
+    {
+        "id": 720,
+        "intentOfThisCode": "To find all common strings between two given lists (list1 and list2) that have the smallest sum of their indices, where the index sum is defined as the sum of the string's position in list1 and its position in list2. The code achieves this by creating a dictionary to map strings in list2 to their indices for efficient lookup, then iterating through list1 to identify common strings and compute their index sums. These sums and corresponding strings are stored as pairs, sorted by the sum, and finally, all strings with the minimum index sum are collected and returned."
+    },
+    {
+        "id": 735,
+        "intentOfThisCode": "The function is intended to detect whether a linked list contains a cycle using Floyd's Tortoise-and-Hare algorithm (also known as the two-pointer cycle detection algorithm), where one pointer (slow) moves one step at a time and another pointer (fast) moves two steps at a time. If there is a cycle, the fast pointer will eventually meet the slow pointer during traversal, indicating the presence of a loop. If the fast pointer reaches the end of the list (null), the algorithm concludes that no cycle exists. The structure and logic of the code align with the standard approach for solving the linked list cycle detection problem, despite containing syntax errors such as non-existent methods `moveNext()` and `moveTwoStepNext()` instead of direct `next` pointer access."
+    },
+    {
+        "id": 737,
+        "intentOfThisCode": "To determine whether a singly-linked list contains a cycle using Floyd's cycle detection algorithm (also known as the tortoise-and-hare algorithm), where two pointers traverse the list at different speeds; if a cycle exists, the fast pointer will eventually meet the slow pointer, otherwise the fast pointer will reach the end of the list."
+    },
+    {
+        "id": 743,
+        "intentOfThisCode": "The program is intended to solve the classic LeetCode problem 'Reverse Nodes in k-Group' by reversing every consecutive block of k nodes in a singly linked list in place, while leaving any remaining nodes at the end (fewer than k) unaltered. It aims to achieve this by using a dummy node for easier manipulation, identifying each k-node group via a helper function, reversing the pointers within each group iteratively, and reconnecting the reversed segments with the rest of the list, all while maintaining O(1) extra space complexity as required by the follow-up constraint."
+    },
+    {
+        "id": 747,
+        "intentOfThisCode": "The code intends to find the median of two sorted arrays by merging them into a single sorted array using a two-pointer technique, then calculating the median based on whether the merged array's length is even or odd."
+    },
+    {
+        "id": 757,
+        "intentOfThisCode": "Return a list of integers from 1 to n sorted in lexicographical order (i.e., dictionary order based on their string representations), as specified by the problem statement, by converting numbers to strings for lexicographic processing and then converting them back to integers for the final output."
+    },
+    {
+        "id": 767,
+        "intentOfThisCode": "The code is intended to solve the sliding window median problem: given an integer array nums and a window size k, it maintains a balanced binary search tree (implemented as a treap) to support efficient insertion, deletion, and order-statistic queries, and for each contiguous subarray (window) of size k as it slides from left to right, it computes the median—defined as the middle element when k is odd, or the average of the two middle elements when k is even—and returns the list of medians as floating-point numbers."
+    },
+    {
+        "id": 781,
+        "intentOfThisCode": "The intended purpose of this code is to find and return the k-th largest element in the given integer array by sorting the array in ascending order and accessing the element at the corresponding position from the end, despite containing a variable name typo ('no_nums' instead of 'nums') and an incorrect index offset ('-k-1' instead of '-k'). The function aims to solve the problem described, although it does not follow the suggested approach of avoiding full sorting."
+    },
+    {
+        "id": 782,
+        "intentOfThisCode": "The code is intended to find the kth largest element in the array by sorting the array in ascending order and then accessing the element at the kth position from the end using negative indexing. The use of `sorted(nums)` indicates an approach based on full sorting, and the index expression `[-k-1]` reflects an off-by-one error where the correct index should be `[-k]`. Despite the bug, the intent is to retrieve the kth largest element via sorting, consistent with the problem's requirement, although it contradicts the suggestion to solve without sorting."
+    },
+    {
+        "id": 785,
+        "intentOfThisCode": "To find the k-th largest element in an integer array by sorting the array and then returning the element at the position corresponding to the k-th largest, specifically by accessing the sorted array at index -k-1, which reflects an off-by-one error in indexing but confirms the intent to retrieve the k-th largest value from a sorted sequence."
+    },
+    {
+        "id": 786,
+        "intentOfThisCode": "The program is intended to solve the 'Number of Ways of Cutting a Pizza' problem (LeetCode 1444) by counting, modulo 10^9+7, the number of ways to cut a rectangular pizza represented as a grid of 'A' (apple) and '.' (empty) into exactly k pieces using k-1 horizontal or vertical cuts such that each piece contains at least one apple. It attempts to use prefix sums for efficient apple count queries in sub-rectangles and employs a memoized recursive dynamic programming approach to explore valid cutting sequences."
+    },
+    {
+        "id": 792,
+        "intentOfThisCode": "The program is intended to find all index pairs (i, j) in the given list of unique strings such that the concatenation words[i] + words[j] forms a palindrome (the classic \"palindrome pairs\" problem). It builds a hashmap of reversed words to enable O(1) look-ups, checks for direct reverse matches, handles the special case of empty strings, and examines every possible split of each word to discover prefix-suffix combinations that can form palindromes when paired with another word."
+    },
+    {
+        "id": 793,
+        "intentOfThisCode": "To compute the minimum possible value of |max(nums1) - min(nums2)| over all valid partitions of the given array into two non-empty subsets, by sorting the array and finding the smallest absolute difference between any two consecutive elements, which corresponds to the optimal partition boundary in the sorted order."
+    },
+    {
+        "id": 797,
+        "intentOfThisCode": "The function is intended to generate the first numRows of Pascal's triangle, where each row is represented as a list of integers, with each element (except the first and last in a row) being the sum of the two elements directly above it from the previous row, and return the entire structure as a list of lists of integers."
+    },
+    {
+        "id": 821,
+        "intentOfThisCode": "The code is intended to solve the 'Can Place Flowers' problem by determining whether n new flowers can be planted in a flowerbed represented as a binary array (0 = empty, 1 = occupied) without violating the no-adjacent-flowers rule. It uses a greedy approach: first, it pads the flowerbed with zeros at both ends to simplify boundary condition checks; then, it iterates through the original plots and, whenever three consecutive empty plots (current plot and both neighbors) are found, it plants a flower in the current plot (sets it to 1) and decrements a counter tracking the number of flowers left to plant. Finally, it returns true if the required number of flowers (n) has been successfully planted (i.e., the counter is less than or equal to zero), otherwise false. A bug exists in the decrement statement where 'randomFluid -= 1' is likely a typo for 'n -= 1' or a similar counter update."
+    },
+    {
+        "id": 824,
+        "intentOfThisCode": "To determine whether two string arrays, `word1` and `word2`, produce identical strings when their elements are concatenated in order by combining each array's strings into a single string and comparing the results for equality."
+    },
+    {
+        "id": 826,
+        "intentOfThisCode": "The code intends to solve the 'Partition Labels' problem (LeetCode 763): given a string of lowercase letters, it aims to partition the string into the maximum number of contiguous substrings such that each character appears in at most one substring, and return a list of the lengths of these substrings. The algorithm uses a greedy approach, leveraging a precomputed map of the last occurrence of each character to determine optimal partition boundaries."
+    },
+    {
+        "id": 830,
+        "intentOfThisCode": "The program is intended to compute, for each element in a non-decreasing integer array, the sum of absolute differences between that element and every other element in the array. Specifically, it aims to return an array `result` where `result[i] = Σ |nums[i] - nums[j]|` for all `j ≠ i`, using an efficient linear time approach based on prefix and suffix sums."
+    },
+    {
+        "id": 835,
+        "intentOfThisCode": "To find the kth positive integer missing from a strictly increasing sorted array of positive integers using binary search. The algorithm leverages the fact that the number of missing positives up to index mid is given by arr[mid] - mid - 1, and uses the condition arr[mid] - mid > k to adjust the search range. After locating the correct position l via binary search, the kth missing positive integer is intended to be computed as l + k, though the code incorrectly calls a non-existent method instead of directly returning this value."
+    },
+    {
+        "id": 842,
+        "intentOfThisCode": "To compute the maximum integer m such that the string formed by repeating s2 exactly m times (i.e., [s2, m]) can be obtained as a subsequence from the string formed by repeating s1 exactly n1 times (i.e., [s1, n1]), where the result m is effectively the number of complete copies of s2 (each consisting of n2 repetitions) that can be extracted as a subsequence, using cycle detection to efficiently handle large values of n1 without brute-force simulation. The algorithm preprocesses s1 to retain only characters present in s2, simulates the greedy matching of s2 against repeated s1, detects repeating cycles in the matching process, and uses arithmetic extrapolation based on cycle structure to compute the total number of s2 repetitions that fit within n1 copies of s1, returning the quotient of total s2 count divided by n2."
+    },
+    {
+        "id": 856,
+        "intentOfThisCode": "The program is intended to determine whether a given integer array can be partitioned into one or more contiguous subarrays such that each subarray satisfies one of the following conditions: (1) exactly two equal elements, (2) exactly three equal elements, or (3) exactly three consecutive increasing elements (with a difference of 1 between adjacent elements). It uses dynamic programming with a sliding window of three boolean states to track the validity of partitions up to the current index, updating the state based on the last one or two elements and returning whether the entire array can be validly partitioned according to the specified rules."
+    },
+    {
+        "id": 863,
+        "intentOfThisCode": "The intended purpose of the code is to determine whether the frequencies (i.e., number of occurrences) of each distinct integer in the input array are all unique. If every frequency value occurs only once across all distinct integers, the function should return true; otherwise, it should return false."
+    },
+    {
+        "id": 877,
+        "intentOfThisCode": "The program is intended to compute the minimum number of delete operations required to make two given strings equal, where each operation deletes exactly one character from either string. This is achieved using dynamic programming to build a table that stores the minimum deletions needed for each pair of substrings, based on whether the current characters match or require a deletion."
+    },
+    {
+        "id": 878,
+        "intentOfThisCode": "The intended purpose of the code is to verify whether an n × n matrix is valid by checking that each row and each column contains all integers from 1 to n exactly once, which is equivalent to verifying that the matrix is a Latin square. This is achieved by using two 2D boolean arrays (dp_row and dp_col) to track the occurrence of each number in every row and column during traversal, returning false if any duplicate is found and true if the entire matrix is processed without duplicates."
+    },
+    {
+        "id": 879,
+        "intentOfThisCode": "The intended purpose of the program is to verify whether a given n × n integer matrix is valid, meaning each row and each column contains all integers from 1 to n exactly once (i.e., forms a Latin square). The algorithm attempts to achieve this by using two 2D boolean arrays to track the occurrence of numbers in each row and column. For each cell (i, j), it checks if the current number has already been encountered in the corresponding row or column; if so, it returns false to indicate a duplicate. Otherwise, it marks the number as seen and continues. If no duplicates are found after processing all cells, it returns true, indicating the matrix is valid."
+    },
+    {
+        "id": 880,
+        "intentOfThisCode": "The intended purpose of the code is to verify whether a given n x n matrix is valid by checking that each row and each column contains all integers from 1 to n exactly once (i.e., no duplicates and all values present), effectively determining if the matrix is a Latin square. The algorithm attempts to achieve this by maintaining two boolean tracking structures—`dp_row` for rows and `dp_col` for columns—to mark seen numbers (converted to 0-based indices) and returning false immediately upon encountering a duplicate in any row or column; if no duplicates are found after processing all elements, it returns true."
+    },
+    {
+        "id": 881,
+        "intentOfThisCode": "The code is intended to verify whether a given n × n integer matrix is a valid Latin square, meaning each row and each column contains every integer from 1 to n exactly once. It attempts to achieve this by using two 2D boolean arrays, dp_row and dp_col, to track the occurrence of values in each row and column. As it iterates through each cell, it checks for duplicates by testing if a value has already been marked in the corresponding row or column; if a duplicate is found, it returns false immediately. If no duplicates are encountered during the traversal, the function returns true, indicating that each row and column contains distinct integers from 1 to n, thus satisfying the conditions of a valid matrix under the problem constraints."
+    },
+    {
+        "id": 884,
+        "intentOfThisCode": "The code is intended to rearrange the input array `nums` into three groups: elements less than `pivot`, elements equal to `pivot`, and elements greater than `pivot`, while preserving the relative order of elements within the less-than and greater-than groups. The output is formed by concatenating these three groups in the specified order, achieving a stable partition around the pivot."
+    },
+    {
+        "id": 892,
+        "intentOfThisCode": "The code is intended to determine whether a given string containing parentheses '(' and ')' and asterisks '*' can be considered valid, where each '*' can be treated as either a '(', a ')', or an empty string. It aims to solve the Valid Parenthesis String problem by using two stacks: one to track indices of unmatched '(' characters and another for '*' characters. The algorithm processes each character from left to right, attempting to match ')' with either a preceding '(' or a '*' (used as '('), and finally resolves any remaining '(' by pairing them with '*' characters that occur later in the string (using '*' as ')'), ensuring correct ordering. The string is deemed valid if all parentheses can be properly matched under these rules."
+    },
+    {
+        "id": 908,
+        "intentOfThisCode": "To implement a binary search algorithm that finds the index of a target integer in a sorted array of unique integers, returning the index if found or -1 if not present, while adhering to O(log n) runtime complexity."
+    },
+    {
+        "id": 919,
+        "intentOfThisCode": "The code is intended to determine if the given array of card values can be partitioned into groups such that each group contains exactly X cards (where X > 1) and all cards in each group have the same value. This is achieved by counting the frequency of each distinct card value, computing the greatest common divisor (GCD) of these frequencies, and checking whether this GCD is greater than 1—indicating a common group size greater than 1 exists. The intended logic is to return true if such a partition is possible, but the code contains a bug where it incorrectly checks if the GCD is greater than 2 instead of greater than 1."
+    },
+    {
+        "id": 941,
+        "intentOfThisCode": "The code is intended to solve the problem of answering multiple queries regarding the maximum size of a subsequence from the input array nums such that the sum of its elements is less than or equal to each query value. To achieve this, it sorts the array nums in non-decreasing order to prioritize smaller elements, constructs a prefix sum array 'sums' where each entry represents the cumulative sum of the first k smallest elements, and then for each query performs a binary search on the prefix sum array to find the largest index k such that the sum of the first k elements is less than or equal to the query. The result for each query is this index k, which corresponds to the maximum subsequence length satisfying the sum constraint."
+    },
+    {
+        "id": 949,
+        "intentOfThisCode": "The code is intended to find a valid arrangement of the given pairs by modeling them as directed edges in a graph and computing an Eulerian path. It constructs an adjacency list representation of the graph and calculates the net out-degree minus in-degree for each node to identify a suitable starting node—specifically, a node with an out-degree exceeding its in-degree (positive degree imbalance), or any node if all degrees are balanced. Using a recursive depth-first search (DFS) based on Hierholzer's algorithm, it traverses all edges exactly once, ensuring that every pair is used precisely once in the resulting sequence. The traversal produces a path represented as a sequence of nodes, which is then reversed and converted back into a sequence of directed pairs by taking consecutive nodes, thereby forming a valid arrangement where the end of each pair matches the start of the next."
+    },
+    {
+        "id": 954,
+        "intentOfThisCode": "The function is intended to compute the minimum number of character append operations required to make two strings, s and t, anagrams of each other by calculating the sum of absolute differences between the frequency counts of each character in the two strings. This is achieved by using Counter objects to count character frequencies in both strings, and then summing the imbalances, which represents the total number of characters that need to be added to either string to equalize their character counts."
+    },
+    {
+        "id": 955,
+        "intentOfThisCode": "The code is intended to count the number of distinct solutions to the n-queens problem for a given integer n. It uses a backtracking algorithm to place queens column by column, utilizing arrays to track occupied rows and diagonals, and collects each valid board configuration in a list, ultimately returning the size of this list as the total count of distinct solutions."
+    },
+    {
+        "id": 965,
+        "intentOfThisCode": "The code intends to solve the problem of finding, for each query (x, y), the maximum value of nums1[j] + nums2[j] among all indices j where nums1[j] >= x and nums2[j] >= y, or return -1 if no such index exists. It attempts to achieve this by sorting the pairs (nums1[i], nums2[i]) in ascending order based on nums1, precomputing a suffix maximum array of nums2 values to efficiently determine the range of valid candidates for a given y constraint, building a sparse table for range maximum queries on the sum array (nums1[i] + nums2[i]), and then for each query using binary search to locate the valid starting and ending indices of candidate elements and querying the maximum sum within that range using the sparse table."
+    },
+    {
+        "id": 972,
+        "intentOfThisCode": "The code intends to solve the Jump Game II problem: given a 0-indexed array where each element represents the maximum forward jump length from that index, return the minimum number of jumps required to reach the last index from the first index. It attempts to use a dynamic programming approach by constructing a 'steps' array, where steps[i] stores the minimum number of jumps needed to reach index i, initializing reachable positions from the start and iteratively extending coverage based on jumps from subsequent indices."
+    },
+    {
+        "id": 976,
+        "intentOfThisCode": "To find and return any integer from the input array 'nums' that is neither the minimum nor the maximum value, given that all values are distinct. If the array contains two or fewer elements, such a number does not exist, so the function should return -1. For arrays with more than two elements, the code intends to return the second largest element after sorting, which would be guaranteed to lie strictly between the minimum and maximum values, thus satisfying the condition of being neither the minimum nor the maximum."
+    }
+]
