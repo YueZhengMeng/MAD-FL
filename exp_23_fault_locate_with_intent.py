@@ -84,7 +84,7 @@ async def process_all_code(dataset):
 
 if __name__ == "__main__":
     # 加载总数据集
-    dataset_path = os.path.join(os.path.dirname(__file__), "dataset/DebugBench/DebugBench.json")
+    dataset_path = os.path.join(os.path.dirname(__file__), "dataset/DebugBench/DebugBench4FL.json")
     with open(dataset_path, "r", encoding="utf-8") as f:
         dataset_all = json.load(f)
 

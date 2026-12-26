@@ -132,7 +132,7 @@ def calculate_similarity_distribution(similarities, bins=20):
 
 if __name__ == "__main__":
     # 加载消融实验数据集
-    dataset_path = os.path.join(os.path.dirname(__file__), "dataset/DebugBench/DebugBench_ablation.json")
+    dataset_path = os.path.join(os.path.dirname(__file__), "dataset/DebugBench/DebugBench4FL_ablation.json")
     with open(dataset_path, "r", encoding="utf-8") as f:
         dataset_ablation = json.load(f)
 
