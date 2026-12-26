@@ -349,7 +349,7 @@ class CodeReviewApp:
         save_path = filedialog.asksaveasfilename(
             defaultextension=".json",
             filetypes=[("JSON files", "*.json"), ("All files", "*.*")],
-            initialfile="DebugBench_reviewed.json",
+            initialfile="DebugBench_reviewed_step3.json",
             initialdir="./DebugBench",  # 设置默认保存路径
             title="Save Reviewed Data"
         )
@@ -376,7 +376,7 @@ class CodeReviewApp:
 if __name__ == "__main__":
     # --- 配置 ---
     start_index = 0  # 从哪一条数据开始 (0-based index)
-    JSON_FILE_PATH = "./DebugBench/DebugBench_need_review.json"  # 将这里替换为你的JSON文件路径
+    JSON_FILE_PATH = "./DebugBench/DebugBench_need_review_step2.json"  # 将这里替换为你的JSON文件路径
 
     root = tk.Tk()
     app = CodeReviewApp(root, JSON_FILE_PATH, start_index)

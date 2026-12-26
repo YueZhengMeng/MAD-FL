@@ -1,0 +1,285 @@
+[
+    {
+        "instance_id": 3022,
+        "slug_id": 4,
+        "solution_id": 2,
+        "buggy_code_id": 1,
+        "slug": "all-ancestors-of-a-node-in-a-directed-acyclic-graph",
+        "language": "python3",
+        "category": [
+            "syntax error"
+        ],
+        "subtype": [
+            "illegal comment"
+        ],
+        "question": "You are given a positive integer n representing the number of nodes of a Directed Acyclic Graph (DAG). The nodes are numbered from 0 to n - 1 (inclusive).\nYou are also given a 2D integer array edges, where edges[i] = [fromi, toi] denotes that there is a unidirectional edge from fromi to toi in the graph.\nReturn a list answer, where answer[i] is the list of ancestors of the ith node, sorted in ascending order.\nA node u is an ancestor of another node v if u can reach v via a set of edges.",
+        "examples": [
+            "Input: n = 8, edgeList = [[0,3],[0,4],[1,3],[2,4],[2,7],[3,5],[3,6],[3,7],[4,6]]\nOutput: [[],[],[],[0,1],[0,2],[0,1,3],[0,1,2,3,4],[0,1,2,3]]\nExplanation:\nThe above diagram represents the input graph.\n- Nodes 0, 1, and 2 do not have any ancestors.\n- Node 3 has two ancestors 0 and 1.\n- Node 4 has two ancestors 0 and 2.\n- Node 5 has three ancestors 0, 1, and 3.\n- Node 6 has five ancestors 0, 1, 2, 3, and 4.\n- Node 7 has four ancestors 0, 1, 2, and 3.",
+            "Input: n = 5, edgeList = [[0,1],[0,2],[0,3],[0,4],[1,2],[1,3],[1,4],[2,3],[2,4],[3,4]]\nOutput: [[],[0],[0,1],[0,1,2],[0,1,2,3]]\nExplanation:\nThe above diagram represents the input graph.\n- Node 0 does not have any ancestor.\n- Node 1 has one ancestor 0.\n- Node 2 has two ancestors 0 and 1.\n- Node 3 has three ancestors 0, 1, and 2.\n- Node 4 has four ancestors 0, 1, 2, and 3."
+        ],
+        "constraints": "1 <= n <= 1000\n0 <= edges.length <= min(2000, n * (n - 1) / 2)\nedges[i].length == 2\n0 <= fromi, toi <= n - 1\nfromi != toi\nThere are no duplicate edges.\nThe graph is directed and acyclic.",
+        "release_time": 1658785219,
+        "level": "medium",
+        "correct_code": "class Solution:\n    def getAncestors(self, n: int, edges: List[List[int]]) -> List[List[int]]:\n        graph = [[] for _ in range(n)]\n        indegrees = [0] * n\n        for edge in edges:\n            src, dest = edge[0], edge[1]\n            graph[src].append(dest)\n            indegrees[dest] += 1\n        queue = deque()\n        ans = [set() for _ in range(n)]\n        for i in range(len(indegrees)):\n            if(indegrees[i] == 0):\n                queue.append(i)\n        while queue:\n            cur = queue.pop()\n            for neighbor in graph[cur]:\n                ans[neighbor].add(cur)\n                ans[neighbor].update(ans[cur])\n                indegrees[neighbor] -= 1\n                if(indegrees[neighbor] == 0):\n                    queue.append(neighbor)\n        ans = [(sorted(list(s))) for s in ans]\n        return ans",
+        "solution_explanation": "```\\nclass Solution:\\n    def getAncestors(self, n: int, edges: List[List[int]]) -> List[List[int]]:\\n        #Use Kahn\\'s algorithm of toposort using a queue and bfs!\\n        graph = [[] for _ in range(n)]\\n        indegrees = [0] * n\\n        \\n        #Time: O(n^2)\\n        #Space: O(n^2 + n + n) -> O(n^2)\\n        \\n        #1st step: build adjacency list grpah and update the initial indegrees of every node!\\n        for edge in edges:\\n            src, dest = edge[0], edge[1]\\n            graph[src].append(dest)\\n            indegrees[dest] += 1\\n        \\n        \\n        queue = deque()\\n        ans = [set() for _ in range(n)]\\n        #2nd step: go through the indegrees array and add to queue for any node that has no ancestor!\\n        for i in range(len(indegrees)):\\n            if(indegrees[i] == 0):\\n                queue.append(i)\\n        \\n        #Kahn\\'s algorithm initiation!\\n        #while loop will run for each and every node in graph!\\n        #in worst case, adjacency list for one particular node may contain all other vertices!\\n        while queue:\\n            cur = queue.pop()\\n            \\n            #for each neighbor\\n            for neighbor in graph[cur]:\\n                #current node is ancestor to each and every neighboring node!\\n                ans[neighbor].add(cur)\\n                #every ancestor of current node is also an ancestor to the neighboring node!\\n                ans[neighbor].update(ans[cur])\\n                indegrees[neighbor] -= 1\\n                if(indegrees[neighbor] == 0):\\n                    queue.append(neighbor)\\n        \\n        #at the end, we should have set of ancestors for each and every node!\\n        #in worst case, set s for ith node could have all other vertices be ancestor to node i !\\n        ans = [(sorted(list(s))) for s in ans]\\n        return ans",
+        "buggy_code": "class Solution:\n    def getAncestors(self, n: int, edges: List[List[int]]) -> List[List[int]]:\n        graph = [[] for _ in range(n)]\n        indegrees = [0] * n\n        for edge in edges:\n            src, dest = edge[0], edge[1]\n            graph[src].append(dest)\n            indegrees[dest] += 1\n        queue = deque()\n        ans = [set() for _ in range(n)]\n        for i in range(len(indegrees)):\n            queue.append(i)\n        while queue:\n            cur = queue.pop()\n            for neighbor in graph[cur]:\n                ans[neighbor].add(cur)\n                ans[neighbor].update(ans[cur])\n                indegrees[neighbor] -= 1\n                if(indegrees[neighbor] == 0):\n                    queue.append(neighbor)\n        ans = [(sorted(list(s))) for s in ans]\n        return ans",
+        "bug_explanation": [
+            "The condition checking whether a node has no ancestors, which determines its addition to the queue, is commented."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                12,
+                13
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            12,
+            13
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                12
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            12
+        ]
+    },
+    {
+        "instance_id": 1200,
+        "slug_id": 31,
+        "solution_id": 1,
+        "buggy_code_id": 5,
+        "slug": "calculate-money-in-leetcode-bank",
+        "language": "cpp",
+        "category": [
+            "reference error"
+        ],
+        "subtype": [
+            "undefined methods"
+        ],
+        "question": "Hercy wants to save money for his first car. He puts money in the Leetcode bank every day.\nHe starts by putting in $1 on Monday, the first day. Every day from Tuesday to Sunday, he will put in $1 more than the day before. On every subsequent Monday, he will put in $1 more than the previous Monday. \nGiven n, return the total amount of money he will have in the Leetcode bank at the end of the nth day.",
+        "examples": [
+            "Input: n = 4\nOutput: 10\nExplanation: After the 4th day, the total is 1 + 2 + 3 + 4 = 10.",
+            "Input: n = 10\nOutput: 37\nExplanation: After the 10th day, the total is (1 + 2 + 3 + 4 + 5 + 6 + 7) + (2 + 3 + 4) = 37. Notice that on the 2nd Monday, Hercy only puts in $2.",
+            "Input: n = 20\nOutput: 96\nExplanation: After the 20th day, the total is (1 + 2 + 3 + 4 + 5 + 6 + 7) + (2 + 3 + 4 + 5 + 6 + 7 + 8) + (3 + 4 + 5 + 6 + 7 + 8) = 96."
+        ],
+        "constraints": "1 <= n <= 1000",
+        "release_time": 1677320292,
+        "level": "easy",
+        "correct_code": "class Solution {\npublic:\n    int Rem(int a) {\n        return (a * (a+1) )/2;\n    }\n    int totalMoney(int n) {\n        int ans = 0,dif=28;\n        int a = 0;\n        a = n/7;\n        for(int i=0;i<a;i++) {\n            ans+=dif;\n            dif+=7;\n        }\n        int b = n%7;\n        int ad = Rem(b);\n        ad+= a*b;\n        ans+=ad;\n        return ans;\n    }\n};",
+        "solution_explanation": "\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\nBasically This Question Try to Test Pattern Finding Skill.\\nThis Problem has 2 things two Consider.\\n1) Firstly We Divide n by 7 ( as Week is of  Days ) So that We get Value Which Indicates that Total Number of Weeks need to Consider in Final Answer.\\n\\n2) Now We Do n%7 which gives answer between 0 to 6 which indicates Remaining Days after Step 1. So We need To calculate Sum of Savings for That n%7 days Separately.\\n\\nAs Sum of\\n \\nWeek 1 : 28\\nWeek 2 : 35\\nWeek 3 : 42\\nWeek 4 : 49\\nWeek 5 : 56\\nand so on...\\n Indicates Pattern that We only need How many Whole Week Need to Consider in answer and that We got in Step 1.\\nSo add 28+35+.. upto n/7 terms\\n\\n\\nNow , In Step 2 , We need to consider Saving For Remainig Days which is n%7.\\nSuppose Rem Day is B then B*(B+1)/2 Will be Saving at B day of Week 1.We know that we have n/7 week so n/7*b will be added to B*(B+1)/2\\n.This is Final answer of Step 2.\\n\\n3) Add Both answer of Step 1 and Step 2.\\n\\n\\n\\n# Code\\n```\\nclass Solution {\\npublic:\\n    int Rem(int a)\\n    {\\n        return (a * (a+1) )/2;\\n    }\\n    int totalMoney(int n) {\\n        int ans = 0,dif=28;\\n        int a = 0;\\n\\n        a = n/7;\\n        \\n        for(int i=0;i<a;i++)\\n        {\\n            ans+=dif;\\n            dif+=7;\\n        }\\n\\n        int b = n%7;\\n        int ad = Rem(b);\\n        ad+= a*b;\\n\\n        ans+=ad;\\n\\n\\n        return ans;\\n    }\\n};\\n```",
+        "buggy_code": "class Solution {\npublic:\n    int Rem(int a);\n    int totalMoney(int n) {\n        int ans = 0,dif=28;\n        int a = 0;\n        a = n/7;\n        for(int i=0;i<a;i++) {\n            ans+=dif;\n            dif+=7;\n        }\n        int b = n%7;\n        int ad = Rem(b);\n        ad+= a*b;\n        ans+=ad;\n        return ans;\n    }\n};",
+        "bug_explanation": [
+            "The 'Rem' method is declared but never defined, causing an undefined method error."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                3,
+                4,
+                5
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            3,
+            4,
+            5
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                3
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            3
+        ]
+    },
+    {
+        "instance_id": 3311,
+        "slug_id": 44,
+        "solution_id": 2,
+        "buggy_code_id": 4,
+        "slug": "lexicographically-smallest-string-after-substring-operation",
+        "language": "python3",
+        "category": [
+            "multiple error"
+        ],
+        "subtype": [
+            "triple"
+        ],
+        "question": "You are given a string s consisting of only lowercase English letters. In one operation, you can do the following:\n\nSelect any non-empty substring of s, possibly the entire string, then replace each one of its characters with the previous character of the English alphabet. For example, 'b' is converted to 'a', and 'a' is converted to 'z'.\n\nReturn the lexicographically smallest string you can obtain after performing the above operation exactly once.\nA substring is a contiguous sequence of characters in a string.\nA string x is lexicographically smaller than a string y of the same length if x[i] comes before y[i] in alphabetic order for the first position i such that x[i] != y[i].",
+        "examples": [
+            "Input: s = \"cbabc\"\nOutput: \"baabc\"\nExplanation: We apply the operation on the substring starting at index 0, and ending at index 1 inclusive. \nIt can be proven that the resulting string is the lexicographically smallest.",
+            "Input: s = \"acbbc\"\nOutput: \"abaab\"\nExplanation: We apply the operation on the substring starting at index 1, and ending at index 4 inclusive. \nIt can be proven that the resulting string is the lexicographically smallest.",
+            "Input: s = \"leetcode\"\nOutput: \"kddsbncd\"\nExplanation: We apply the operation on the entire string. \nIt can be proven that the resulting string is the lexicographically smallest."
+        ],
+        "constraints": "1 <= s.length <= 3 * 105\ns consists of lowercase English letters",
+        "release_time": 1687376944,
+        "level": "medium",
+        "correct_code": "class Solution:\n    def smallestString(self, s: str) -> str:\n        if len(check:=set(s))==1 and check != {'a'}:\n            return chr(ord(s[0])-1)*(len(s))\n        contiguous,change,ct1,ct2 = True,False,0,0\n        for i in s:\n            if i == 'a':ct1+=1\n            else:break\n        ans='' + 'a' * ct1\n        s = s[ct1:]\n        for cha in s:\n            ct2+=1\n            if cha != 'a':\n                ans+=chr(ord(cha)-1)\n                change=True\n                continue\n            else:\n                ans+=cha\n                if change:\n                    contiguous = False\n            if not contiguous:\n                break\n        return ans+s[ct2:] if change else ans[:-1]+'z'",
+        "solution_explanation": "![image.png](https://assets.leetcode.com/users/images/87e1aa4c-6441-4d67-b2fb-846fc3897b29_1687376176.900977.png)\\n\\n\\n\\n# Complexity\\n- Time complexity:O(n)\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- Space complexity:O(n)\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\nclass Solution:\\n    def smallestString(self, s: str) -> str:\\n        \\n        if len(check:=set(s))==1 and check != {\\'a\\'}: \\n            return chr(ord(s[0])-1)*(len(s))              # zzzz > yyyy , aaaa -X-> zzzz\\n        contiguous,change,ct1,ct2 = True,False,0,0\\n\\n        for i in s:                                       # deal with begin string = \\'aaaa....\\', speed up the traversal speed.\\n            if i == \\'a\\':ct1+=1                                                  \\n            else:break\\n        ans=\\'\\' + \\'a\\' * ct1\\n        s = s[ct1:]\\n     \\n        for cha in s:\\n            ct2+=1\\n            if cha != \\'a\\':\\n                ans+=chr(ord(cha)-1)\\n                change=True                               # record operation at least once.\\n                continue\\n            else:\\n                ans+=cha                                  # because \\'a\\' can\\'t converted to \\'z\\'\\n                if change:                                # once the change has been made, you can stop when you encounter \\'a\\'\\n                    contiguous = False\\n            if not contiguous:                            # then break , add the remaining string to the end of the ans.\\n                break\\n        return ans+s[ct2:] if change else ans[:-1]+\\'z\\'    # check if it consists entirely of the letter \"a.\"  \\'aaaa\\' > \\'aaaz\\'\\n```\\n\\nMy English may not be very good, but I hope I can still assist you. :>\\n\\n\\n\\n\\n",
+        "buggy_code": "class Solution:\n    def smallestString(self, s: str) -> str:\n        if len(check:=set(s))==1 and check != \"{'a'}\":\n        contiguous,change,ct1,ct2 = True,False,0,0\n        for i in s:\n            if i == 'a':ct1+=1\n            else:break\n        ans='' + 'a' * ct1\n        s = s[ct1:]\n        for cha in s:\n            ct2+=1\n            if cha != 'a':\n                ans+=chr(ord(cha)-1)\n                change=True\n                continue\n            else:\n                ans+=cha\n                if change:\n                    contiguous = False\n            if nocontio2u:\n                 otis=Flseifnot\n                break\n        return ans+s[ct2:] if change else ans[:-1]+'z'",
+        "bug_explanation": [
+            "a mixture of operation error, unclosed string, wrong comment mark"
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                3,
+                4,
+                21
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            3,
+            4,
+            21
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                3,
+                20,
+                21
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            3,
+            20,
+            21
+        ]
+    },
+    {
+        "instance_id": 2032,
+        "slug_id": 158,
+        "solution_id": 2,
+        "buggy_code_id": 9,
+        "slug": "count-negative-numbers-in-a-sorted-matrix",
+        "language": "java",
+        "category": [
+            "multiple error"
+        ],
+        "subtype": [
+            "double"
+        ],
+        "question": "Given a m x n matrix grid which is sorted in non-increasing order both row-wise and column-wise, return the number of negative numbers in grid.",
+        "examples": [
+            "Input: grid = [[4,3,2,-1],[3,2,1,-1],[1,1,-1,-2],[-1,-1,-2,-3]]\nOutput: 8\nExplanation: There are 8 negatives number in the matrix.",
+            "Input: grid = [[3,2],[1,0]]\nOutput: 0"
+        ],
+        "constraints": "m == grid.length\nn == grid[i].length\n1 <= m, n <= 100\n-100 <= grid[i][j] <= 100",
+        "release_time": 1686193447,
+        "level": "easy",
+        "correct_code": "class Solution:\n    def countNegatives(self, grid: List[List[int]]) -> int:\n        ROWS, COLS = len(grid), len(grid[0])\n        negatives = 0\n        col = 0\n        for row in range(ROWS - 1, -1, -1):\n            while col < COLS and grid[row][col] >= 0:\n                col += 1\n            negatives += COLS - col\n        return negatives",
+        "solution_explanation": "# Intuition\\nThe key idea is to take advantage of the sorted nature of the matrix, where both the rows and columns are sorted in non-increasing order. This means that once we find a negative number in a row, all the following numbers in that row will also be negative. Similarly, if a cell at the top of a column is negative, all the cells below it in that column will also be negative.\\n\\n# Approach\\nNegative numbers will form a staircase. So we start from the bottom-left, and follow along the staircase. For each row, we find the edge of the staircase, add all the count of elements to the right to the answer, and then move up a row and repeat.\\n\\n# Complexity\\n- Time complexity: O(m + n) - We visit each row and column at most once.\\n\\n- Space complexity: O(1)\\n\\n# Code\\n```\\nclass Solution:\\n    def countNegatives(self, grid: List[List[int]]) -> int:\\n        ROWS, COLS = len(grid), len(grid[0])\\n        negatives = 0\\n        col = 0\\n        for row in range(ROWS - 1, -1, -1):\\n            while col < COLS and grid[row][col] >= 0:\\n                col += 1\\n            negatives += COLS - col\\n        return negatives\\n\\n```\\n\\n# Get Faster Interview Prep Results with Top Algos\\nWe all know how time-consuming it is to prepare for interviews and how frustratingly difficult it is to improve. We made **Top Algos** - a tool recommends the perfect algorithm problem based on your current skill level to help you improve the fastest in the shortest amount of time. Top Algos is your personalized coach that learns your skill level and finds the best problem you need to solve to improve.\\n\\nThe beta version of the product is available for **free** right now! You can sign up at https://topalgos.xyz/.",
+        "buggy_code": "class Solution:\n    def countNegatives(self, grid: List[List[int]]) -> int:\n        ROWS, COLS = len(grid), len(grid[0])\n        negatives = 0\n        for row in range(ROWS - 1, -1, -1):\n            col = 0\n            while col <= COLS and grid[row][col] >= 0:\n                col += 1\n            negatives += COLS - col\n        return negatives",
+        "bug_explanation": [
+            "a mixture of colon missing, indexing error"
+        ],
+        "reverse_label_details": {
+            "added": [
+                5
+            ],
+            "removed": [],
+            "modified": [
+                7
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            5,
+            7
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                6,
+                7
+            ],
+            "removed": [
+                5
+            ],
+            "deleted_marker": [
+                5
+            ]
+        },
+        "labels": [
+            5,
+            6,
+            7
+        ]
+    },
+    {
+        "instance_id": 3025,
+        "slug_id": 516,
+        "solution_id": 1,
+        "buggy_code_id": 1,
+        "slug": "minimum-fuel-cost-to-report-to-the-capital",
+        "language": "python3",
+        "category": [
+            "syntax error"
+        ],
+        "subtype": [
+            "illegal comment"
+        ],
+        "question": "There is a tree (i.e., a connected, undirected graph with no cycles) structure country network consisting of n cities numbered from 0 to n - 1 and exactly n - 1 roads. The capital city is city 0. You are given a 2D integer array roads where roads[i] = [ai, bi] denotes that there exists a bidirectional road connecting cities ai and bi.\nThere is a meeting for the representatives of each city. The meeting is in the capital city.\nThere is a car in each city. You are given an integer seats that indicates the number of seats in each car.\nA representative can use the car in their city to travel or change the car and ride with another representative. The cost of traveling between two cities is one liter of fuel.\nReturn the minimum number of liters of fuel to reach the capital city.",
+        "examples": [
+            "Input: roads = [[0,1],[0,2],[0,3]], seats = 5\nOutput: 3\nExplanation: \n- Representative1 goes directly to the capital with 1 liter of fuel.\n- Representative2 goes directly to the capital with 1 liter of fuel.\n- Representative3 goes directly to the capital with 1 liter of fuel.\nIt costs 3 liters of fuel at minimum. \nIt can be proven that 3 is the minimum number of liters of fuel needed.",
+            "Input: roads = [[3,1],[3,2],[1,0],[0,4],[0,5],[4,6]], seats = 2\nOutput: 7\nExplanation: \n- Representative2 goes directly to city 3 with 1 liter of fuel.\n- Representative2 and representative3 go together to city 1 with 1 liter of fuel.\n- Representative2 and representative3 go together to the capital with 1 liter of fuel.\n- Representative1 goes directly to the capital with 1 liter of fuel.\n- Representative5 goes directly to the capital with 1 liter of fuel.\n- Representative6 goes directly to city 4 with 1 liter of fuel.\n- Representative4 and representative6 go together to the capital with 1 liter of fuel.\nIt costs 7 liters of fuel at minimum. \nIt can be proven that 7 is the minimum number of liters of fuel needed.",
+            "Input: roads = [], seats = 1\nOutput: 0\nExplanation: No representatives need to travel to the capital city."
+        ],
+        "constraints": "1 <= n <= 105\nroads.length == n - 1\nroads[i].length == 2\n0 <= ai, bi < n\nai != bi\nroads represents a valid tree.\n1 <= seats <= 105",
+        "release_time": 1676207658,
+        "level": "medium",
+        "correct_code": "class Solution:\n    def minimumFuelCost(self, roads: List[List[int]], seats: int) -> int:\n        adjacencyList = [[] for i in range(len(roads) + 1)]\n        res = [0]\n        for road in roads :\n            adjacencyList[road[0]].append(road[1])\n            adjacencyList[road[1]].append(road[0])\n        visited = [0 for i in range(len(roads) + 1)]\n        visited[0]=1\n        def dfs(i,visited):\n            if visited[i] == 1:\n                return 0\n            visited[i] = 1\n            tot = 1\n            for k in adjacencyList[i]:\n                tot += dfs(k,visited)\n            if tot%seats == 0:\n                res[0] += tot//seats\n            else :\n                res[0] += tot//seats + 1\n            return tot\n        for i in adjacencyList[0]:\n            total = dfs(i,visited)\n        return res[0]",
+        "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\nIt can be observed that the problem can be solved using a single pass DFS.\\n\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\nDFS through every adjacent vertex to 0 and return the total number of passengers travelling from the nth city when returning the function.\\nUpdate res variable before returning to sum the fuel cost.\\n\\n# Complexity\\n- Time complexity:\\nO(n)\\n\\n- Space complexity:\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\nO(n)\\n# Code\\n```\\nclass Solution:\\n    def minimumFuelCost(self, roads: List[List[int]], seats: int) -> int:\\n        adjacencyList = [[] for i in range(len(roads) + 1)]\\n        res = [0]\\n        for road in roads : \\n            adjacencyList[road[0]].append(road[1])\\n            adjacencyList[road[1]].append(road[0])\\n        visited = [0 for i in range(len(roads) + 1)]\\n        visited[0]=1\\n        def dfs(i,visited):\\n            if visited[i] == 1:\\n                return 0\\n            visited[i] = 1\\n            tot = 1\\n            for k in adjacencyList[i]:\\n                tot += dfs(k,visited)\\n            if tot%seats == 0:\\n                res[0] += tot//seats\\n            else :\\n                res[0] += tot//seats + 1\\n            return tot\\n        for i in adjacencyList[0]:\\n            total = dfs(i,visited)\\n        return res[0]\\n\\n```",
+        "buggy_code": "class Solution:\n    def minimumFuelCost(self, roads: List[List[int]], seats: int) -> int:\n        adjacencyList = [[] for i in range(len(roads) + 1)]\n        res = [0]\n        adjacencyList[road[0]].append(road[1])\n        adjacencyList[road[1]].append(road[0])\n        visited = [0 for i in range(len(roads) + 1)]\n        visited[0]=1\n        def dfs(i,visited):\n            if visited[i] == 1:\n                return 0\n            visited[i] = 1\n            tot = 1\n            for k in adjacencyList[i]:\n                tot += dfs(k,visited)\n            if tot%seats == 0:\n                res[0] += tot//seats\n            else :\n                res[0] += tot//seats + 1\n            return tot\n        for i in adjacencyList[0]:\n            total = dfs(i,visited)\n        return res[0]",
+        "bug_explanation": [
+            "By adding \"#\" before the loop, it becomes a comment, hence the loop doesn't execute."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                5,
+                6,
+                7
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            5,
+            6,
+            7
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                5,
+                6
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            5,
+            6
+        ]
+    }
+]

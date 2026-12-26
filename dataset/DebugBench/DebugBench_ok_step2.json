@@ -3960,10 +3960,12 @@
         "language": "cpp",
         "category": [
             "multiple error",
+            "multiple error",
             "multiple error"
         ],
         "subtype": [
             "triple",
+            "quadruple",
             "quadruple"
         ],
         "question": "Write a function to find the longest common prefix string amongst an array of strings.\nIf there is no common prefix, return an empty string \"\".",
@@ -3979,7 +3981,8 @@
         "buggy_code": "class Solution {\npublic:\n    string longestCommonPrefix(vector<string>& str) {\n        sort(str.begin(), str.end());\n        string ans=\";\n        for(int i=0;i<=str[0].length();i++) {\n            if(str[0][i]!=str[str.size()][i])\n                break;\n            ans+=str[0][i];\n        }\n        return ans;\n    }\n};",
         "bug_explanation": [
             "a mixture of indexing error, unclosed string, conditional statement error",
-            "a mixture of indexing error, unclosed string, conditional statement error, colon missing"
+            "a mixture of indexing error, unclosed string, conditional statement error, colon missing",
+            "a mixture of indexing error, unclosed string, conditional statement error, parentheses mismatch"
         ],
         "reverse_label_details": {
             "added": [],
@@ -4216,64 +4219,6 @@
             "deleted_marker": []
         },
         "labels": [
-            6,
-            7
-        ]
-    },
-    {
-        "instance_id": 1051,
-        "slug_id": 13,
-        "solution_id": 1,
-        "buggy_code_id": 27,
-        "slug": "longest-common-prefix",
-        "language": "cpp",
-        "category": [
-            "multiple error"
-        ],
-        "subtype": [
-            "quadruple"
-        ],
-        "question": "Write a function to find the longest common prefix string amongst an array of strings.\nIf there is no common prefix, return an empty string \"\".",
-        "examples": [
-            "Input: strs = [\"flower\",\"flow\",\"flight\"]\nOutput: \"fl\"",
-            "Input: strs = [\"dog\",\"racecar\",\"car\"]\nOutput: \"\"\nExplanation: There is no common prefix among the input strings."
-        ],
-        "constraints": "1 <= strs.length <= 200\n0 <= strs[i].length <= 200\nstrs[i] consists of only lowercase English letters.",
-        "release_time": 1692119515,
-        "level": "easy",
-        "correct_code": "class Solution {\npublic:\n    string longestCommonPrefix(vector<string>& str) {\n        sort(str.begin(), str.end());\n        string ans=\"\";\n        for(int i=0;i<str[0].length();i++) {\n            if(str[0][i]!=str[str.size()-1][i])\n                break;\n            ans+=str[0][i];\n        }\n        return ans;\n    }\n};",
-        "solution_explanation": "# Approach\\n<!-- Describe your approach to solving the problem. -->\\nWhen you sort an array, it is enough to check for the common characters of the the first & last string of the sorted vector.\\n\\n# Code\\n```\\nclass Solution {\\npublic:\\n    string longestCommonPrefix(vector<string>& str) \\n    {\\n        sort(str.begin(), str.end()); //sorting the array\\n        string ans=\"\"; //creating a new empty string to store the common prefixes\\n        for(int i=0;i<str[0].length();i++) // max iterations = length of the first string\\n        {\\n            if(str[0][i]!=str[str.size()-1][i]) // checking the characters of the first and last string\\n                break;\\n            ans+=str[0][i]; // concatinate if the characters are matching\\n        }\\n        return ans;\\n    }\\n};\\n```",
-        "buggy_code": "class Solution {\npublic:\n    string longestCommonPrefix(vector<string>& str) {\n        sort(str.begin(), str.end());\n        string ans=\";\n        for(int i=0;i<=str[0].length();i++) {\n            if(str[0][i]!=str[str.size()][i])\n                break;\n            ans+=str[0][i];\n        }\n        return ans;\n    }\n};",
-        "bug_explanation": [
-            "a mixture of indexing error, unclosed string, conditional statement error, parentheses mismatch"
-        ],
-        "reverse_label_details": {
-            "added": [],
-            "removed": [],
-            "modified": [
-                5,
-                6,
-                7
-            ],
-            "deleted_marker": []
-        },
-        "reverse_labels": [
-            5,
-            6,
-            7
-        ],
-        "label_details": {
-            "added": [],
-            "modified": [
-                5,
-                6,
-                7
-            ],
-            "removed": [],
-            "deleted_marker": []
-        },
-        "labels": [
-            5,
             6,
             7
         ]
@@ -7252,10 +7197,12 @@
         "slug": "largest-substring-between-two-equal-characters",
         "language": "cpp",
         "category": [
+            "multiple error",
             "multiple error"
         ],
         "subtype": [
-            "triple"
+            "triple",
+            "quadruple"
         ],
         "question": "Given a string s, return the length of the longest substring between two equal characters, excluding the two characters. If there is no such substring return -1.\nA substring is a contiguous sequence of characters within a string.",
         "examples": [
@@ -7270,7 +7217,8 @@
         "solution_explanation": "# Complexity\\n- Time complexity:O(n)\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- Space complexity:O(1)\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\nclass Solution {\\npublic:\\n    int maxLengthBetweenEqualCharacters(string s) {\\n        int v[26];\\n        memset(v,-1,sizeof v);\\n        int ans=-1;\\n        for(int i=0;i<s.size();i++){\\n            if(v[s[i]-\\'a\\']==-1){\\n                v[s[i]-\\'a\\']=i;\\n            }\\n            int res=i-v[s[i]-\\'a\\']-1;\\n            ans=max(ans,res);\\n        }\\n        return ans;\\n    }\\n};\\n```",
         "buggy_code": "class Solution {\npublic:\n    int maxLengthBetweenEqualCharacters(string s) {\n        int v[26];\n        memset(v,-1,sizeof v);\n        int ans=-1;\n            if(v[s[i]-'a']==-1){\n                v[s[i]-'a' \"=i;\n            }\n            int res= computeResult(i, v, s);\n            ans=max(ans,res);\n        }\n        return ans;\n    }\n};",
         "bug_explanation": [
-            "a mixture of wrong comment mark, unclosed string, undefined methods"
+            "a mixture of wrong comment mark, unclosed string, undefined methods",
+            "a mixture of wrong comment mark, unclosed string, conditional statement error, undefined methods"
         ],
         "reverse_label_details": {
             "added": [
@@ -7364,69 +7312,6 @@
             7,
             9,
             11
-        ]
-    },
-    {
-        "instance_id": 1085,
-        "slug_id": 21,
-        "solution_id": 1,
-        "buggy_code_id": 14,
-        "slug": "largest-substring-between-two-equal-characters",
-        "language": "cpp",
-        "category": [
-            "multiple error"
-        ],
-        "subtype": [
-            "quadruple"
-        ],
-        "question": "Given a string s, return the length of the longest substring between two equal characters, excluding the two characters. If there is no such substring return -1.\nA substring is a contiguous sequence of characters within a string.",
-        "examples": [
-            "Input: s = \"aa\"\nOutput: 0\nExplanation: The optimal substring here is an empty substring between the two 'a's.",
-            "Input: s = \"abca\"\nOutput: 2\nExplanation: The optimal substring here is \"bc\".",
-            "Input: s = \"cbzxy\"\nOutput: -1\nExplanation: There are no characters that appear twice in s."
-        ],
-        "constraints": "1 <= s.length <= 300\ns contains only lowercase English letters.",
-        "release_time": 1673405367,
-        "level": "easy",
-        "correct_code": "class Solution {\npublic:\n    int maxLengthBetweenEqualCharacters(string s) {\n        int v[26];\n        memset(v,-1,sizeof v);\n        int ans=-1;\n        for(int i=0;i<s.size();i++){\n            if(v[s[i]-'a']==-1){\n                v[s[i]-'a']=i;\n            }\n            int res=i-v[s[i]-'a']-1;\n            ans=max(ans,res);\n        }\n        return ans;\n    }\n};",
-        "solution_explanation": "# Complexity\\n- Time complexity:O(n)\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- Space complexity:O(1)\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\nclass Solution {\\npublic:\\n    int maxLengthBetweenEqualCharacters(string s) {\\n        int v[26];\\n        memset(v,-1,sizeof v);\\n        int ans=-1;\\n        for(int i=0;i<s.size();i++){\\n            if(v[s[i]-\\'a\\']==-1){\\n                v[s[i]-\\'a\\']=i;\\n            }\\n            int res=i-v[s[i]-\\'a\\']-1;\\n            ans=max(ans,res);\\n        }\\n        return ans;\\n    }\\n};\\n```",
-        "buggy_code": "class Solution {\npublic:\n    int maxLengthBetweenEqualCharacters(string s) {\n        int v[26];\n        memset(v,-1,sizeof v);\n        int ans=-1;\n            if(v[s[i]-'a']==-1){\n                v[s[i]-'a' \"=i;\n            }\n            int res= computeResult(i, v, s);\n            ans=max(ans,res);\n        }\n        return ans;\n    }\n};",
-        "bug_explanation": [
-            "a mixture of wrong comment mark, unclosed string, conditional statement error, undefined methods"
-        ],
-        "reverse_label_details": {
-            "added": [
-                7
-            ],
-            "removed": [],
-            "modified": [
-                9,
-                11
-            ],
-            "deleted_marker": []
-        },
-        "reverse_labels": [
-            7,
-            9,
-            11
-        ],
-        "label_details": {
-            "added": [],
-            "modified": [
-                8,
-                10
-            ],
-            "removed": [
-                7
-            ],
-            "deleted_marker": [
-                7
-            ]
-        },
-        "labels": [
-            7,
-            8,
-            10
         ]
     },
     {
@@ -7590,10 +7475,12 @@
         "slug": "merge-two-binary-trees",
         "language": "cpp",
         "category": [
+            "syntax error",
             "syntax error"
         ],
         "subtype": [
-            "illegal separation"
+            "illegal separation",
+            "missing colons"
         ],
         "question": "You are given two binary trees root1 and root2.\nImagine that when you put one of them to cover the other, some nodes of the two trees are overlapped while the others are not. You need to merge the two trees into a new binary tree. The merge rule is that if two nodes overlap, then sum node values up as the new value of the merged node. Otherwise, the NOT null node will be used as the node of the new tree.\nReturn the merged tree.\nNote: The merging process must start from the root nodes of both trees.",
         "examples": [
@@ -7607,7 +7494,8 @@
         "solution_explanation": "\\n# Code\\n```\\n/**\\n * Definition for a binary tree node.\\n * struct TreeNode {\\n *     int val;\\n *     TreeNode *left;\\n *     TreeNode *right;\\n *     TreeNode() : val(0), left(nullptr), right(nullptr) {}\\n *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\\n *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}\\n * };\\n */\\nclass Solution {\\npublic:\\n    TreeNode* mergeTrees(TreeNode* t1, TreeNode* t2) {\\n        if ( t1 && t2 ) {\\n            TreeNode * root = new TreeNode(t1->val + t2->val);\\n            root->left = mergeTrees(t1->left, t2->left);\\n            root->right = mergeTrees(t1->right, t2->right);\\n            return root;\\n        } else {\\n            return t1 ? t1 : t2;\\n        }\\n    }\\n};\\n```\\nPlease **UPVOTE** if it helps \\u2764\\uFE0F\\uD83D\\uDE0A\\nThank You and Happy To Help You!!",
         "buggy_code": "class Solution {\npublic:\n    TreeNode* mergeTrees(TreeNode* t1, TreeNode* t2) {\n        if ( t1 && t2 ) {\n            TreeNode * root = new TreeNode(t1->val + t2->val);\n            root->left = mergeTrees(t1->left, t2->left)\n            root->right = mergeTrees(t1->right, t2->right);\n            return root;\n        } else {\n            return t1 ? t1 : t2;\n        }\n    }\n};",
         "bug_explanation": [
-            "The semicolon is missing after the statement where root->left is assigned, causing a syntax error."
+            "The semicolon is missing after the statement where root->left is assigned, causing a syntax error.",
+            "The missing semicolon after mergeTrees(t1->left, t2->left) causes a compilation error."
         ],
         "reverse_label_details": {
             "added": [],
@@ -7792,56 +7680,6 @@
         "labels": [
             6,
             7
-        ]
-    },
-    {
-        "instance_id": 749,
-        "slug_id": 22,
-        "solution_id": 1,
-        "buggy_code_id": 5,
-        "slug": "merge-two-binary-trees",
-        "language": "cpp",
-        "category": [
-            "syntax error"
-        ],
-        "subtype": [
-            "missing colons"
-        ],
-        "question": "You are given two binary trees root1 and root2.\nImagine that when you put one of them to cover the other, some nodes of the two trees are overlapped while the others are not. You need to merge the two trees into a new binary tree. The merge rule is that if two nodes overlap, then sum node values up as the new value of the merged node. Otherwise, the NOT null node will be used as the node of the new tree.\nReturn the merged tree.\nNote: The merging process must start from the root nodes of both trees.",
-        "examples": [
-            "Input: root1 = [1,3,2,5], root2 = [2,1,3,null,4,null,7]\nOutput: [3,4,5,5,4,null,7]",
-            "Input: root1 = [1], root2 = [1,2]\nOutput: [2,2]"
-        ],
-        "constraints": "The number of nodes in both trees is in the range [0, 2000].\n-104 <= Node.val <= 104",
-        "release_time": 1673784101,
-        "level": "easy",
-        "correct_code": "class Solution {\npublic:\n    TreeNode* mergeTrees(TreeNode* t1, TreeNode* t2) {\n        if ( t1 && t2 ) {\n            TreeNode * root = new TreeNode(t1->val + t2->val);\n            root->left = mergeTrees(t1->left, t2->left);\n            root->right = mergeTrees(t1->right, t2->right);\n            return root;\n        } else {\n            return t1 ? t1 : t2;\n        }\n    }\n};",
-        "solution_explanation": "\\n# Code\\n```\\n/**\\n * Definition for a binary tree node.\\n * struct TreeNode {\\n *     int val;\\n *     TreeNode *left;\\n *     TreeNode *right;\\n *     TreeNode() : val(0), left(nullptr), right(nullptr) {}\\n *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\\n *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}\\n * };\\n */\\nclass Solution {\\npublic:\\n    TreeNode* mergeTrees(TreeNode* t1, TreeNode* t2) {\\n        if ( t1 && t2 ) {\\n            TreeNode * root = new TreeNode(t1->val + t2->val);\\n            root->left = mergeTrees(t1->left, t2->left);\\n            root->right = mergeTrees(t1->right, t2->right);\\n            return root;\\n        } else {\\n            return t1 ? t1 : t2;\\n        }\\n    }\\n};\\n```\\nPlease **UPVOTE** if it helps \\u2764\\uFE0F\\uD83D\\uDE0A\\nThank You and Happy To Help You!!",
-        "buggy_code": "class Solution {\npublic:\n    TreeNode* mergeTrees(TreeNode* t1, TreeNode* t2) {\n        if ( t1 && t2 ) {\n            TreeNode * root = new TreeNode(t1->val + t2->val);\n            root->left = mergeTrees(t1->left, t2->left)\n            root->right = mergeTrees(t1->right, t2->right);\n            return root;\n        } else {\n            return t1 ? t1 : t2;\n        }\n    }\n};",
-        "bug_explanation": [
-            "The missing semicolon after mergeTrees(t1->left, t2->left) causes a compilation error."
-        ],
-        "reverse_label_details": {
-            "added": [],
-            "removed": [],
-            "modified": [
-                6
-            ],
-            "deleted_marker": []
-        },
-        "reverse_labels": [
-            6
-        ],
-        "label_details": {
-            "added": [],
-            "modified": [
-                6
-            ],
-            "removed": [],
-            "deleted_marker": []
-        },
-        "labels": [
-            6
         ]
     },
     {
@@ -10889,60 +10727,11 @@
         "slug": "calculate-money-in-leetcode-bank",
         "language": "python3",
         "category": [
-            "logic error"
-        ],
-        "subtype": [
-            "variable error"
-        ],
-        "question": "Hercy wants to save money for his first car. He puts money in the Leetcode bank every day.\nHe starts by putting in $1 on Monday, the first day. Every day from Tuesday to Sunday, he will put in $1 more than the day before. On every subsequent Monday, he will put in $1 more than the previous Monday. \nGiven n, return the total amount of money he will have in the Leetcode bank at the end of the nth day.",
-        "examples": [
-            "Input: n = 4\nOutput: 10\nExplanation: After the 4th day, the total is 1 + 2 + 3 + 4 = 10.",
-            "Input: n = 10\nOutput: 37\nExplanation: After the 10th day, the total is (1 + 2 + 3 + 4 + 5 + 6 + 7) + (2 + 3 + 4) = 37. Notice that on the 2nd Monday, Hercy only puts in $2.",
-            "Input: n = 20\nOutput: 96\nExplanation: After the 20th day, the total is (1 + 2 + 3 + 4 + 5 + 6 + 7) + (2 + 3 + 4 + 5 + 6 + 7 + 8) + (3 + 4 + 5 + 6 + 7 + 8) = 96."
-        ],
-        "constraints": "1 <= n <= 1000",
-        "release_time": 1691471559,
-        "level": "easy",
-        "correct_code": "class Solution:\n    def totalMoney(self, n: int) -> int:\n        income=1;a=[1];ans=0\n        for i in range(n):\n            if i%7==0 and i!=0:income=(a[len(a)-7])\n            ans+=income;income+=1;a.append(income)\n        return ans",
-        "solution_explanation": "![image.png](https://assets.leetcode.com/users/images/2f3418d9-04d9-483c-a41f-87c71b45cc76_1691471550.6305616.png)\\n\\n# Code\\n```\\nclass Solution:\\n    def totalMoney(self, n: int) -> int:\\n        income=1;a=[1];ans=0\\n        for i in range(n):\\n            if i%7==0 and i!=0:income=(a[len(a)-7])\\n            ans+=income;income+=1;a.append(income)      \\n        return ans\\n```",
-        "buggy_code": "class Solution:\n    def totalMoney(self, n: int) -> int:\n        income=1;a=[1];ans=0\n        for i in range(n):\n            if i%7==0 and i!=0:income=(a[len(a)-8])\n            ans+=income;income+=1;a.append(income)\n        return ans",
-        "bug_explanation": [
-            "The reason is incorrect index used causing incorrect total income calculation after 7 days."
-        ],
-        "reverse_label_details": {
-            "added": [],
-            "removed": [],
-            "modified": [
-                5
-            ],
-            "deleted_marker": []
-        },
-        "reverse_labels": [
-            5
-        ],
-        "label_details": {
-            "added": [],
-            "modified": [
-                5
-            ],
-            "removed": [],
-            "deleted_marker": []
-        },
-        "labels": [
-            5
-        ]
-    },
-    {
-        "instance_id": 4233,
-        "slug_id": 31,
-        "solution_id": 2,
-        "buggy_code_id": 2,
-        "slug": "calculate-money-in-leetcode-bank",
-        "language": "python3",
-        "category": [
+            "logic error",
             "reference error"
         ],
         "subtype": [
+            "variable error",
             "faulty indexing"
         ],
         "question": "Hercy wants to save money for his first car. He puts money in the Leetcode bank every day.\nHe starts by putting in $1 on Monday, the first day. Every day from Tuesday to Sunday, he will put in $1 more than the day before. On every subsequent Monday, he will put in $1 more than the previous Monday. \nGiven n, return the total amount of money he will have in the Leetcode bank at the end of the nth day.",
@@ -10958,6 +10747,7 @@
         "solution_explanation": "![image.png](https://assets.leetcode.com/users/images/2f3418d9-04d9-483c-a41f-87c71b45cc76_1691471550.6305616.png)\\n\\n# Code\\n```\\nclass Solution:\\n    def totalMoney(self, n: int) -> int:\\n        income=1;a=[1];ans=0\\n        for i in range(n):\\n            if i%7==0 and i!=0:income=(a[len(a)-7])\\n            ans+=income;income+=1;a.append(income)      \\n        return ans\\n```",
         "buggy_code": "class Solution:\n    def totalMoney(self, n: int) -> int:\n        income=1;a=[1];ans=0\n        for i in range(n):\n            if i%7==0 and i!=0:income=(a[len(a)-8])\n            ans+=income;income+=1;a.append(income)\n        return ans",
         "bug_explanation": [
+            "The reason is incorrect index used causing incorrect total income calculation after 7 days.",
             "The index at len(a)-8 will throw an indexing error before the 8th day."
         ],
         "reverse_label_details": {
@@ -15548,61 +15338,12 @@
         "language": "cpp",
         "category": [
             "logic error",
-            "multiple error"
-        ],
-        "subtype": [
-            "other error",
-            "double"
-        ],
-        "question": "You are given a 0-indexed integer array nums. In one operation, you can:\n\nChoose two different indices i and j such that 0 <= i, j < nums.length.\nChoose a non-negative integer k such that the kth bit (0-indexed) in the binary representation of nums[i] and nums[j] is 1.\nSubtract 2k from nums[i] and nums[j].\n\nA subarray is beautiful if it is possible to make all of its elements equal to 0 after applying the above operation any number of times.\nReturn the number of beautiful subarrays in the array nums.\nA subarray is a contiguous non-empty sequence of elements within an array.",
-        "examples": [
-            "Input: nums = [4,3,1,2,4]\nOutput: 2\nExplanation: There are 2 beautiful subarrays in nums: [4,3,1,2,4] and [4,3,1,2,4].\n- We can make all elements in the subarray [3,1,2] equal to 0 in the following way:\n  - Choose [3, 1, 2] and k = 1. Subtract 21 from both numbers. The subarray becomes [1, 1, 0].\n  - Choose [1, 1, 0] and k = 0. Subtract 20 from both numbers. The subarray becomes [0, 0, 0].\n- We can make all elements in the subarray [4,3,1,2,4] equal to 0 in the following way:\n  - Choose [4, 3, 1, 2, 4] and k = 2. Subtract 22 from both numbers. The subarray becomes [0, 3, 1, 2, 0].\n  - Choose [0, 3, 1, 2, 0] and k = 0. Subtract 20 from both numbers. The subarray becomes [0, 2, 0, 2, 0].\n  - Choose [0, 2, 0, 2, 0] and k = 1. Subtract 21 from both numbers. The subarray becomes [0, 0, 0, 0, 0].",
-            "Input: nums = [1,10,4]\nOutput: 0\nExplanation: There are no beautiful subarrays in nums."
-        ],
-        "constraints": "1 <= nums.length <= 105\n0 <= nums[i] <= 106",
-        "release_time": 1679377731,
-        "level": "medium",
-        "correct_code": "class Solution {\npublic:\n    long long beautifulSubarrays(vector<int>& nums) {\n        int n = nums.size();\n        long long ans = 0;\n        unordered_map<int, int> mp;\n        mp[0] = 1;\n        int curr_xorr = 0;\n        for(int i = 0; i < n; i++) {\n            curr_xorr = (curr_xorr ^ nums[i]);\n            if(mp.count(curr_xorr)) {\n                ans += mp[curr_xorr];\n            }\n            mp[curr_xorr]++;\n        }\n        return ans;\n    }\n};",
-        "solution_explanation": "* ***Using Hashmap && Bit Manipulation***\\n\\n* ***Time Complexity :- O(N)***\\n\\n* ***Space Complexity :- O(N)***\\n\\n```\\nclass Solution {\\npublic:\\n    long long beautifulSubarrays(vector<int>& nums) {\\n        \\n        int n = nums.size();\\n        \\n        long long ans = 0;\\n        \\n        // declare an unordered map\\n        \\n        unordered_map<int, int> mp;\\n        \\n        // insert 0 with the frequncy of 1\\n        \\n        mp[0] = 1;\\n        \\n        int curr_xorr = 0;\\n        \\n        // traverse over the nums\\n        \\n        for(int i = 0; i < n; i++)\\n        {\\n            // find xorr\\n            \\n            curr_xorr = (curr_xorr ^ nums[i]);\\n            \\n            // if curr_xorr exit in map then update ans\\n            \\n            if(mp.count(curr_xorr))\\n            {\\n                ans += mp[curr_xorr];\\n            }\\n            \\n            // increment the freq of curr_xorr\\n            \\n            mp[curr_xorr]++;\\n        }\\n        \\n        return ans;\\n    }\\n};\\n```",
-        "buggy_code": "class Solution {\npublic:\n    long long beautifulSubarrays(vector<int>& nums) {\n        int n = nums.size();\n        long long ans = 0;\n        unordered_map<int, int> mp;\n        mp[0] = 1;\n        int curr_xorr = 0;\n        for(int i = 0; i <= n; i++) {\n            curr_xorr = (curr_xorr ^ nums[i]);\n            if(mp.count(curr_xorr)) {\n                ans += mp[curr_xorr];\n            }\n            mp[curr_xorr]++;\n        }\n        return ans;\n    }\n};",
-        "bug_explanation": [
-            "The bug is in the loop condition. It tries to access nums[n] which is out of bounds.",
-            "a mixture of other error, indexing error"
-        ],
-        "reverse_label_details": {
-            "added": [],
-            "removed": [],
-            "modified": [
-                9
-            ],
-            "deleted_marker": []
-        },
-        "reverse_labels": [
-            9
-        ],
-        "label_details": {
-            "added": [],
-            "modified": [
-                9
-            ],
-            "removed": [],
-            "deleted_marker": []
-        },
-        "labels": [
-            9
-        ]
-    },
-    {
-        "instance_id": 1345,
-        "slug_id": 46,
-        "solution_id": 1,
-        "buggy_code_id": 2,
-        "slug": "count-the-number-of-beautiful-subarrays",
-        "language": "cpp",
-        "category": [
+            "multiple error",
             "reference error"
         ],
         "subtype": [
+            "other error",
+            "double",
             "faulty indexing"
         ],
         "question": "You are given a 0-indexed integer array nums. In one operation, you can:\n\nChoose two different indices i and j such that 0 <= i, j < nums.length.\nChoose a non-negative integer k such that the kth bit (0-indexed) in the binary representation of nums[i] and nums[j] is 1.\nSubtract 2k from nums[i] and nums[j].\n\nA subarray is beautiful if it is possible to make all of its elements equal to 0 after applying the above operation any number of times.\nReturn the number of beautiful subarrays in the array nums.\nA subarray is a contiguous non-empty sequence of elements within an array.",
@@ -15617,6 +15358,8 @@
         "solution_explanation": "* ***Using Hashmap && Bit Manipulation***\\n\\n* ***Time Complexity :- O(N)***\\n\\n* ***Space Complexity :- O(N)***\\n\\n```\\nclass Solution {\\npublic:\\n    long long beautifulSubarrays(vector<int>& nums) {\\n        \\n        int n = nums.size();\\n        \\n        long long ans = 0;\\n        \\n        // declare an unordered map\\n        \\n        unordered_map<int, int> mp;\\n        \\n        // insert 0 with the frequncy of 1\\n        \\n        mp[0] = 1;\\n        \\n        int curr_xorr = 0;\\n        \\n        // traverse over the nums\\n        \\n        for(int i = 0; i < n; i++)\\n        {\\n            // find xorr\\n            \\n            curr_xorr = (curr_xorr ^ nums[i]);\\n            \\n            // if curr_xorr exit in map then update ans\\n            \\n            if(mp.count(curr_xorr))\\n            {\\n                ans += mp[curr_xorr];\\n            }\\n            \\n            // increment the freq of curr_xorr\\n            \\n            mp[curr_xorr]++;\\n        }\\n        \\n        return ans;\\n    }\\n};\\n```",
         "buggy_code": "class Solution {\npublic:\n    long long beautifulSubarrays(vector<int>& nums) {\n        int n = nums.size();\n        long long ans = 0;\n        unordered_map<int, int> mp;\n        mp[0] = 1;\n        int curr_xorr = 0;\n        for(int i = 0; i <= n; i++) {\n            curr_xorr = (curr_xorr ^ nums[i]);\n            if(mp.count(curr_xorr)) {\n                ans += mp[curr_xorr];\n            }\n            mp[curr_xorr]++;\n        }\n        return ans;\n    }\n};",
         "bug_explanation": [
+            "The bug is in the loop condition. It tries to access nums[n] which is out of bounds.",
+            "a mixture of other error, indexing error",
             "The bug comes from indexing beyond the bounds of the vector by iterating until i<=n."
         ],
         "reverse_label_details": {
@@ -19386,10 +19129,12 @@
         "slug": "find-the-longest-valid-obstacle-course-at-each-position",
         "language": "cpp",
         "category": [
+            "multiple error",
             "multiple error"
         ],
         "subtype": [
-            "triple"
+            "triple",
+            "quadruple"
         ],
         "question": "You want to build some obstacle courses. You are given a 0-indexed integer array obstacles of length n, where obstacles[i] describes the height of the ith obstacle.\nFor every index i between 0 and n - 1 (inclusive), find the length of the longest obstacle course in obstacles such that:\n\nYou choose any number of obstacles between 0 and i inclusive.\nYou must include the ith obstacle in the course.\nYou must put the chosen obstacles in the same order as they appear in obstacles.\nEvery obstacle (except the first) is taller than or the same height as the obstacle immediately before it.\n\nReturn an array ans of length n, where ans[i] is the length of the longest obstacle course for index i as described above.",
         "examples": [
@@ -19404,7 +19149,8 @@
         "solution_explanation": "* ***Binary Search***\\n\\n* ***Time Complexity :- O(NlogN)***\\n\\n* ***Space Complexity :- O(N)***\\n\\n```\\nclass Solution {\\npublic:\\n    vector<int> longestObstacleCourseAtEachPosition(vector<int>& nums) {\\n        \\n        int n = nums.size();\\n        \\n        // lis store elements of longest increasing subsequence till ith\\n        \\n        vector<int> lis;\\n        \\n        // ans[i] store, no of elements satisfying the condition including ith\\n        \\n        vector<int> ans;\\n\\n        for(int i = 0; i < n; i++)\\n        {\\n            int idx = upper_bound(lis.begin(), lis.end(), nums[i]) - lis.begin();\\n                \\n            ans.push_back(idx + 1);\\n            \\n            if(idx == lis.size())\\n                lis.push_back(nums[i]);\\n            \\n            else\\n            {\\n                lis[idx] = nums[i];\\n            }\\n        }\\n        \\n        return ans;\\n    }\\n};\\n```",
         "buggy_code": "class Solution {\npublic:\n    vector<int> longestObstacleCourseAtEachPosition(vector<int>& nums) {\n        int n = nums.size();\n        vector<int> lis;\n        vector<int> ans;\n        for(int i = 0; i <= n; i++) {\n            int idx = upper_bound(lis.begin(), lis.end(), nums[i]) - lis.begin();\n            ans.push_back(idx + 2);\n            if(idx = lis.size())\n                lis.push_back(nums[i]);\n            else {\n                lis[idx] = nums[i];\n            }\n        }\n        return ans;\n    }\n};",
         "bug_explanation": [
-            "a mixture of indexing error, operation error, colon missing"
+            "a mixture of indexing error, operation error, colon missing",
+            "a mixture of == and = confusion, indexing error, operation error, colon missing"
         ],
         "reverse_label_details": {
             "added": [],
@@ -19445,10 +19191,12 @@
         "slug": "find-the-longest-valid-obstacle-course-at-each-position",
         "language": "cpp",
         "category": [
+            "syntax error",
             "syntax error"
         ],
         "subtype": [
-            "missing colons"
+            "missing colons",
+            "misused == or ="
         ],
         "question": "You want to build some obstacle courses. You are given a 0-indexed integer array obstacles of length n, where obstacles[i] describes the height of the ith obstacle.\nFor every index i between 0 and n - 1 (inclusive), find the length of the longest obstacle course in obstacles such that:\n\nYou choose any number of obstacles between 0 and i inclusive.\nYou must include the ith obstacle in the course.\nYou must put the chosen obstacles in the same order as they appear in obstacles.\nEvery obstacle (except the first) is taller than or the same height as the obstacle immediately before it.\n\nReturn an array ans of length n, where ans[i] is the length of the longest obstacle course for index i as described above.",
         "examples": [
@@ -19463,7 +19211,8 @@
         "solution_explanation": "* ***Binary Search***\\n\\n* ***Time Complexity :- O(NlogN)***\\n\\n* ***Space Complexity :- O(N)***\\n\\n```\\nclass Solution {\\npublic:\\n    vector<int> longestObstacleCourseAtEachPosition(vector<int>& nums) {\\n        \\n        int n = nums.size();\\n        \\n        // lis store elements of longest increasing subsequence till ith\\n        \\n        vector<int> lis;\\n        \\n        // ans[i] store, no of elements satisfying the condition including ith\\n        \\n        vector<int> ans;\\n\\n        for(int i = 0; i < n; i++)\\n        {\\n            int idx = upper_bound(lis.begin(), lis.end(), nums[i]) - lis.begin();\\n                \\n            ans.push_back(idx + 1);\\n            \\n            if(idx == lis.size())\\n                lis.push_back(nums[i]);\\n            \\n            else\\n            {\\n                lis[idx] = nums[i];\\n            }\\n        }\\n        \\n        return ans;\\n    }\\n};\\n```",
         "buggy_code": "class Solution {\npublic:\n    vector<int> longestObstacleCourseAtEachPosition(vector<int>& nums) {\n        int n = nums.size();\n        vector<int> lis;\n        vector<int> ans;\n        for(int i = 0; i < n; i++) {\n            int idx = upper_bound(lis.begin(), lis.end(), nums[i]) - lis.begin();\n            ans.push_back(idx + 1);\n            if(idx = lis.size())\n                lis.push_back(nums[i]);\n            else {\n                lis[idx] = nums[i];\n            }\n        }\n        return ans;\n    }\n};",
         "bug_explanation": [
-            "In the if condition, '==' should be used. Using '=' assigns value instead of comparing."
+            "In the if condition, '==' should be used. Using '=' assigns value instead of comparing.",
+            "The bug is in the if statement where '==' is replaced with '=' thus it assigns value instead of comparing."
         ],
         "reverse_label_details": {
             "added": [],
@@ -19537,116 +19286,6 @@
         },
         "labels": [
             9
-        ]
-    },
-    {
-        "instance_id": 1115,
-        "slug_id": 59,
-        "solution_id": 1,
-        "buggy_code_id": 5,
-        "slug": "find-the-longest-valid-obstacle-course-at-each-position",
-        "language": "cpp",
-        "category": [
-            "multiple error"
-        ],
-        "subtype": [
-            "quadruple"
-        ],
-        "question": "You want to build some obstacle courses. You are given a 0-indexed integer array obstacles of length n, where obstacles[i] describes the height of the ith obstacle.\nFor every index i between 0 and n - 1 (inclusive), find the length of the longest obstacle course in obstacles such that:\n\nYou choose any number of obstacles between 0 and i inclusive.\nYou must include the ith obstacle in the course.\nYou must put the chosen obstacles in the same order as they appear in obstacles.\nEvery obstacle (except the first) is taller than or the same height as the obstacle immediately before it.\n\nReturn an array ans of length n, where ans[i] is the length of the longest obstacle course for index i as described above.",
-        "examples": [
-            "Input: obstacles = [1,2,3,2]\nOutput: [1,2,3,3]\nExplanation: The longest valid obstacle course at each position is:\n- i = 0: [1], [1] has length 1.\n- i = 1: [1,2], [1,2] has length 2.\n- i = 2: [1,2,3], [1,2,3] has length 3.\n- i = 3: [1,2,3,2], [1,2,2] has length 3.",
-            "Input: obstacles = [2,2,1]\nOutput: [1,2,1]\nExplanation: The longest valid obstacle course at each position is:\n- i = 0: [2], [2] has length 1.\n- i = 1: [2,2], [2,2] has length 2.\n- i = 2: [2,2,1], [1] has length 1.",
-            "Input: obstacles = [3,1,5,6,4,2]\nOutput: [1,1,2,3,2,2]\nExplanation: The longest valid obstacle course at each position is:\n- i = 0: [3], [3] has length 1.\n- i = 1: [3,1], [1] has length 1.\n- i = 2: [3,1,5], [3,5] has length 2. [1,5] is also valid.\n- i = 3: [3,1,5,6], [3,5,6] has length 3. [1,5,6] is also valid.\n- i = 4: [3,1,5,6,4], [3,4] has length 2. [1,4] is also valid.\n- i = 5: [3,1,5,6,4,2], [1,2] has length 2."
-        ],
-        "constraints": "n == obstacles.length\n1 <= n <= 105\n1 <= obstacles[i] <= 107",
-        "release_time": 1683425182,
-        "level": "hard",
-        "correct_code": "class Solution {\npublic:\n    vector<int> longestObstacleCourseAtEachPosition(vector<int>& nums) {\n        int n = nums.size();\n        vector<int> lis;\n        vector<int> ans;\n        for(int i = 0; i < n; i++) {\n            int idx = upper_bound(lis.begin(), lis.end(), nums[i]) - lis.begin();\n            ans.push_back(idx + 1);\n            if(idx == lis.size())\n                lis.push_back(nums[i]);\n            else {\n                lis[idx] = nums[i];\n            }\n        }\n        return ans;\n    }\n};",
-        "solution_explanation": "* ***Binary Search***\\n\\n* ***Time Complexity :- O(NlogN)***\\n\\n* ***Space Complexity :- O(N)***\\n\\n```\\nclass Solution {\\npublic:\\n    vector<int> longestObstacleCourseAtEachPosition(vector<int>& nums) {\\n        \\n        int n = nums.size();\\n        \\n        // lis store elements of longest increasing subsequence till ith\\n        \\n        vector<int> lis;\\n        \\n        // ans[i] store, no of elements satisfying the condition including ith\\n        \\n        vector<int> ans;\\n\\n        for(int i = 0; i < n; i++)\\n        {\\n            int idx = upper_bound(lis.begin(), lis.end(), nums[i]) - lis.begin();\\n                \\n            ans.push_back(idx + 1);\\n            \\n            if(idx == lis.size())\\n                lis.push_back(nums[i]);\\n            \\n            else\\n            {\\n                lis[idx] = nums[i];\\n            }\\n        }\\n        \\n        return ans;\\n    }\\n};\\n```",
-        "buggy_code": "class Solution {\npublic:\n    vector<int> longestObstacleCourseAtEachPosition(vector<int>& nums) {\n        int n = nums.size();\n        vector<int> lis;\n        vector<int> ans;\n        for(int i = 0; i <= n; i++) {\n            int idx = upper_bound(lis.begin(), lis.end(), nums[i]) - lis.begin();\n            ans.push_back(idx + 2);\n            if(idx = lis.size())\n                lis.push_back(nums[i]);\n            else {\n                lis[idx] = nums[i];\n            }\n        }\n        return ans;\n    }\n};",
-        "bug_explanation": [
-            "a mixture of == and = confusion, indexing error, operation error, colon missing"
-        ],
-        "reverse_label_details": {
-            "added": [],
-            "removed": [],
-            "modified": [
-                7,
-                9,
-                10
-            ],
-            "deleted_marker": []
-        },
-        "reverse_labels": [
-            7,
-            9,
-            10
-        ],
-        "label_details": {
-            "added": [],
-            "modified": [
-                7,
-                9,
-                10
-            ],
-            "removed": [],
-            "deleted_marker": []
-        },
-        "labels": [
-            7,
-            9,
-            10
-        ]
-    },
-    {
-        "instance_id": 1283,
-        "slug_id": 59,
-        "solution_id": 1,
-        "buggy_code_id": 6,
-        "slug": "find-the-longest-valid-obstacle-course-at-each-position",
-        "language": "cpp",
-        "category": [
-            "syntax error"
-        ],
-        "subtype": [
-            "misused == or ="
-        ],
-        "question": "You want to build some obstacle courses. You are given a 0-indexed integer array obstacles of length n, where obstacles[i] describes the height of the ith obstacle.\nFor every index i between 0 and n - 1 (inclusive), find the length of the longest obstacle course in obstacles such that:\n\nYou choose any number of obstacles between 0 and i inclusive.\nYou must include the ith obstacle in the course.\nYou must put the chosen obstacles in the same order as they appear in obstacles.\nEvery obstacle (except the first) is taller than or the same height as the obstacle immediately before it.\n\nReturn an array ans of length n, where ans[i] is the length of the longest obstacle course for index i as described above.",
-        "examples": [
-            "Input: obstacles = [1,2,3,2]\nOutput: [1,2,3,3]\nExplanation: The longest valid obstacle course at each position is:\n- i = 0: [1], [1] has length 1.\n- i = 1: [1,2], [1,2] has length 2.\n- i = 2: [1,2,3], [1,2,3] has length 3.\n- i = 3: [1,2,3,2], [1,2,2] has length 3.",
-            "Input: obstacles = [2,2,1]\nOutput: [1,2,1]\nExplanation: The longest valid obstacle course at each position is:\n- i = 0: [2], [2] has length 1.\n- i = 1: [2,2], [2,2] has length 2.\n- i = 2: [2,2,1], [1] has length 1.",
-            "Input: obstacles = [3,1,5,6,4,2]\nOutput: [1,1,2,3,2,2]\nExplanation: The longest valid obstacle course at each position is:\n- i = 0: [3], [3] has length 1.\n- i = 1: [3,1], [1] has length 1.\n- i = 2: [3,1,5], [3,5] has length 2. [1,5] is also valid.\n- i = 3: [3,1,5,6], [3,5,6] has length 3. [1,5,6] is also valid.\n- i = 4: [3,1,5,6,4], [3,4] has length 2. [1,4] is also valid.\n- i = 5: [3,1,5,6,4,2], [1,2] has length 2."
-        ],
-        "constraints": "n == obstacles.length\n1 <= n <= 105\n1 <= obstacles[i] <= 107",
-        "release_time": 1683425182,
-        "level": "hard",
-        "correct_code": "class Solution {\npublic:\n    vector<int> longestObstacleCourseAtEachPosition(vector<int>& nums) {\n        int n = nums.size();\n        vector<int> lis;\n        vector<int> ans;\n        for(int i = 0; i < n; i++) {\n            int idx = upper_bound(lis.begin(), lis.end(), nums[i]) - lis.begin();\n            ans.push_back(idx + 1);\n            if(idx == lis.size())\n                lis.push_back(nums[i]);\n            else {\n                lis[idx] = nums[i];\n            }\n        }\n        return ans;\n    }\n};",
-        "solution_explanation": "* ***Binary Search***\\n\\n* ***Time Complexity :- O(NlogN)***\\n\\n* ***Space Complexity :- O(N)***\\n\\n```\\nclass Solution {\\npublic:\\n    vector<int> longestObstacleCourseAtEachPosition(vector<int>& nums) {\\n        \\n        int n = nums.size();\\n        \\n        // lis store elements of longest increasing subsequence till ith\\n        \\n        vector<int> lis;\\n        \\n        // ans[i] store, no of elements satisfying the condition including ith\\n        \\n        vector<int> ans;\\n\\n        for(int i = 0; i < n; i++)\\n        {\\n            int idx = upper_bound(lis.begin(), lis.end(), nums[i]) - lis.begin();\\n                \\n            ans.push_back(idx + 1);\\n            \\n            if(idx == lis.size())\\n                lis.push_back(nums[i]);\\n            \\n            else\\n            {\\n                lis[idx] = nums[i];\\n            }\\n        }\\n        \\n        return ans;\\n    }\\n};\\n```",
-        "buggy_code": "class Solution {\npublic:\n    vector<int> longestObstacleCourseAtEachPosition(vector<int>& nums) {\n        int n = nums.size();\n        vector<int> lis;\n        vector<int> ans;\n        for(int i = 0; i < n; i++) {\n            int idx = upper_bound(lis.begin(), lis.end(), nums[i]) - lis.begin();\n            ans.push_back(idx + 1);\n            if(idx = lis.size())\n                lis.push_back(nums[i]);\n            else {\n                lis[idx] = nums[i];\n            }\n        }\n        return ans;\n    }\n};",
-        "bug_explanation": [
-            "The bug is in the if statement where '==' is replaced with '=' thus it assigns value instead of comparing."
-        ],
-        "reverse_label_details": {
-            "added": [],
-            "removed": [],
-            "modified": [
-                10
-            ],
-            "deleted_marker": []
-        },
-        "reverse_labels": [
-            10
-        ],
-        "label_details": {
-            "added": [],
-            "modified": [
-                10
-            ],
-            "removed": [],
-            "deleted_marker": []
-        },
-        "labels": [
-            10
         ]
     },
     {
@@ -36264,10 +35903,12 @@
         "slug": "plus-one",
         "language": "cpp",
         "category": [
+            "multiple error",
             "multiple error"
         ],
         "subtype": [
-            "double"
+            "double",
+            "triple"
         ],
         "question": "You are given a large integer represented as an integer array digits, where each digits[i] is the ith digit of the integer. The digits are ordered from most significant to least significant in left-to-right order. The large integer does not contain any leading 0's.\nIncrement the large integer by one and return the resulting array of digits.",
         "examples": [
@@ -36282,7 +35923,8 @@
         "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\nsimple iterative approach.\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\nIterated all index from the end , then manually checked for 0th index and did the needful.\\n\\n# Complexity\\n- Time complexity: O(n)\\n<!-- Add your time complexity here, e.g. $$O(n)$$ --> \\n\\n\\n# Code\\n```\\nclass Solution {\\npublic:\\n    vector<int> plusOne(vector<int>& digits) {\\n        int n=digits.size();\\n        digits[n-1]++;\\n        for(int i=n-1;i>=1;i--)\\n        {\\n            if(digits[i]>9)\\n            {\\n                digits[i]%=10;\\n                digits[i-1]++;\\n            }\\n        }\\n        if(digits[0]>9)\\n        {\\n            digits.insert(digits.begin(),1);\\n            digits[1]%=10;\\n        }\\n        return digits;\\n    }\\n};\\n```",
         "buggy_code": "class Solution {\npublic:\n    vector<int> plusOne(vector<int>& digits) {\n        int n=digits.size();\n        digits[n]++;\n        for(int i=n-1;i>=1;i--) {\n            if(digits[i]>9) {\n                digits[i]%=10;\n                digits[i-1]++;\n            }\n        }\n        if(digits[0]>9) {\n            digits.insert(digits.begin(),1);\n            digits[1]%=10;\n        }\n        return printNumbers(digits);\n    }\n};",
         "bug_explanation": [
-            "a mixture of operation error, undefined methods"
+            "a mixture of operation error, undefined methods",
+            "a mixture of indexing error, operation error, undefined methods"
         ],
         "reverse_label_details": {
             "added": [],
@@ -36363,61 +36005,6 @@
         ]
     },
     {
-        "instance_id": 657,
-        "slug_id": 105,
-        "solution_id": 1,
-        "buggy_code_id": 4,
-        "slug": "plus-one",
-        "language": "cpp",
-        "category": [
-            "multiple error"
-        ],
-        "subtype": [
-            "triple"
-        ],
-        "question": "You are given a large integer represented as an integer array digits, where each digits[i] is the ith digit of the integer. The digits are ordered from most significant to least significant in left-to-right order. The large integer does not contain any leading 0's.\nIncrement the large integer by one and return the resulting array of digits.",
-        "examples": [
-            "Input: digits = [1,2,3]\nOutput: [1,2,4]\nExplanation: The array represents the integer 123.\nIncrementing by one gives 123 + 1 = 124.\nThus, the result should be [1,2,4].",
-            "Input: digits = [4,3,2,1]\nOutput: [4,3,2,2]\nExplanation: The array represents the integer 4321.\nIncrementing by one gives 4321 + 1 = 4322.\nThus, the result should be [4,3,2,2].",
-            "Input: digits = [9]\nOutput: [1,0]\nExplanation: The array represents the integer 9.\nIncrementing by one gives 9 + 1 = 10.\nThus, the result should be [1,0]."
-        ],
-        "constraints": "1 <= digits.length <= 100\n0 <= digits[i] <= 9\ndigits does not contain any leading 0's.",
-        "release_time": 1691775412,
-        "level": "easy",
-        "correct_code": "class Solution {\npublic:\n    vector<int> plusOne(vector<int>& digits) {\n        int n=digits.size();\n        digits[n-1]++;\n        for(int i=n-1;i>=1;i--) {\n            if(digits[i]>9) {\n                digits[i]%=10;\n                digits[i-1]++;\n            }\n        }\n        if(digits[0]>9) {\n            digits.insert(digits.begin(),1);\n            digits[1]%=10;\n        }\n        return digits;\n    }\n};",
-        "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\nsimple iterative approach.\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\nIterated all index from the end , then manually checked for 0th index and did the needful.\\n\\n# Complexity\\n- Time complexity: O(n)\\n<!-- Add your time complexity here, e.g. $$O(n)$$ --> \\n\\n\\n# Code\\n```\\nclass Solution {\\npublic:\\n    vector<int> plusOne(vector<int>& digits) {\\n        int n=digits.size();\\n        digits[n-1]++;\\n        for(int i=n-1;i>=1;i--)\\n        {\\n            if(digits[i]>9)\\n            {\\n                digits[i]%=10;\\n                digits[i-1]++;\\n            }\\n        }\\n        if(digits[0]>9)\\n        {\\n            digits.insert(digits.begin(),1);\\n            digits[1]%=10;\\n        }\\n        return digits;\\n    }\\n};\\n```",
-        "buggy_code": "class Solution {\npublic:\n    vector<int> plusOne(vector<int>& digits) {\n        int n=digits.size();\n        digits[n]++;\n        for(int i=n-1;i>=1;i--) {\n            if(digits[i]>9) {\n                digits[i]%=10;\n                digits[i-1]++;\n            }\n        }\n        if(digits[0]>9) {\n            digits.insert(digits.begin(),1);\n            digits[1]%=10;\n        }\n        return printNumbers(digits);\n    }\n};",
-        "bug_explanation": [
-            "a mixture of indexing error, operation error, undefined methods"
-        ],
-        "reverse_label_details": {
-            "added": [],
-            "removed": [],
-            "modified": [
-                5,
-                16
-            ],
-            "deleted_marker": []
-        },
-        "reverse_labels": [
-            5,
-            16
-        ],
-        "label_details": {
-            "added": [],
-            "modified": [
-                5,
-                16
-            ],
-            "removed": [],
-            "deleted_marker": []
-        },
-        "labels": [
-            5,
-            16
-        ]
-    },
-    {
         "instance_id": 851,
         "slug_id": 105,
         "solution_id": 1,
@@ -36425,10 +36012,12 @@
         "slug": "plus-one",
         "language": "cpp",
         "category": [
-            "logic error"
+            "logic error",
+            "reference error"
         ],
         "subtype": [
-            "operation error"
+            "operation error",
+            "faulty indexing"
         ],
         "question": "You are given a large integer represented as an integer array digits, where each digits[i] is the ith digit of the integer. The digits are ordered from most significant to least significant in left-to-right order. The large integer does not contain any leading 0's.\nIncrement the large integer by one and return the resulting array of digits.",
         "examples": [
@@ -36443,7 +36032,8 @@
         "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\nsimple iterative approach.\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\nIterated all index from the end , then manually checked for 0th index and did the needful.\\n\\n# Complexity\\n- Time complexity: O(n)\\n<!-- Add your time complexity here, e.g. $$O(n)$$ --> \\n\\n\\n# Code\\n```\\nclass Solution {\\npublic:\\n    vector<int> plusOne(vector<int>& digits) {\\n        int n=digits.size();\\n        digits[n-1]++;\\n        for(int i=n-1;i>=1;i--)\\n        {\\n            if(digits[i]>9)\\n            {\\n                digits[i]%=10;\\n                digits[i-1]++;\\n            }\\n        }\\n        if(digits[0]>9)\\n        {\\n            digits.insert(digits.begin(),1);\\n            digits[1]%=10;\\n        }\\n        return digits;\\n    }\\n};\\n```",
         "buggy_code": "class Solution {\npublic:\n    vector<int> plusOne(vector<int>& digits) {\n        int n=digits.size();\n        digits[n]++;\n        for(int i=n-1;i>=1;i--) {\n            if(digits[i]>9) {\n                digits[i]%=10;\n                digits[i-1]++;\n            }\n        }\n        if(digits[0]>9) {\n            digits.insert(digits.begin(),1);\n            digits[1]%=10;\n        }\n        return digits;\n    }\n};",
         "bug_explanation": [
-            "Trying to increment index n of vector 'digits', which is out of bound."
+            "Trying to increment index n of vector 'digits', which is out of bound.",
+            "Indexing starts from 0 in C++. 'n' is out of bounds when it is used to access an element in the vector."
         ],
         "reverse_label_details": {
             "added": [],
@@ -36576,57 +36166,6 @@
         },
         "labels": [
             16
-        ]
-    },
-    {
-        "instance_id": 1340,
-        "slug_id": 105,
-        "solution_id": 1,
-        "buggy_code_id": 8,
-        "slug": "plus-one",
-        "language": "cpp",
-        "category": [
-            "reference error"
-        ],
-        "subtype": [
-            "faulty indexing"
-        ],
-        "question": "You are given a large integer represented as an integer array digits, where each digits[i] is the ith digit of the integer. The digits are ordered from most significant to least significant in left-to-right order. The large integer does not contain any leading 0's.\nIncrement the large integer by one and return the resulting array of digits.",
-        "examples": [
-            "Input: digits = [1,2,3]\nOutput: [1,2,4]\nExplanation: The array represents the integer 123.\nIncrementing by one gives 123 + 1 = 124.\nThus, the result should be [1,2,4].",
-            "Input: digits = [4,3,2,1]\nOutput: [4,3,2,2]\nExplanation: The array represents the integer 4321.\nIncrementing by one gives 4321 + 1 = 4322.\nThus, the result should be [4,3,2,2].",
-            "Input: digits = [9]\nOutput: [1,0]\nExplanation: The array represents the integer 9.\nIncrementing by one gives 9 + 1 = 10.\nThus, the result should be [1,0]."
-        ],
-        "constraints": "1 <= digits.length <= 100\n0 <= digits[i] <= 9\ndigits does not contain any leading 0's.",
-        "release_time": 1691775412,
-        "level": "easy",
-        "correct_code": "class Solution {\npublic:\n    vector<int> plusOne(vector<int>& digits) {\n        int n=digits.size();\n        digits[n-1]++;\n        for(int i=n-1;i>=1;i--) {\n            if(digits[i]>9) {\n                digits[i]%=10;\n                digits[i-1]++;\n            }\n        }\n        if(digits[0]>9) {\n            digits.insert(digits.begin(),1);\n            digits[1]%=10;\n        }\n        return digits;\n    }\n};",
-        "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\nsimple iterative approach.\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\nIterated all index from the end , then manually checked for 0th index and did the needful.\\n\\n# Complexity\\n- Time complexity: O(n)\\n<!-- Add your time complexity here, e.g. $$O(n)$$ --> \\n\\n\\n# Code\\n```\\nclass Solution {\\npublic:\\n    vector<int> plusOne(vector<int>& digits) {\\n        int n=digits.size();\\n        digits[n-1]++;\\n        for(int i=n-1;i>=1;i--)\\n        {\\n            if(digits[i]>9)\\n            {\\n                digits[i]%=10;\\n                digits[i-1]++;\\n            }\\n        }\\n        if(digits[0]>9)\\n        {\\n            digits.insert(digits.begin(),1);\\n            digits[1]%=10;\\n        }\\n        return digits;\\n    }\\n};\\n```",
-        "buggy_code": "class Solution {\npublic:\n    vector<int> plusOne(vector<int>& digits) {\n        int n=digits.size();\n        digits[n]++;\n        for(int i=n-1;i>=1;i--) {\n            if(digits[i]>9) {\n                digits[i]%=10;\n                digits[i-1]++;\n            }\n        }\n        if(digits[0]>9) {\n            digits.insert(digits.begin(),1);\n            digits[1]%=10;\n        }\n        return digits;\n    }\n};",
-        "bug_explanation": [
-            "Indexing starts from 0 in C++. 'n' is out of bounds when it is used to access an element in the vector."
-        ],
-        "reverse_label_details": {
-            "added": [],
-            "removed": [],
-            "modified": [
-                5
-            ],
-            "deleted_marker": []
-        },
-        "reverse_labels": [
-            5
-        ],
-        "label_details": {
-            "added": [],
-            "modified": [
-                5
-            ],
-            "removed": [],
-            "deleted_marker": []
-        },
-        "labels": [
-            5
         ]
     },
     {
@@ -37652,10 +37191,12 @@
         "slug": "array-with-elements-not-equal-to-average-of-neighbors",
         "language": "cpp",
         "category": [
+            "multiple error",
             "multiple error"
         ],
         "subtype": [
-            "double"
+            "double",
+            "triple"
         ],
         "question": "You are given a 0-indexed array nums of distinct integers. You want to rearrange the elements in the array such that every element in the rearranged array is not equal to the average of its neighbors.\nMore formally, the rearranged array should have the property such that for every i in the range 1 <= i < nums.length - 1, (nums[i-1] + nums[i+1]) / 2 is not equal to nums[i].\nReturn any rearrangement of nums that meets the requirements.",
         "examples": [
@@ -37669,7 +37210,8 @@
         "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\n\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\n\\n# Complexity\\n- Time complexity:\\nO(n)\\n\\n- Space complexity:\\nO(1)\\n\\n# Code\\n```\\nclass Solution {\\npublic:\\n    vector<int> rearrangeArray(vector<int>& nums) {\\n        int size=nums.size();\\n        for(int i=1;i<size-1;i++){\\n            if((nums[i-1]<nums[i] && nums[i]<nums[i+1])||(nums[i-1]>nums[i] && nums[i]>nums[i+1]))   //If the array is strictly increasing or decreasing then swap the vlaue at current index  with value at index+1\\n                swap(nums[i],nums[i+1]);\\n        }\\n        return nums;\\n    }\\n};\\n```",
         "buggy_code": "class Solution {\npublic:\n    vector<int> rearrangeArray(vector<int>& nums) {\n        int size=nums.size();\n        for(int i=1;i<size-1;i++){\n            if((nums[i-1]<nums[i] && nums[i]<nums[i+1])\\(nums[i-1]>nums[i] && nums[i]>nums[i+1]))\n                swap(nums[i],nums[i+2]);\n        }\n        return nums;\n    }\n};",
         "bug_explanation": [
-            "a mixture of wrong comment mark, undefined objects"
+            "a mixture of wrong comment mark, undefined objects",
+            "a mixture of wrong comment mark, undefined methods, undefined objects"
         ],
         "reverse_label_details": {
             "added": [],
@@ -37796,60 +37338,6 @@
         },
         "labels": [
             5
-        ]
-    },
-    {
-        "instance_id": 461,
-        "slug_id": 110,
-        "solution_id": 1,
-        "buggy_code_id": 5,
-        "slug": "array-with-elements-not-equal-to-average-of-neighbors",
-        "language": "cpp",
-        "category": [
-            "multiple error"
-        ],
-        "subtype": [
-            "triple"
-        ],
-        "question": "You are given a 0-indexed array nums of distinct integers. You want to rearrange the elements in the array such that every element in the rearranged array is not equal to the average of its neighbors.\nMore formally, the rearranged array should have the property such that for every i in the range 1 <= i < nums.length - 1, (nums[i-1] + nums[i+1]) / 2 is not equal to nums[i].\nReturn any rearrangement of nums that meets the requirements.",
-        "examples": [
-            "Input: nums = [1,2,3,4,5]\nOutput: [1,2,4,5,3]\nExplanation:\nWhen i=1, nums[i] = 2, and the average of its neighbors is (1+4) / 2 = 2.5.\nWhen i=2, nums[i] = 4, and the average of its neighbors is (2+5) / 2 = 3.5.\nWhen i=3, nums[i] = 5, and the average of its neighbors is (4+3) / 2 = 3.5.",
-            "Input: nums = [6,2,0,9,7]\nOutput: [9,7,6,2,0]\nExplanation:\nWhen i=1, nums[i] = 7, and the average of its neighbors is (9+6) / 2 = 7.5.\nWhen i=2, nums[i] = 6, and the average of its neighbors is (7+2) / 2 = 4.5.\nWhen i=3, nums[i] = 2, and the average of its neighbors is (6+0) / 2 = 3."
-        ],
-        "constraints": "3 <= nums.length <= 105\n0 <= nums[i] <= 105",
-        "release_time": 1664849911,
-        "level": "medium",
-        "correct_code": "class Solution {\npublic:\n    vector<int> rearrangeArray(vector<int>& nums) {\n        int size=nums.size();\n        for(int i=1;i<size-1;i++){\n            if((nums[i-1]<nums[i] && nums[i]<nums[i+1])||(nums[i-1]>nums[i] && nums[i]>nums[i+1]))\n                swap(nums[i],nums[i+1]);\n        }\n        return nums;\n    }\n};",
-        "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\n\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\n\\n# Complexity\\n- Time complexity:\\nO(n)\\n\\n- Space complexity:\\nO(1)\\n\\n# Code\\n```\\nclass Solution {\\npublic:\\n    vector<int> rearrangeArray(vector<int>& nums) {\\n        int size=nums.size();\\n        for(int i=1;i<size-1;i++){\\n            if((nums[i-1]<nums[i] && nums[i]<nums[i+1])||(nums[i-1]>nums[i] && nums[i]>nums[i+1]))   //If the array is strictly increasing or decreasing then swap the vlaue at current index  with value at index+1\\n                swap(nums[i],nums[i+1]);\\n        }\\n        return nums;\\n    }\\n};\\n```",
-        "buggy_code": "class Solution {\npublic:\n    vector<int> rearrangeArray(vector<int>& nums) {\n        int size=nums.size();\n        for(int i=1;i<size-1;i++){\n            if((nums[i-1]<nums[i] && nums[i]<nums[i+1])\\(nums[i-1]>nums[i] && nums[i]>nums[i+1]))\n                swap(nums[i],nums[i+2]);\n        }\n        return nums;\n    }\n};",
-        "bug_explanation": [
-            "a mixture of wrong comment mark, undefined methods, undefined objects"
-        ],
-        "reverse_label_details": {
-            "added": [],
-            "removed": [],
-            "modified": [
-                6,
-                7
-            ],
-            "deleted_marker": []
-        },
-        "reverse_labels": [
-            6,
-            7
-        ],
-        "label_details": {
-            "added": [],
-            "modified": [
-                6,
-                7
-            ],
-            "removed": [],
-            "deleted_marker": []
-        },
-        "labels": [
-            6,
-            7
         ]
     },
     {
@@ -73712,10 +73200,14 @@
         "slug": "same-tree",
         "language": "java",
         "category": [
+            "multiple error",
+            "multiple error",
             "multiple error"
         ],
         "subtype": [
-            "triple"
+            "triple",
+            "double",
+            "quadruple"
         ],
         "question": "Given the roots of two binary trees p and q, write a function to check if they are the same or not.\nTwo binary trees are considered the same if they are structurally identical, and the nodes have the same value.",
         "examples": [
@@ -73730,7 +73222,9 @@
         "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\n\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\n\\n# Complexity\\n- Time complexity:\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- Space complexity:\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\n/**\\n * Definition for a binary tree node.\\n * public class TreeNode {\\n *     int val;\\n *     TreeNode left;\\n *     TreeNode right;\\n *     TreeNode() {}\\n *     TreeNode(int val) { this.val = val; }\\n *     TreeNode(int val, TreeNode left, TreeNode right) {\\n *         this.val = val;\\n *         this.left = left;\\n *         this.right = right;\\n *     }\\n * }\\n */\\nclass Solution {\\n   \\n    public boolean isSameTree(TreeNode p, TreeNode q) {\\n     if (p == null && q == null) {\\n            return true;\\n        }\\n        \\n        if (p == null || q == null) {\\n            return false;\\n        }\\n        \\n        if (p.val != q.val) {\\n            return false;\\n        }\\n        \\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\\n\\n        \\n    }\\n}\\n```",
         "buggy_code": "class Solution {\n    public boolean isSameTree(TreeNode p, TreeNode q) {\n     if (p = null && q == null) {\n            return true;\n        }\n        if (p == null || q == null) {\n            return false;\n        }\n        if (p.val != q.val) {\n            return false;\n        }\n        return isSameTree(p.left, q.left) && isSameTree(p.right,=q.right);\n    }\n}\n=",
         "bug_explanation": [
-            "a mixture of == and = confusion, wrong comment mark, undefined keywords from other languages"
+            "a mixture of == and = confusion, wrong comment mark, undefined keywords from other languages",
+            "a mixture of == and = confusion, undefined keywords from other languages",
+            "a mixture of == and = confusion, parentheses mismatch, wrong comment mark, undefined keywords from other languages"
         ],
         "reverse_label_details": {
             "added": [],
@@ -73775,10 +73269,16 @@
         "slug": "same-tree",
         "language": "java",
         "category": [
+            "multiple error",
+            "multiple error",
+            "multiple error",
             "multiple error"
         ],
         "subtype": [
-            "triple"
+            "triple",
+            "triple",
+            "double",
+            "quadruple"
         ],
         "question": "Given the roots of two binary trees p and q, write a function to check if they are the same or not.\nTwo binary trees are considered the same if they are structurally identical, and the nodes have the same value.",
         "examples": [
@@ -73793,7 +73293,10 @@
         "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\n\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\n\\n# Complexity\\n- Time complexity:\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- Space complexity:\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\n/**\\n * Definition for a binary tree node.\\n * public class TreeNode {\\n *     int val;\\n *     TreeNode left;\\n *     TreeNode right;\\n *     TreeNode() {}\\n *     TreeNode(int val) { this.val = val; }\\n *     TreeNode(int val, TreeNode left, TreeNode right) {\\n *         this.val = val;\\n *         this.left = left;\\n *         this.right = right;\\n *     }\\n * }\\n */\\nclass Solution {\\n   \\n    public boolean isSameTree(TreeNode p, TreeNode q) {\\n     if (p == null && q == null) {\\n            return true;\\n        }\\n        \\n        if (p == null || q == null) {\\n            return false;\\n        }\\n        \\n        if (p.val != q.val) {\\n            return false;\\n        }\\n        \\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\\n\\n        \\n    }\\n}\\n```",
         "buggy_code": "class Solution {\n    public boolean isSameTree(TreeNode p, TreeNode q) {\n     if (p == null && q == null) {\n            return true;\n        }\n        if (p == null || q == null) {\n            return false;\n        }\n        if (p.val == q.val) {\n            return false;\n        }\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\n    }\n}\ncheckubcheckub",
         "bug_explanation": [
-            "a mixture of parentheses mismatch, conditional statement error, undefined methods"
+            "a mixture of parentheses mismatch, conditional statement error, undefined methods",
+            "a mixture of conditional statement error, wrong comment mark, undefined methods",
+            "a mixture of conditional statement error, undefined methods",
+            "a mixture of parentheses mismatch, conditional statement error, wrong comment mark, undefined methods"
         ],
         "reverse_label_details": {
             "added": [],
@@ -73882,65 +73385,6 @@
         ]
     },
     {
-        "instance_id": 1618,
-        "slug_id": 285,
-        "solution_id": 1,
-        "buggy_code_id": 4,
-        "slug": "same-tree",
-        "language": "java",
-        "category": [
-            "multiple error"
-        ],
-        "subtype": [
-            "triple"
-        ],
-        "question": "Given the roots of two binary trees p and q, write a function to check if they are the same or not.\nTwo binary trees are considered the same if they are structurally identical, and the nodes have the same value.",
-        "examples": [
-            "Input: p = [1,2,3], q = [1,2,3]\nOutput: true",
-            "Input: p = [1,2], q = [1,null,2]\nOutput: false",
-            "Input: p = [1,2,1], q = [1,1,2]\nOutput: false"
-        ],
-        "constraints": "The number of nodes in both trees is in the range [0, 100].\n-104 <= Node.val <= 104",
-        "release_time": 1691573493,
-        "level": "easy",
-        "correct_code": "class Solution {\n    public boolean isSameTree(TreeNode p, TreeNode q) {\n     if (p == null && q == null) {\n            return true;\n        }\n        if (p == null || q == null) {\n            return false;\n        }\n        if (p.val != q.val) {\n            return false;\n        }\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\n    }\n}",
-        "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\n\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\n\\n# Complexity\\n- Time complexity:\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- Space complexity:\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\n/**\\n * Definition for a binary tree node.\\n * public class TreeNode {\\n *     int val;\\n *     TreeNode left;\\n *     TreeNode right;\\n *     TreeNode() {}\\n *     TreeNode(int val) { this.val = val; }\\n *     TreeNode(int val, TreeNode left, TreeNode right) {\\n *         this.val = val;\\n *         this.left = left;\\n *         this.right = right;\\n *     }\\n * }\\n */\\nclass Solution {\\n   \\n    public boolean isSameTree(TreeNode p, TreeNode q) {\\n     if (p == null && q == null) {\\n            return true;\\n        }\\n        \\n        if (p == null || q == null) {\\n            return false;\\n        }\\n        \\n        if (p.val != q.val) {\\n            return false;\\n        }\\n        \\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\\n\\n        \\n    }\\n}\\n```",
-        "buggy_code": "class Solution {\n    public boolean isSameTree(TreeNode p, TreeNode q) {\n     if (p == null && q == null) {\n            return true;\n        }\n        if (p == null || q == null) {\n            return false;\n        }\n        if (p.val == q.val) {\n            return false;\n        }\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\n    }\n}\ncheckubcheckub",
-        "bug_explanation": [
-            "a mixture of conditional statement error, wrong comment mark, undefined methods"
-        ],
-        "reverse_label_details": {
-            "added": [],
-            "removed": [
-                15
-            ],
-            "modified": [
-                9
-            ],
-            "deleted_marker": [
-                14
-            ]
-        },
-        "reverse_labels": [
-            9,
-            14
-        ],
-        "label_details": {
-            "added": [
-                15
-            ],
-            "modified": [
-                9
-            ],
-            "removed": [],
-            "deleted_marker": []
-        },
-        "labels": [
-            9,
-            15
-        ]
-    },
-    {
         "instance_id": 1660,
         "slug_id": 285,
         "solution_id": 1,
@@ -74007,10 +73451,14 @@
         "slug": "same-tree",
         "language": "java",
         "category": [
+            "multiple error",
+            "multiple error",
             "multiple error"
         ],
         "subtype": [
-            "triple"
+            "triple",
+            "double",
+            "quadruple"
         ],
         "question": "Given the roots of two binary trees p and q, write a function to check if they are the same or not.\nTwo binary trees are considered the same if they are structurally identical, and the nodes have the same value.",
         "examples": [
@@ -74025,7 +73473,9 @@
         "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\n\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\n\\n# Complexity\\n- Time complexity:\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- Space complexity:\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\n/**\\n * Definition for a binary tree node.\\n * public class TreeNode {\\n *     int val;\\n *     TreeNode left;\\n *     TreeNode right;\\n *     TreeNode() {}\\n *     TreeNode(int val) { this.val = val; }\\n *     TreeNode(int val, TreeNode left, TreeNode right) {\\n *         this.val = val;\\n *         this.left = left;\\n *         this.right = right;\\n *     }\\n * }\\n */\\nclass Solution {\\n   \\n    public boolean isSameTree(TreeNode p, TreeNode q) {\\n     if (p == null && q == null) {\\n            return true;\\n        }\\n        \\n        if (p == null || q == null) {\\n            return false;\\n        }\\n        \\n        if (p.val != q.val) {\\n            return false;\\n        }\\n        \\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\\n\\n        \\n    }\\n}\\n```",
         "buggy_code": "class Solution {\n    public boolean isSameTree(TreeNode p, TreeNode q) {\n     if (p == null && q == null) {\n            return true;\n        }\n        if (p == null || q == null) {\n            return false;\n        }\n        if (p.val == q.val) {\n            return false;\n        }\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\n    }\n}\n=",
         "bug_explanation": [
-            "a mixture of parentheses mismatch, conditional statement error, undefined keywords from other languages"
+            "a mixture of parentheses mismatch, conditional statement error, undefined keywords from other languages",
+            "a mixture of conditional statement error, undefined keywords from other languages",
+            "a mixture of parentheses mismatch, conditional statement error, wrong comment mark, undefined keywords from other languages"
         ],
         "reverse_label_details": {
             "added": [],
@@ -74055,128 +73505,6 @@
         },
         "labels": [
             9,
-            15
-        ]
-    },
-    {
-        "instance_id": 1872,
-        "slug_id": 285,
-        "solution_id": 1,
-        "buggy_code_id": 7,
-        "slug": "same-tree",
-        "language": "java",
-        "category": [
-            "multiple error"
-        ],
-        "subtype": [
-            "double"
-        ],
-        "question": "Given the roots of two binary trees p and q, write a function to check if they are the same or not.\nTwo binary trees are considered the same if they are structurally identical, and the nodes have the same value.",
-        "examples": [
-            "Input: p = [1,2,3], q = [1,2,3]\nOutput: true",
-            "Input: p = [1,2], q = [1,null,2]\nOutput: false",
-            "Input: p = [1,2,1], q = [1,1,2]\nOutput: false"
-        ],
-        "constraints": "The number of nodes in both trees is in the range [0, 100].\n-104 <= Node.val <= 104",
-        "release_time": 1691573493,
-        "level": "easy",
-        "correct_code": "class Solution {\n    public boolean isSameTree(TreeNode p, TreeNode q) {\n     if (p == null && q == null) {\n            return true;\n        }\n        if (p == null || q == null) {\n            return false;\n        }\n        if (p.val != q.val) {\n            return false;\n        }\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\n    }\n}",
-        "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\n\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\n\\n# Complexity\\n- Time complexity:\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- Space complexity:\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\n/**\\n * Definition for a binary tree node.\\n * public class TreeNode {\\n *     int val;\\n *     TreeNode left;\\n *     TreeNode right;\\n *     TreeNode() {}\\n *     TreeNode(int val) { this.val = val; }\\n *     TreeNode(int val, TreeNode left, TreeNode right) {\\n *         this.val = val;\\n *         this.left = left;\\n *         this.right = right;\\n *     }\\n * }\\n */\\nclass Solution {\\n   \\n    public boolean isSameTree(TreeNode p, TreeNode q) {\\n     if (p == null && q == null) {\\n            return true;\\n        }\\n        \\n        if (p == null || q == null) {\\n            return false;\\n        }\\n        \\n        if (p.val != q.val) {\\n            return false;\\n        }\\n        \\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\\n\\n        \\n    }\\n}\\n```",
-        "buggy_code": "class Solution {\n    public boolean isSameTree(TreeNode p, TreeNode q) {\n     if (p == null && q == null) {\n            return true;\n        }\n        if (p == null || q == null) {\n            return false;\n        }\n        if (p.val == q.val) {\n            return false;\n        }\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\n    }\n}\ncheckubcheckub",
-        "bug_explanation": [
-            "a mixture of conditional statement error, undefined methods"
-        ],
-        "reverse_label_details": {
-            "added": [],
-            "removed": [
-                15
-            ],
-            "modified": [
-                9
-            ],
-            "deleted_marker": [
-                14
-            ]
-        },
-        "reverse_labels": [
-            9,
-            14
-        ],
-        "label_details": {
-            "added": [
-                15
-            ],
-            "modified": [
-                9
-            ],
-            "removed": [],
-            "deleted_marker": []
-        },
-        "labels": [
-            9,
-            15
-        ]
-    },
-    {
-        "instance_id": 1899,
-        "slug_id": 285,
-        "solution_id": 1,
-        "buggy_code_id": 8,
-        "slug": "same-tree",
-        "language": "java",
-        "category": [
-            "multiple error"
-        ],
-        "subtype": [
-            "double"
-        ],
-        "question": "Given the roots of two binary trees p and q, write a function to check if they are the same or not.\nTwo binary trees are considered the same if they are structurally identical, and the nodes have the same value.",
-        "examples": [
-            "Input: p = [1,2,3], q = [1,2,3]\nOutput: true",
-            "Input: p = [1,2], q = [1,null,2]\nOutput: false",
-            "Input: p = [1,2,1], q = [1,1,2]\nOutput: false"
-        ],
-        "constraints": "The number of nodes in both trees is in the range [0, 100].\n-104 <= Node.val <= 104",
-        "release_time": 1691573493,
-        "level": "easy",
-        "correct_code": "class Solution {\n    public boolean isSameTree(TreeNode p, TreeNode q) {\n     if (p == null && q == null) {\n            return true;\n        }\n        if (p == null || q == null) {\n            return false;\n        }\n        if (p.val != q.val) {\n            return false;\n        }\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\n    }\n}",
-        "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\n\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\n\\n# Complexity\\n- Time complexity:\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- Space complexity:\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\n/**\\n * Definition for a binary tree node.\\n * public class TreeNode {\\n *     int val;\\n *     TreeNode left;\\n *     TreeNode right;\\n *     TreeNode() {}\\n *     TreeNode(int val) { this.val = val; }\\n *     TreeNode(int val, TreeNode left, TreeNode right) {\\n *         this.val = val;\\n *         this.left = left;\\n *         this.right = right;\\n *     }\\n * }\\n */\\nclass Solution {\\n   \\n    public boolean isSameTree(TreeNode p, TreeNode q) {\\n     if (p == null && q == null) {\\n            return true;\\n        }\\n        \\n        if (p == null || q == null) {\\n            return false;\\n        }\\n        \\n        if (p.val != q.val) {\\n            return false;\\n        }\\n        \\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\\n\\n        \\n    }\\n}\\n```",
-        "buggy_code": "class Solution {\n    public boolean isSameTree(TreeNode p, TreeNode q) {\n     if (p = null && q == null) {\n            return true;\n        }\n        if (p == null || q == null) {\n            return false;\n        }\n        if (p.val != q.val) {\n            return false;\n        }\n        return isSameTree(p.left, q.left) && isSameTree(p.right,=q.right);\n    }\n}\n=",
-        "bug_explanation": [
-            "a mixture of == and = confusion, undefined keywords from other languages"
-        ],
-        "reverse_label_details": {
-            "added": [],
-            "removed": [
-                15
-            ],
-            "modified": [
-                3,
-                12
-            ],
-            "deleted_marker": [
-                14
-            ]
-        },
-        "reverse_labels": [
-            3,
-            12,
-            14
-        ],
-        "label_details": {
-            "added": [
-                15
-            ],
-            "modified": [
-                3,
-                12
-            ],
-            "removed": [],
-            "deleted_marker": []
-        },
-        "labels": [
-            3,
-            12,
             15
         ]
     },
@@ -74236,65 +73564,6 @@
         "labels": [
             3,
             12
-        ]
-    },
-    {
-        "instance_id": 1989,
-        "slug_id": 285,
-        "solution_id": 1,
-        "buggy_code_id": 10,
-        "slug": "same-tree",
-        "language": "java",
-        "category": [
-            "multiple error"
-        ],
-        "subtype": [
-            "double"
-        ],
-        "question": "Given the roots of two binary trees p and q, write a function to check if they are the same or not.\nTwo binary trees are considered the same if they are structurally identical, and the nodes have the same value.",
-        "examples": [
-            "Input: p = [1,2,3], q = [1,2,3]\nOutput: true",
-            "Input: p = [1,2], q = [1,null,2]\nOutput: false",
-            "Input: p = [1,2,1], q = [1,1,2]\nOutput: false"
-        ],
-        "constraints": "The number of nodes in both trees is in the range [0, 100].\n-104 <= Node.val <= 104",
-        "release_time": 1691573493,
-        "level": "easy",
-        "correct_code": "class Solution {\n    public boolean isSameTree(TreeNode p, TreeNode q) {\n     if (p == null && q == null) {\n            return true;\n        }\n        if (p == null || q == null) {\n            return false;\n        }\n        if (p.val != q.val) {\n            return false;\n        }\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\n    }\n}",
-        "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\n\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\n\\n# Complexity\\n- Time complexity:\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- Space complexity:\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\n/**\\n * Definition for a binary tree node.\\n * public class TreeNode {\\n *     int val;\\n *     TreeNode left;\\n *     TreeNode right;\\n *     TreeNode() {}\\n *     TreeNode(int val) { this.val = val; }\\n *     TreeNode(int val, TreeNode left, TreeNode right) {\\n *         this.val = val;\\n *         this.left = left;\\n *         this.right = right;\\n *     }\\n * }\\n */\\nclass Solution {\\n   \\n    public boolean isSameTree(TreeNode p, TreeNode q) {\\n     if (p == null && q == null) {\\n            return true;\\n        }\\n        \\n        if (p == null || q == null) {\\n            return false;\\n        }\\n        \\n        if (p.val != q.val) {\\n            return false;\\n        }\\n        \\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\\n\\n        \\n    }\\n}\\n```",
-        "buggy_code": "class Solution {\n    public boolean isSameTree(TreeNode p, TreeNode q) {\n     if (p == null && q == null) {\n            return true;\n        }\n        if (p == null || q == null) {\n            return false;\n        }\n        if (p.val == q.val) {\n            return false;\n        }\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\n    }\n}\n=",
-        "bug_explanation": [
-            "a mixture of conditional statement error, undefined keywords from other languages"
-        ],
-        "reverse_label_details": {
-            "added": [],
-            "removed": [
-                15
-            ],
-            "modified": [
-                9
-            ],
-            "deleted_marker": [
-                14
-            ]
-        },
-        "reverse_labels": [
-            9,
-            14
-        ],
-        "label_details": {
-            "added": [
-                15
-            ],
-            "modified": [
-                9
-            ],
-            "removed": [],
-            "deleted_marker": []
-        },
-        "labels": [
-            9,
-            15
         ]
     },
     {
@@ -74414,9 +73683,11 @@
         "slug": "same-tree",
         "language": "java",
         "category": [
+            "multiple error",
             "multiple error"
         ],
         "subtype": [
+            "quadruple",
             "quadruple"
         ],
         "question": "Given the roots of two binary trees p and q, write a function to check if they are the same or not.\nTwo binary trees are considered the same if they are structurally identical, and the nodes have the same value.",
@@ -74432,68 +73703,7 @@
         "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\n\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\n\\n# Complexity\\n- Time complexity:\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- Space complexity:\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\n/**\\n * Definition for a binary tree node.\\n * public class TreeNode {\\n *     int val;\\n *     TreeNode left;\\n *     TreeNode right;\\n *     TreeNode() {}\\n *     TreeNode(int val) { this.val = val; }\\n *     TreeNode(int val, TreeNode left, TreeNode right) {\\n *         this.val = val;\\n *         this.left = left;\\n *         this.right = right;\\n *     }\\n * }\\n */\\nclass Solution {\\n   \\n    public boolean isSameTree(TreeNode p, TreeNode q) {\\n     if (p == null && q == null) {\\n            return true;\\n        }\\n        \\n        if (p == null || q == null) {\\n            return false;\\n        }\\n        \\n        if (p.val != q.val) {\\n            return false;\\n        }\\n        \\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\\n\\n        \\n    }\\n}\\n```",
         "buggy_code": "class Solution {\n    public boolean isSameTree(TreeNode p, TreeNode q) {\n     if (p == null && q == null) {\n            return true;\n        }\n        if (p == null || q == null) {\n            return false;\n        }\n        if (p.val == q.val) {\n            return false;\n        }\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\n    }\n}\n=\ncheckubcheckub",
         "bug_explanation": [
-            "a mixture of parentheses mismatch, conditional statement error, undefined keywords from other languages, undefined methods"
-        ],
-        "reverse_label_details": {
-            "added": [],
-            "removed": [
-                15,
-                16
-            ],
-            "modified": [
-                9
-            ],
-            "deleted_marker": [
-                14
-            ]
-        },
-        "reverse_labels": [
-            9,
-            14
-        ],
-        "label_details": {
-            "added": [
-                15,
-                16
-            ],
-            "modified": [
-                9
-            ],
-            "removed": [],
-            "deleted_marker": []
-        },
-        "labels": [
-            9,
-            15,
-            16
-        ]
-    },
-    {
-        "instance_id": 2200,
-        "slug_id": 285,
-        "solution_id": 1,
-        "buggy_code_id": 14,
-        "slug": "same-tree",
-        "language": "java",
-        "category": [
-            "multiple error"
-        ],
-        "subtype": [
-            "quadruple"
-        ],
-        "question": "Given the roots of two binary trees p and q, write a function to check if they are the same or not.\nTwo binary trees are considered the same if they are structurally identical, and the nodes have the same value.",
-        "examples": [
-            "Input: p = [1,2,3], q = [1,2,3]\nOutput: true",
-            "Input: p = [1,2], q = [1,null,2]\nOutput: false",
-            "Input: p = [1,2,1], q = [1,1,2]\nOutput: false"
-        ],
-        "constraints": "The number of nodes in both trees is in the range [0, 100].\n-104 <= Node.val <= 104",
-        "release_time": 1691573493,
-        "level": "easy",
-        "correct_code": "class Solution {\n    public boolean isSameTree(TreeNode p, TreeNode q) {\n     if (p == null && q == null) {\n            return true;\n        }\n        if (p == null || q == null) {\n            return false;\n        }\n        if (p.val != q.val) {\n            return false;\n        }\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\n    }\n}",
-        "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\n\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\n\\n# Complexity\\n- Time complexity:\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- Space complexity:\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\n/**\\n * Definition for a binary tree node.\\n * public class TreeNode {\\n *     int val;\\n *     TreeNode left;\\n *     TreeNode right;\\n *     TreeNode() {}\\n *     TreeNode(int val) { this.val = val; }\\n *     TreeNode(int val, TreeNode left, TreeNode right) {\\n *         this.val = val;\\n *         this.left = left;\\n *         this.right = right;\\n *     }\\n * }\\n */\\nclass Solution {\\n   \\n    public boolean isSameTree(TreeNode p, TreeNode q) {\\n     if (p == null && q == null) {\\n            return true;\\n        }\\n        \\n        if (p == null || q == null) {\\n            return false;\\n        }\\n        \\n        if (p.val != q.val) {\\n            return false;\\n        }\\n        \\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\\n\\n        \\n    }\\n}\\n```",
-        "buggy_code": "class Solution {\n    public boolean isSameTree(TreeNode p, TreeNode q) {\n     if (p == null && q == null) {\n            return true;\n        }\n        if (p == null || q == null) {\n            return false;\n        }\n        if (p.val == q.val) {\n            return false;\n        }\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\n    }\n}\n=\ncheckubcheckub",
-        "bug_explanation": [
+            "a mixture of parentheses mismatch, conditional statement error, undefined keywords from other languages, undefined methods",
             "a mixture of conditional statement error, wrong comment mark, undefined keywords from other languages, undefined methods"
         ],
         "reverse_label_details": {
@@ -74528,65 +73738,6 @@
             9,
             15,
             16
-        ]
-    },
-    {
-        "instance_id": 2210,
-        "slug_id": 285,
-        "solution_id": 1,
-        "buggy_code_id": 15,
-        "slug": "same-tree",
-        "language": "java",
-        "category": [
-            "multiple error"
-        ],
-        "subtype": [
-            "quadruple"
-        ],
-        "question": "Given the roots of two binary trees p and q, write a function to check if they are the same or not.\nTwo binary trees are considered the same if they are structurally identical, and the nodes have the same value.",
-        "examples": [
-            "Input: p = [1,2,3], q = [1,2,3]\nOutput: true",
-            "Input: p = [1,2], q = [1,null,2]\nOutput: false",
-            "Input: p = [1,2,1], q = [1,1,2]\nOutput: false"
-        ],
-        "constraints": "The number of nodes in both trees is in the range [0, 100].\n-104 <= Node.val <= 104",
-        "release_time": 1691573493,
-        "level": "easy",
-        "correct_code": "class Solution {\n    public boolean isSameTree(TreeNode p, TreeNode q) {\n     if (p == null && q == null) {\n            return true;\n        }\n        if (p == null || q == null) {\n            return false;\n        }\n        if (p.val != q.val) {\n            return false;\n        }\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\n    }\n}",
-        "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\n\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\n\\n# Complexity\\n- Time complexity:\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- Space complexity:\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\n/**\\n * Definition for a binary tree node.\\n * public class TreeNode {\\n *     int val;\\n *     TreeNode left;\\n *     TreeNode right;\\n *     TreeNode() {}\\n *     TreeNode(int val) { this.val = val; }\\n *     TreeNode(int val, TreeNode left, TreeNode right) {\\n *         this.val = val;\\n *         this.left = left;\\n *         this.right = right;\\n *     }\\n * }\\n */\\nclass Solution {\\n   \\n    public boolean isSameTree(TreeNode p, TreeNode q) {\\n     if (p == null && q == null) {\\n            return true;\\n        }\\n        \\n        if (p == null || q == null) {\\n            return false;\\n        }\\n        \\n        if (p.val != q.val) {\\n            return false;\\n        }\\n        \\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\\n\\n        \\n    }\\n}\\n```",
-        "buggy_code": "class Solution {\n    public boolean isSameTree(TreeNode p, TreeNode q) {\n     if (p == null && q == null) {\n            return true;\n        }\n        if (p == null || q == null) {\n            return false;\n        }\n        if (p.val == q.val) {\n            return false;\n        }\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\n    }\n}\ncheckubcheckub",
-        "bug_explanation": [
-            "a mixture of parentheses mismatch, conditional statement error, wrong comment mark, undefined methods"
-        ],
-        "reverse_label_details": {
-            "added": [],
-            "removed": [
-                15
-            ],
-            "modified": [
-                9
-            ],
-            "deleted_marker": [
-                14
-            ]
-        },
-        "reverse_labels": [
-            9,
-            14
-        ],
-        "label_details": {
-            "added": [
-                15
-            ],
-            "modified": [
-                9
-            ],
-            "removed": [],
-            "deleted_marker": []
-        },
-        "labels": [
-            9,
-            15
         ]
     },
     {
@@ -74653,65 +73804,6 @@
         ]
     },
     {
-        "instance_id": 2323,
-        "slug_id": 285,
-        "solution_id": 1,
-        "buggy_code_id": 18,
-        "slug": "same-tree",
-        "language": "java",
-        "category": [
-            "multiple error"
-        ],
-        "subtype": [
-            "quadruple"
-        ],
-        "question": "Given the roots of two binary trees p and q, write a function to check if they are the same or not.\nTwo binary trees are considered the same if they are structurally identical, and the nodes have the same value.",
-        "examples": [
-            "Input: p = [1,2,3], q = [1,2,3]\nOutput: true",
-            "Input: p = [1,2], q = [1,null,2]\nOutput: false",
-            "Input: p = [1,2,1], q = [1,1,2]\nOutput: false"
-        ],
-        "constraints": "The number of nodes in both trees is in the range [0, 100].\n-104 <= Node.val <= 104",
-        "release_time": 1691573493,
-        "level": "easy",
-        "correct_code": "class Solution {\n    public boolean isSameTree(TreeNode p, TreeNode q) {\n     if (p == null && q == null) {\n            return true;\n        }\n        if (p == null || q == null) {\n            return false;\n        }\n        if (p.val != q.val) {\n            return false;\n        }\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\n    }\n}",
-        "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\n\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\n\\n# Complexity\\n- Time complexity:\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- Space complexity:\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\n/**\\n * Definition for a binary tree node.\\n * public class TreeNode {\\n *     int val;\\n *     TreeNode left;\\n *     TreeNode right;\\n *     TreeNode() {}\\n *     TreeNode(int val) { this.val = val; }\\n *     TreeNode(int val, TreeNode left, TreeNode right) {\\n *         this.val = val;\\n *         this.left = left;\\n *         this.right = right;\\n *     }\\n * }\\n */\\nclass Solution {\\n   \\n    public boolean isSameTree(TreeNode p, TreeNode q) {\\n     if (p == null && q == null) {\\n            return true;\\n        }\\n        \\n        if (p == null || q == null) {\\n            return false;\\n        }\\n        \\n        if (p.val != q.val) {\\n            return false;\\n        }\\n        \\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\\n\\n        \\n    }\\n}\\n```",
-        "buggy_code": "class Solution {\n    public boolean isSameTree(TreeNode p, TreeNode q) {\n     if (p == null && q == null) {\n            return true;\n        }\n        if (p == null || q == null) {\n            return false;\n        }\n        if (p.val == q.val) {\n            return false;\n        }\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\n    }\n}\n=",
-        "bug_explanation": [
-            "a mixture of parentheses mismatch, conditional statement error, wrong comment mark, undefined keywords from other languages"
-        ],
-        "reverse_label_details": {
-            "added": [],
-            "removed": [
-                15
-            ],
-            "modified": [
-                9
-            ],
-            "deleted_marker": [
-                14
-            ]
-        },
-        "reverse_labels": [
-            9,
-            14
-        ],
-        "label_details": {
-            "added": [
-                15
-            ],
-            "modified": [
-                9
-            ],
-            "removed": [],
-            "deleted_marker": []
-        },
-        "labels": [
-            9,
-            15
-        ]
-    },
-    {
         "instance_id": 2333,
         "slug_id": 285,
         "solution_id": 1,
@@ -74768,69 +73860,6 @@
             3,
             9,
             12
-        ]
-    },
-    {
-        "instance_id": 2397,
-        "slug_id": 285,
-        "solution_id": 1,
-        "buggy_code_id": 21,
-        "slug": "same-tree",
-        "language": "java",
-        "category": [
-            "multiple error"
-        ],
-        "subtype": [
-            "quadruple"
-        ],
-        "question": "Given the roots of two binary trees p and q, write a function to check if they are the same or not.\nTwo binary trees are considered the same if they are structurally identical, and the nodes have the same value.",
-        "examples": [
-            "Input: p = [1,2,3], q = [1,2,3]\nOutput: true",
-            "Input: p = [1,2], q = [1,null,2]\nOutput: false",
-            "Input: p = [1,2,1], q = [1,1,2]\nOutput: false"
-        ],
-        "constraints": "The number of nodes in both trees is in the range [0, 100].\n-104 <= Node.val <= 104",
-        "release_time": 1691573493,
-        "level": "easy",
-        "correct_code": "class Solution {\n    public boolean isSameTree(TreeNode p, TreeNode q) {\n     if (p == null && q == null) {\n            return true;\n        }\n        if (p == null || q == null) {\n            return false;\n        }\n        if (p.val != q.val) {\n            return false;\n        }\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\n    }\n}",
-        "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\n\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\n\\n# Complexity\\n- Time complexity:\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- Space complexity:\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\n/**\\n * Definition for a binary tree node.\\n * public class TreeNode {\\n *     int val;\\n *     TreeNode left;\\n *     TreeNode right;\\n *     TreeNode() {}\\n *     TreeNode(int val) { this.val = val; }\\n *     TreeNode(int val, TreeNode left, TreeNode right) {\\n *         this.val = val;\\n *         this.left = left;\\n *         this.right = right;\\n *     }\\n * }\\n */\\nclass Solution {\\n   \\n    public boolean isSameTree(TreeNode p, TreeNode q) {\\n     if (p == null && q == null) {\\n            return true;\\n        }\\n        \\n        if (p == null || q == null) {\\n            return false;\\n        }\\n        \\n        if (p.val != q.val) {\\n            return false;\\n        }\\n        \\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\\n\\n        \\n    }\\n}\\n```",
-        "buggy_code": "class Solution {\n    public boolean isSameTree(TreeNode p, TreeNode q) {\n     if (p = null && q == null) {\n            return true;\n        }\n        if (p == null || q == null) {\n            return false;\n        }\n        if (p.val != q.val) {\n            return false;\n        }\n        return isSameTree(p.left, q.left) && isSameTree(p.right,=q.right);\n    }\n}\n=",
-        "bug_explanation": [
-            "a mixture of == and = confusion, parentheses mismatch, wrong comment mark, undefined keywords from other languages"
-        ],
-        "reverse_label_details": {
-            "added": [],
-            "removed": [
-                15
-            ],
-            "modified": [
-                3,
-                12
-            ],
-            "deleted_marker": [
-                14
-            ]
-        },
-        "reverse_labels": [
-            3,
-            12,
-            14
-        ],
-        "label_details": {
-            "added": [
-                15
-            ],
-            "modified": [
-                3,
-                12
-            ],
-            "removed": [],
-            "deleted_marker": []
-        },
-        "labels": [
-            3,
-            12,
-            15
         ]
     },
     {
@@ -77842,10 +76871,12 @@
         "slug": "daily-temperatures",
         "language": "java",
         "category": [
+            "multiple error",
             "multiple error"
         ],
         "subtype": [
-            "triple"
+            "triple",
+            "double"
         ],
         "question": "Given an array of integers temperatures represents the daily temperatures, return an array answer such that answer[i] is the number of days you have to wait after the ith day to get a warmer temperature. If there is no future day for which this is possible, keep answer[i] == 0 instead.",
         "examples": [
@@ -77860,7 +76891,8 @@
         "solution_explanation": "```\\nclass Solution {\\n    public int[] dailyTemperatures(int[] temperatures) {\\n        \\n        int[] arr = new int[temperatures.length]; \\n        \\n        ArrayDeque<int[]> st = new ArrayDeque<>(); \\n        \\n        int i=0, j=temperatures.length-1 ; \\n        \\n        while( j >= 0){\\n            \\n            if(st.size()==0){\\n                arr[i++] = 0;\\n            }\\n            else  if (st.size()>0 && st.peek()[0]>temperatures[j])\\n            {\\n                arr[i++]=1;\\n            } \\n            else if (st.size()>0 && st.peek()[0]<=temperatures[j])\\n            \\n            {  while(st.size()>0 && st.peek()[0]<=temperatures[j]){\\n                    st.pop();\\n                    \\n                }\\n            if(st.size()==0){\\n                arr[i++]=0;\\n            }\\n            else{\\n                arr[i++]=st.peek()[1]-j;\\n            }\\n            } \\n        st.push(new int[]{temperatures[j],j}); \\n        j--;\\n        }\\n        \\n      \\n        int[] ans = new int[temperatures.length]; int k=0;\\n        for(i=arr.length-1; i>=0; i--){\\n            ans[k++]=arr[i];\\n        }\\n        return ans;\\n    }\\n}",
         "buggy_code": "class Solution {\n    public int[] dailyTemperatures(int[] temperatures) {\n        int[] arr = new int[temperatures.length + 1];\n        ArrayDeque<int[]> st = new ArrayDeque<>();\n        int i=0, j=temperatures.length ;\n        while( j >= 0){\n            if(st.size()==0){\n                arr[i++] = 0;\n            } else  if (st.size()>0 && st.peek()[0]>temperatures[j]) {\n                arr[i++]=1;\n            } else if (st.size()>0 && st.peek()[0]<=temperatures[j])\n            {  while(st.size()>0 && st.peek()[0]<=temperatures[j]){\n                    st.pop();\n                }\n            if(st.size()==0){\n                arr[i++]=0;\n            } else{\n                arr[i++]=st.peek()[1]-j;\n            }\n            }\n        st.push(new int[]{temperatures[j],j});\n        j--;\n        }\n        int[] ans = new int[temperatures.length]; int k=0;\n        for(i=arr.length-1 + 1; i>=0; i--){\n            ans[k++]=arr[i];\n        }\n        return ans;\n    }\n}",
         "bug_explanation": [
-            "a mixture of variable value error, wrong comment mark, indexing error"
+            "a mixture of variable value error, wrong comment mark, indexing error",
+            "a mixture of variable value error, indexing error"
         ],
         "reverse_label_details": {
             "added": [],
@@ -78019,10 +77051,12 @@
         "slug": "daily-temperatures",
         "language": "java",
         "category": [
-            "multiple error"
+            "multiple error",
+            "logic error"
         ],
         "subtype": [
-            "double"
+            "double",
+            "variable error"
         ],
         "question": "Given an array of integers temperatures represents the daily temperatures, return an array answer such that answer[i] is the number of days you have to wait after the ith day to get a warmer temperature. If there is no future day for which this is possible, keep answer[i] == 0 instead.",
         "examples": [
@@ -78037,7 +77071,8 @@
         "solution_explanation": "```\\nclass Solution {\\n    public int[] dailyTemperatures(int[] temperatures) {\\n        \\n        int[] arr = new int[temperatures.length]; \\n        \\n        ArrayDeque<int[]> st = new ArrayDeque<>(); \\n        \\n        int i=0, j=temperatures.length-1 ; \\n        \\n        while( j >= 0){\\n            \\n            if(st.size()==0){\\n                arr[i++] = 0;\\n            }\\n            else  if (st.size()>0 && st.peek()[0]>temperatures[j])\\n            {\\n                arr[i++]=1;\\n            } \\n            else if (st.size()>0 && st.peek()[0]<=temperatures[j])\\n            \\n            {  while(st.size()>0 && st.peek()[0]<=temperatures[j]){\\n                    st.pop();\\n                    \\n                }\\n            if(st.size()==0){\\n                arr[i++]=0;\\n            }\\n            else{\\n                arr[i++]=st.peek()[1]-j;\\n            }\\n            } \\n        st.push(new int[]{temperatures[j],j}); \\n        j--;\\n        }\\n        \\n      \\n        int[] ans = new int[temperatures.length]; int k=0;\\n        for(i=arr.length-1; i>=0; i--){\\n            ans[k++]=arr[i];\\n        }\\n        return ans;\\n    }\\n}",
         "buggy_code": "class Solution {\n    public int[] dailyTemperatures(int[] temperatures) {\n        int[] arr = new int[temperatures.length];\n        ArrayDeque<int[]> st = new ArrayDeque<>();\n        int i=0, j=temperatures.length ;\n        while( j >= 0){\n            if(st.size()==0){\n                arr[i++] = 0;\n            } else  if (st.size()>0 && st.peek()[0]>temperatures[j]) {\n                arr[i++]=1;\n            } else if (st.size()>0 && st.peek()[0]<=temperatures[j])\n            {  while(st.size()>0 && st.peek()[0]<=temperatures[j]){\n                    st.pop();\n                }\n            if(st.size()==0){\n                arr[i++]=0;\n            } else{\n                arr[i++]=st.peek()[1]-j;\n            }\n            }\n        st.push(new int[]{temperatures[j],j});\n        j--;\n        }\n        int[] ans = new int[temperatures.length]; int k=0;\n        for(i=arr.length-1; i>=0; i--){\n            ans[k++]=arr[i];\n        }\n        return ans;\n    }\n}",
         "bug_explanation": [
-            "a mixture of variable value error, wrong comment mark"
+            "a mixture of variable value error, wrong comment mark",
+            "The initial value for variable 'j' is out of array bounds, causing ArrayIndexOutOfBoundsException."
         ],
         "reverse_label_details": {
             "added": [],
@@ -78060,65 +77095,6 @@
         },
         "labels": [
             5
-        ]
-    },
-    {
-        "instance_id": 1990,
-        "slug_id": 293,
-        "solution_id": 1,
-        "buggy_code_id": 16,
-        "slug": "daily-temperatures",
-        "language": "java",
-        "category": [
-            "multiple error"
-        ],
-        "subtype": [
-            "double"
-        ],
-        "question": "Given an array of integers temperatures represents the daily temperatures, return an array answer such that answer[i] is the number of days you have to wait after the ith day to get a warmer temperature. If there is no future day for which this is possible, keep answer[i] == 0 instead.",
-        "examples": [
-            "Input: temperatures = [73,74,75,71,69,72,76,73]\nOutput: [1,1,4,2,1,1,0,0]",
-            "Input: temperatures = [30,40,50,60]\nOutput: [1,1,1,0]",
-            "Input: temperatures = [30,60,90]\nOutput: [1,1,0]"
-        ],
-        "constraints": "1 <= temperatures.length <= 105\n30 <= temperatures[i] <= 100",
-        "release_time": 1667472111,
-        "level": "medium",
-        "correct_code": "class Solution {\n    public int[] dailyTemperatures(int[] temperatures) {\n        int[] arr = new int[temperatures.length];\n        ArrayDeque<int[]> st = new ArrayDeque<>();\n        int i=0, j=temperatures.length-1 ;\n        while( j >= 0){\n            if(st.size()==0){\n                arr[i++] = 0;\n            } else  if (st.size()>0 && st.peek()[0]>temperatures[j]) {\n                arr[i++]=1;\n            } else if (st.size()>0 && st.peek()[0]<=temperatures[j])\n            {  while(st.size()>0 && st.peek()[0]<=temperatures[j]){\n                    st.pop();\n                }\n            if(st.size()==0){\n                arr[i++]=0;\n            } else{\n                arr[i++]=st.peek()[1]-j;\n            }\n            }\n        st.push(new int[]{temperatures[j],j});\n        j--;\n        }\n        int[] ans = new int[temperatures.length]; int k=0;\n        for(i=arr.length-1; i>=0; i--){\n            ans[k++]=arr[i];\n        }\n        return ans;\n    }\n}",
-        "solution_explanation": "```\\nclass Solution {\\n    public int[] dailyTemperatures(int[] temperatures) {\\n        \\n        int[] arr = new int[temperatures.length]; \\n        \\n        ArrayDeque<int[]> st = new ArrayDeque<>(); \\n        \\n        int i=0, j=temperatures.length-1 ; \\n        \\n        while( j >= 0){\\n            \\n            if(st.size()==0){\\n                arr[i++] = 0;\\n            }\\n            else  if (st.size()>0 && st.peek()[0]>temperatures[j])\\n            {\\n                arr[i++]=1;\\n            } \\n            else if (st.size()>0 && st.peek()[0]<=temperatures[j])\\n            \\n            {  while(st.size()>0 && st.peek()[0]<=temperatures[j]){\\n                    st.pop();\\n                    \\n                }\\n            if(st.size()==0){\\n                arr[i++]=0;\\n            }\\n            else{\\n                arr[i++]=st.peek()[1]-j;\\n            }\\n            } \\n        st.push(new int[]{temperatures[j],j}); \\n        j--;\\n        }\\n        \\n      \\n        int[] ans = new int[temperatures.length]; int k=0;\\n        for(i=arr.length-1; i>=0; i--){\\n            ans[k++]=arr[i];\\n        }\\n        return ans;\\n    }\\n}",
-        "buggy_code": "class Solution {\n    public int[] dailyTemperatures(int[] temperatures) {\n        int[] arr = new int[temperatures.length + 1];\n        ArrayDeque<int[]> st = new ArrayDeque<>();\n        int i=0, j=temperatures.length ;\n        while( j >= 0){\n            if(st.size()==0){\n                arr[i++] = 0;\n            } else  if (st.size()>0 && st.peek()[0]>temperatures[j]) {\n                arr[i++]=1;\n            } else if (st.size()>0 && st.peek()[0]<=temperatures[j])\n            {  while(st.size()>0 && st.peek()[0]<=temperatures[j]){\n                    st.pop();\n                }\n            if(st.size()==0){\n                arr[i++]=0;\n            } else{\n                arr[i++]=st.peek()[1]-j;\n            }\n            }\n        st.push(new int[]{temperatures[j],j});\n        j--;\n        }\n        int[] ans = new int[temperatures.length]; int k=0;\n        for(i=arr.length-1 + 1; i>=0; i--){\n            ans[k++]=arr[i];\n        }\n        return ans;\n    }\n}",
-        "bug_explanation": [
-            "a mixture of variable value error, indexing error"
-        ],
-        "reverse_label_details": {
-            "added": [],
-            "removed": [],
-            "modified": [
-                3,
-                5,
-                25
-            ],
-            "deleted_marker": []
-        },
-        "reverse_labels": [
-            3,
-            5,
-            25
-        ],
-        "label_details": {
-            "added": [],
-            "modified": [
-                3,
-                5,
-                25
-            ],
-            "removed": [],
-            "deleted_marker": []
-        },
-        "labels": [
-            3,
-            5,
-            25
         ]
     },
     {
@@ -78292,57 +77268,6 @@
         "labels": [
             3,
             24
-        ]
-    },
-    {
-        "instance_id": 2779,
-        "slug_id": 293,
-        "solution_id": 1,
-        "buggy_code_id": 37,
-        "slug": "daily-temperatures",
-        "language": "java",
-        "category": [
-            "logic error"
-        ],
-        "subtype": [
-            "variable error"
-        ],
-        "question": "Given an array of integers temperatures represents the daily temperatures, return an array answer such that answer[i] is the number of days you have to wait after the ith day to get a warmer temperature. If there is no future day for which this is possible, keep answer[i] == 0 instead.",
-        "examples": [
-            "Input: temperatures = [73,74,75,71,69,72,76,73]\nOutput: [1,1,4,2,1,1,0,0]",
-            "Input: temperatures = [30,40,50,60]\nOutput: [1,1,1,0]",
-            "Input: temperatures = [30,60,90]\nOutput: [1,1,0]"
-        ],
-        "constraints": "1 <= temperatures.length <= 105\n30 <= temperatures[i] <= 100",
-        "release_time": 1667472111,
-        "level": "medium",
-        "correct_code": "class Solution {\n    public int[] dailyTemperatures(int[] temperatures) {\n        int[] arr = new int[temperatures.length];\n        ArrayDeque<int[]> st = new ArrayDeque<>();\n        int i=0, j=temperatures.length-1 ;\n        while( j >= 0){\n            if(st.size()==0){\n                arr[i++] = 0;\n            } else  if (st.size()>0 && st.peek()[0]>temperatures[j]) {\n                arr[i++]=1;\n            } else if (st.size()>0 && st.peek()[0]<=temperatures[j])\n            {  while(st.size()>0 && st.peek()[0]<=temperatures[j]){\n                    st.pop();\n                }\n            if(st.size()==0){\n                arr[i++]=0;\n            } else{\n                arr[i++]=st.peek()[1]-j;\n            }\n            }\n        st.push(new int[]{temperatures[j],j});\n        j--;\n        }\n        int[] ans = new int[temperatures.length]; int k=0;\n        for(i=arr.length-1; i>=0; i--){\n            ans[k++]=arr[i];\n        }\n        return ans;\n    }\n}",
-        "solution_explanation": "```\\nclass Solution {\\n    public int[] dailyTemperatures(int[] temperatures) {\\n        \\n        int[] arr = new int[temperatures.length]; \\n        \\n        ArrayDeque<int[]> st = new ArrayDeque<>(); \\n        \\n        int i=0, j=temperatures.length-1 ; \\n        \\n        while( j >= 0){\\n            \\n            if(st.size()==0){\\n                arr[i++] = 0;\\n            }\\n            else  if (st.size()>0 && st.peek()[0]>temperatures[j])\\n            {\\n                arr[i++]=1;\\n            } \\n            else if (st.size()>0 && st.peek()[0]<=temperatures[j])\\n            \\n            {  while(st.size()>0 && st.peek()[0]<=temperatures[j]){\\n                    st.pop();\\n                    \\n                }\\n            if(st.size()==0){\\n                arr[i++]=0;\\n            }\\n            else{\\n                arr[i++]=st.peek()[1]-j;\\n            }\\n            } \\n        st.push(new int[]{temperatures[j],j}); \\n        j--;\\n        }\\n        \\n      \\n        int[] ans = new int[temperatures.length]; int k=0;\\n        for(i=arr.length-1; i>=0; i--){\\n            ans[k++]=arr[i];\\n        }\\n        return ans;\\n    }\\n}",
-        "buggy_code": "class Solution {\n    public int[] dailyTemperatures(int[] temperatures) {\n        int[] arr = new int[temperatures.length];\n        ArrayDeque<int[]> st = new ArrayDeque<>();\n        int i=0, j=temperatures.length ;\n        while( j >= 0){\n            if(st.size()==0){\n                arr[i++] = 0;\n            } else  if (st.size()>0 && st.peek()[0]>temperatures[j]) {\n                arr[i++]=1;\n            } else if (st.size()>0 && st.peek()[0]<=temperatures[j])\n            {  while(st.size()>0 && st.peek()[0]<=temperatures[j]){\n                    st.pop();\n                }\n            if(st.size()==0){\n                arr[i++]=0;\n            } else{\n                arr[i++]=st.peek()[1]-j;\n            }\n            }\n        st.push(new int[]{temperatures[j],j});\n        j--;\n        }\n        int[] ans = new int[temperatures.length]; int k=0;\n        for(i=arr.length-1; i>=0; i--){\n            ans[k++]=arr[i];\n        }\n        return ans;\n    }\n}",
-        "bug_explanation": [
-            "The initial value for variable 'j' is out of array bounds, causing ArrayIndexOutOfBoundsException."
-        ],
-        "reverse_label_details": {
-            "added": [],
-            "removed": [],
-            "modified": [
-                5
-            ],
-            "deleted_marker": []
-        },
-        "reverse_labels": [
-            5
-        ],
-        "label_details": {
-            "added": [],
-            "modified": [
-                5
-            ],
-            "removed": [],
-            "deleted_marker": []
-        },
-        "labels": [
-            5
         ]
     },
     {
@@ -108176,10 +107101,12 @@
         "slug": "minimum-bit-flips-to-convert-number",
         "language": "python3",
         "category": [
-            "logic error"
+            "logic error",
+            "reference error"
         ],
         "subtype": [
-            "condition error"
+            "condition error",
+            "faulty indexing"
         ],
         "question": "A bit flip of a number x is choosing a bit in the binary representation of x and flipping it from either 0 to 1 or 1 to 0.\n\nFor example, for x = 7, the binary representation is 111 and we may choose any bit (including any leading zeros not shown) and flip it. We can flip the first bit from the right to get 110, flip the second bit from the right to get 101, flip the fifth bit from the right (a leading zero) to get 10111, etc.\n\nGiven two integers start and goal, return the minimum number of bit flips to convert start to goal.",
         "examples": [
@@ -108193,7 +107120,8 @@
         "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\n\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\n\\n# Complexity\\n- Time complexity:\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- Space complexity:\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\nclass Solution:\\n    def minBitFlips(self, start: int, goal: int) -> int:\\n        s=bin(start)[2:].zfill(50)\\n        g=bin(goal)[2:].zfill(50)\\n        count=0\\n        for i in range(50):\\n            if s[i]!=g[i]:\\n                count+=1\\n        return count\\n```",
         "buggy_code": "class Solution:\n    def minBitFlips(self, start: int, goal: int) -> int:\n        s=bin(start)[2:].zfill(50)\n        g=bin(goal)[2:].zfill(50)\n        count=0\n        for i in range(51):\n            if s[i]!=g[i]:\n                count+=1\n        return count",
         "bug_explanation": [
-            "The loop is iterating 51 times instead of 50, which will cause an index error."
+            "The loop is iterating 51 times instead of 50, which will cause an index error.",
+            "The range in the for loop goes past the last index of s and g."
         ],
         "reverse_label_details": {
             "added": [],
@@ -108274,56 +107202,6 @@
             3,
             6,
             9
-        ]
-    },
-    {
-        "instance_id": 4245,
-        "slug_id": 442,
-        "solution_id": 1,
-        "buggy_code_id": 5,
-        "slug": "minimum-bit-flips-to-convert-number",
-        "language": "python3",
-        "category": [
-            "reference error"
-        ],
-        "subtype": [
-            "faulty indexing"
-        ],
-        "question": "A bit flip of a number x is choosing a bit in the binary representation of x and flipping it from either 0 to 1 or 1 to 0.\n\nFor example, for x = 7, the binary representation is 111 and we may choose any bit (including any leading zeros not shown) and flip it. We can flip the first bit from the right to get 110, flip the second bit from the right to get 101, flip the fifth bit from the right (a leading zero) to get 10111, etc.\n\nGiven two integers start and goal, return the minimum number of bit flips to convert start to goal.",
-        "examples": [
-            "Input: start = 10, goal = 7\nOutput: 3\nExplanation: The binary representation of 10 and 7 are 1010 and 0111 respectively. We can convert 10 to 7 in 3 steps:\n- Flip the first bit from the right: 1010 -> 1011.\n- Flip the third bit from the right: 1011 -> 1111.\n- Flip the fourth bit from the right: 1111 -> 0111.\nIt can be shown we cannot convert 10 to 7 in less than 3 steps. Hence, we return 3.",
-            "Input: start = 3, goal = 4\nOutput: 3\nExplanation: The binary representation of 3 and 4 are 011 and 100 respectively. We can convert 3 to 4 in 3 steps:\n- Flip the first bit from the right: 011 -> 010.\n- Flip the second bit from the right: 010 -> 000.\n- Flip the third bit from the right: 000 -> 100.\nIt can be shown we cannot convert 3 to 4 in less than 3 steps. Hence, we return 3."
-        ],
-        "constraints": "0 <= start, goal <= 109",
-        "release_time": 1677410468,
-        "level": "easy",
-        "correct_code": "class Solution:\n    def minBitFlips(self, start: int, goal: int) -> int:\n        s=bin(start)[2:].zfill(50)\n        g=bin(goal)[2:].zfill(50)\n        count=0\n        for i in range(50):\n            if s[i]!=g[i]:\n                count+=1\n        return count",
-        "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\n\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\n\\n# Complexity\\n- Time complexity:\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- Space complexity:\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\nclass Solution:\\n    def minBitFlips(self, start: int, goal: int) -> int:\\n        s=bin(start)[2:].zfill(50)\\n        g=bin(goal)[2:].zfill(50)\\n        count=0\\n        for i in range(50):\\n            if s[i]!=g[i]:\\n                count+=1\\n        return count\\n```",
-        "buggy_code": "class Solution:\n    def minBitFlips(self, start: int, goal: int) -> int:\n        s=bin(start)[2:].zfill(50)\n        g=bin(goal)[2:].zfill(50)\n        count=0\n        for i in range(51):\n            if s[i]!=g[i]:\n                count+=1\n        return count",
-        "bug_explanation": [
-            "The range in the for loop goes past the last index of s and g."
-        ],
-        "reverse_label_details": {
-            "added": [],
-            "removed": [],
-            "modified": [
-                6
-            ],
-            "deleted_marker": []
-        },
-        "reverse_labels": [
-            6
-        ],
-        "label_details": {
-            "added": [],
-            "modified": [
-                6
-            ],
-            "removed": [],
-            "deleted_marker": []
-        },
-        "labels": [
-            6
         ]
     },
     {

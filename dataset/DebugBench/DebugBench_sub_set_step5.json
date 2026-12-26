@@ -46,7 +46,11 @@
         },
         "labels": [
             6
-        ]
+        ],
+        "step5_parent_instance_id": 140,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 1219,
@@ -97,7 +101,66 @@
         },
         "labels": [
             20
-        ]
+        ],
+        "step5_parent_instance_id": 140,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
+    },
+    {
+        "instance_id": 1309,
+        "slug_id": 8,
+        "solution_id": 1,
+        "buggy_code_id": 14,
+        "slug": "reverse-odd-levels-of-binary-tree",
+        "language": "cpp",
+        "category": [
+            "reference error"
+        ],
+        "subtype": [
+            "faulty indexing"
+        ],
+        "question": "Given the root of a perfect binary tree, reverse the node values at each odd level of the tree.\n\nFor example, suppose the node values at level 3 are [2,1,3,4,7,11,29,18], then it should become [18,29,11,7,4,3,1,2].\n\nReturn the root of the reversed tree.\nA binary tree is perfect if all parent nodes have two children and all leaves are on the same level.\nThe level of a node is the number of edges along the path between it and the root node.",
+        "examples": [
+            "Input: root = [2,3,5,8,13,21,34]\nOutput: [2,5,3,8,13,21,34]\nExplanation: \nThe tree has only one odd level.\nThe nodes at level 1 are 3, 5 respectively, which are reversed and become 5, 3.",
+            "Input: root = [7,13,11]\nOutput: [7,11,13]\nExplanation: \nThe nodes at level 1 are 13, 11, which are reversed and become 11, 13.",
+            "Input: root = [0,1,2,0,0,0,0,1,1,1,1,2,2,2,2]\nOutput: [0,2,1,0,0,0,0,2,2,2,2,1,1,1,1]\nExplanation: \nThe odd levels have non-zero values.\nThe nodes at level 1 were 1, 2, and are 2, 1 after the reversal.\nThe nodes at level 3 were 1, 1, 1, 1, 2, 2, 2, 2, and are 2, 2, 2, 2, 1, 1, 1, 1 after the reversal."
+        ],
+        "constraints": "The number of nodes in the tree is in the range [1, 214].\n0 <= Node.val <= 105\nroot is a perfect binary tree.",
+        "release_time": 1665040875,
+        "level": "medium",
+        "correct_code": "class Solution {\npublic:\n    TreeNode* reverseOddLevels(TreeNode* root) {\n        queue<TreeNode*> q;\n        q.push(root);\n        int x = 1,n,i,z;\n        vector<TreeNode*> tmp;\n        TreeNode* node;\n        while(!q.empty()){\n            tmp.clear();\n            n = q.size();\n            while(n--){\n                node = q.front();q.pop();\n                if(x==0){\n                    tmp.push_back(node);\n                }\n                if(node->left)\n                    q.push(node->left);\n                if(node->right){\n                    q.push(node->right);\n                }\n            }\n            n = tmp.size();\n            for(i = 0; i < n/2; i++){\n                z = tmp[i]->val;\n                tmp[i]->val = tmp[n-1-i]->val;\n                tmp[n-1-i]->val = z;\n            }\n            x ^= 1;\n            n = 0;\n        }\n        return root;\n    }\n};",
+        "solution_explanation": "```\\nclass Solution {\\npublic:\\n    TreeNode* reverseOddLevels(TreeNode* root) {\\n        queue<TreeNode*> q;\\n        q.push(root);\\n        int x = 1,n,i,z;\\n        vector<TreeNode*> tmp;\\n        TreeNode* node;\\n        while(!q.empty()){\\n            tmp.clear();\\n            n = q.size();\\n            // cout<<n<<\" \";\\n            while(n--){\\n                node = q.front();q.pop();\\n                // cout<<node->val<<\" \";\\n                if(x==0){\\n                    tmp.push_back(node);\\n                }\\n                if(node->left)\\n                    q.push(node->left);\\n                if(node->right){\\n                    q.push(node->right);\\n                }\\n            }\\n            n = tmp.size();\\n            for(i = 0; i < n/2; i++){\\n                z = tmp[i]->val;\\n                tmp[i]->val = tmp[n-1-i]->val;\\n                tmp[n-1-i]->val = z;\\n            }\\n            x ^= 1;\\n            n = 0;\\n        }\\n        return root;\\n    }\\n};\\n```",
+        "buggy_code": "class Solution {\npublic:\n    TreeNode* reverseOddLevels(TreeNode* root) {\n        queue<TreeNode*> q;\n        q.push(root);\n        int x = 1,n,i,z;\n        vector<TreeNode*> tmp;\n        TreeNode* node;\n        while(!q.empty()){\n            tmp.clear();\n            n = q.size();\n            while(n--){\n                node = q.front();q.pop();\n                if(x==0){\n                    tmp.push_back(node);\n                }\n                if(node->left)\n                    q.push(node->left);\n                if(node->right){\n                    q.push(node->right);\n                }\n            }\n            n = tmp.size();\n            for(i = 0; i <= n/2; i++){\n                z = tmp[i]->val;\n                tmp[i]->val = tmp[n-1-i]->val;\n                tmp[n-1-i]->val = z;\n            }\n            x ^= 1;\n            n = 0;\n        }\n        return root;\n    }\n};",
+        "bug_explanation": [
+            "This bug tries to access an out-of-bounds index within a vector, leading to undefined behavior."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                24
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            24
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                24
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            24
+        ],
+        "step5_parent_instance_id": 617,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 1434,
@@ -156,7 +219,11 @@
         "labels": [
             9,
             16
-        ]
+        ],
+        "step5_parent_instance_id": 617,
+        "step5_error_count": 2,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "lower-line-count variant contained in a higher-line-count variant"
     },
     {
         "instance_id": 349,
@@ -206,7 +273,11 @@
         },
         "labels": [
             7
-        ]
+        ],
+        "step5_parent_instance_id": 168,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 751,
@@ -256,7 +327,11 @@
         },
         "labels": [
             6
-        ]
+        ],
+        "step5_parent_instance_id": 168,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 1475,
@@ -306,7 +381,11 @@
         },
         "labels": [
             8
-        ]
+        ],
+        "step5_parent_instance_id": 1943,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 2655,
@@ -356,7 +435,11 @@
         },
         "labels": [
             7
-        ]
+        ],
+        "step5_parent_instance_id": 1943,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 337,
@@ -409,7 +492,11 @@
         },
         "labels": [
             6
-        ]
+        ],
+        "step5_parent_instance_id": 102,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 2966,
@@ -461,7 +548,11 @@
         },
         "labels": [
             28
-        ]
+        ],
+        "step5_parent_instance_id": 3851,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3427,
@@ -511,7 +602,11 @@
         },
         "labels": [
             27
-        ]
+        ],
+        "step5_parent_instance_id": 3851,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3851,
@@ -563,7 +658,11 @@
         "labels": [
             27,
             28
-        ]
+        ],
+        "step5_parent_instance_id": 3360,
+        "step5_error_count": 2,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "lower-line-count variant contained in a higher-line-count variant"
     },
     {
         "instance_id": 3932,
@@ -617,7 +716,11 @@
         "labels": [
             23,
             27
-        ]
+        ],
+        "step5_parent_instance_id": 3360,
+        "step5_error_count": 2,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "lower-line-count variant contained in a higher-line-count variant"
     },
     {
         "instance_id": 4231,
@@ -667,7 +770,11 @@
         },
         "labels": [
             23
-        ]
+        ],
+        "step5_parent_instance_id": 3932,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 429,
@@ -717,7 +824,11 @@
         },
         "labels": [
             13
-        ]
+        ],
+        "step5_parent_instance_id": 142,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 1375,
@@ -767,7 +878,11 @@
         },
         "labels": [
             7
-        ]
+        ],
+        "step5_parent_instance_id": 142,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 32,
@@ -817,7 +932,11 @@
         },
         "labels": [
             6
-        ]
+        ],
+        "step5_parent_instance_id": 122,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 745,
@@ -867,7 +986,11 @@
         },
         "labels": [
             4
-        ]
+        ],
+        "step5_parent_instance_id": 122,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 1391,
@@ -920,7 +1043,11 @@
         },
         "labels": [
             4
-        ]
+        ],
+        "step5_parent_instance_id": 441,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 427,
@@ -971,7 +1098,11 @@
         },
         "labels": [
             12
-        ]
+        ],
+        "step5_parent_instance_id": 68,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 1282,
@@ -1022,7 +1153,11 @@
         },
         "labels": [
             13
-        ]
+        ],
+        "step5_parent_instance_id": 68,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 38,
@@ -1072,7 +1207,11 @@
         },
         "labels": [
             5
-        ]
+        ],
+        "step5_parent_instance_id": 190,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 190,
@@ -1126,7 +1265,11 @@
         "labels": [
             5,
             8
-        ]
+        ],
+        "step5_parent_instance_id": 555,
+        "step5_error_count": 2,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "lower-line-count variant contained in a higher-line-count variant"
     },
     {
         "instance_id": 237,
@@ -1180,7 +1323,11 @@
         "labels": [
             5,
             13
-        ]
+        ],
+        "step5_parent_instance_id": 555,
+        "step5_error_count": 2,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "lower-line-count variant contained in a higher-line-count variant"
     },
     {
         "instance_id": 734,
@@ -1230,7 +1377,11 @@
         },
         "labels": [
             13
-        ]
+        ],
+        "step5_parent_instance_id": 237,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 1286,
@@ -1280,7 +1431,11 @@
         },
         "labels": [
             8
-        ]
+        ],
+        "step5_parent_instance_id": 190,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 45,
@@ -1331,7 +1486,11 @@
         },
         "labels": [
             12
-        ]
+        ],
+        "step5_parent_instance_id": 1356,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 2951,
@@ -1382,7 +1541,11 @@
         },
         "labels": [
             23
-        ]
+        ],
+        "step5_parent_instance_id": 3790,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3422,
@@ -1433,7 +1596,11 @@
         },
         "labels": [
             14
-        ]
+        ],
+        "step5_parent_instance_id": 3790,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 1295,
@@ -1484,7 +1651,11 @@
         },
         "labels": [
             4
-        ]
+        ],
+        "step5_parent_instance_id": 215,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 1365,
@@ -1535,7 +1706,11 @@
         },
         "labels": [
             5
-        ]
+        ],
+        "step5_parent_instance_id": 215,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 831,
@@ -1586,7 +1761,121 @@
         },
         "labels": [
             18
-        ]
+        ],
+        "step5_parent_instance_id": 55,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
+    },
+    {
+        "instance_id": 1134,
+        "slug_id": 52,
+        "solution_id": 1,
+        "buggy_code_id": 11,
+        "slug": "buddy-strings",
+        "language": "cpp",
+        "category": [
+            "syntax error"
+        ],
+        "subtype": [
+            "unclosed string"
+        ],
+        "question": "Given two strings s and goal, return true if you can swap two letters in s so the result is equal to goal, otherwise, return false.\nSwapping letters is defined as taking two indices i and j (0-indexed) such that i != j and swapping the characters at s[i] and s[j].\n\nFor example, swapping at indices 0 and 2 in \"abcd\" results in \"cbad\".",
+        "examples": [
+            "Input: s = \"ab\", goal = \"ba\"\nOutput: true\nExplanation: You can swap s[0] = 'a' and s[1] = 'b' to get \"ba\", which is equal to goal.",
+            "Input: s = \"ab\", goal = \"ab\"\nOutput: false\nExplanation: The only letters you can swap are s[0] = 'a' and s[1] = 'b', which results in \"ba\" != goal.",
+            "Input: s = \"aa\", goal = \"aa\"\nOutput: true\nExplanation: You can swap s[0] = 'a' and s[1] = 'a' to get \"aa\", which is equal to goal."
+        ],
+        "constraints": "1 <= s.length, goal.length <= 2 * 104\ns and goal consist of lowercase letters.",
+        "release_time": 1688356386,
+        "level": "easy",
+        "correct_code": "class Solution {\npublic:\n    bool buddyStrings(string s, string p) {\n        int n=s.length(), m=p.length();\n        if(n!=m) return false;\n        vector<int> freq(26,0);\n        int first=-1, second=-1;\n        for(int i=0;i<n;i++){\n            if(s[i] != p[i]){\n                if(first==-1){\n                    first=i;\n                }else if(second==-1){\n                    second=i;\n                }else{\n                    return false;\n                }\n            }\n            freq[s[i]-'a']++;\n        }\n        if(first == -1 && second == -1){\n            for(int i=0;i<26;i++) if(freq[i] > 1) return true;\n            return false;\n        }else if(second == -1){\n            return false;\n        }\n        return (s[first]==p[second] && s[second]==p[first]);\n    }\n};",
+        "solution_explanation": "**Connect with me on LinkedIn**: https://www.linkedin.com/in/abhay5349singh/\\n\\n```\\nclass Solution {\\npublic:\\n    bool buddyStrings(string s, string p) {\\n        int n=s.length(), m=p.length();\\n        if(n!=m) return false;\\n        \\n        vector<int> freq(26,0);\\n        \\n        int first=-1, second=-1;\\n        for(int i=0;i<n;i++){\\n            if(s[i] != p[i]){\\n                if(first==-1){\\n                    first=i;\\n                }else if(second==-1){\\n                    second=i;\\n                }else{\\n                    return false; // more than 2 mismatching characters\\n                }\\n            }\\n            freq[s[i]-\\'a\\']++;\\n        }\\n        \\n\\t\\t// similar strings\\n        if(first == -1 && second == -1){\\n            for(int i=0;i<26;i++) if(freq[i] > 1) return true; // can swap similar characters\\n            return false; // all characters occur only once\\n        }else if(second == -1){\\n            return false; // exactly 1 mismatch\\n        }\\n        \\n        return (s[first]==p[second] && s[second]==p[first]); // check similarity on 2 mismatched indexes\\n    }\\n};\\n```",
+        "buggy_code": "class Solution {\npublic:\n    bool buddyStrings(string s, string p) {\n        int n=s.length(), m=p.length();\n        if(n!=m) return false;\n        vector<int> freq(26,0);\n        int first=-1, second=-1;\n        for(int i=0;i<n;i++){\n            if(s[i] != p[i]){\n                if(first==-1){\n                    first=i;\n                }else if(second==-1){\n                    second=i;\n                }else{\n                    return false;\n                }\n            }\n            freq[s[i]-'a']++;\n        }\n        if(first == -1 && second == -1){\n            for(int i=0;i<26;i++) if(freq[i] > 1) return true;\n            return \"false\";\n        }else if(second == -1){\n            return false;\n        }\n        return (s[first]==p[second] && s[second]==p[first]);\n    }\n};",
+        "bug_explanation": [
+            "\"false\" is an unclosed string instead of a boolean false return value."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                22
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            22
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                22
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            22
+        ],
+        "step5_parent_instance_id": 524,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
+    },
+    {
+        "instance_id": 1290,
+        "slug_id": 52,
+        "solution_id": 1,
+        "buggy_code_id": 12,
+        "slug": "buddy-strings",
+        "language": "cpp",
+        "category": [
+            "syntax error"
+        ],
+        "subtype": [
+            "misused == or ="
+        ],
+        "question": "Given two strings s and goal, return true if you can swap two letters in s so the result is equal to goal, otherwise, return false.\nSwapping letters is defined as taking two indices i and j (0-indexed) such that i != j and swapping the characters at s[i] and s[j].\n\nFor example, swapping at indices 0 and 2 in \"abcd\" results in \"cbad\".",
+        "examples": [
+            "Input: s = \"ab\", goal = \"ba\"\nOutput: true\nExplanation: You can swap s[0] = 'a' and s[1] = 'b' to get \"ba\", which is equal to goal.",
+            "Input: s = \"ab\", goal = \"ab\"\nOutput: false\nExplanation: The only letters you can swap are s[0] = 'a' and s[1] = 'b', which results in \"ba\" != goal.",
+            "Input: s = \"aa\", goal = \"aa\"\nOutput: true\nExplanation: You can swap s[0] = 'a' and s[1] = 'a' to get \"aa\", which is equal to goal."
+        ],
+        "constraints": "1 <= s.length, goal.length <= 2 * 104\ns and goal consist of lowercase letters.",
+        "release_time": 1688356386,
+        "level": "easy",
+        "correct_code": "class Solution {\npublic:\n    bool buddyStrings(string s, string p) {\n        int n=s.length(), m=p.length();\n        if(n!=m) return false;\n        vector<int> freq(26,0);\n        int first=-1, second=-1;\n        for(int i=0;i<n;i++){\n            if(s[i] != p[i]){\n                if(first==-1){\n                    first=i;\n                }else if(second==-1){\n                    second=i;\n                }else{\n                    return false;\n                }\n            }\n            freq[s[i]-'a']++;\n        }\n        if(first == -1 && second == -1){\n            for(int i=0;i<26;i++) if(freq[i] > 1) return true;\n            return false;\n        }else if(second == -1){\n            return false;\n        }\n        return (s[first]==p[second] && s[second]==p[first]);\n    }\n};",
+        "solution_explanation": "**Connect with me on LinkedIn**: https://www.linkedin.com/in/abhay5349singh/\\n\\n```\\nclass Solution {\\npublic:\\n    bool buddyStrings(string s, string p) {\\n        int n=s.length(), m=p.length();\\n        if(n!=m) return false;\\n        \\n        vector<int> freq(26,0);\\n        \\n        int first=-1, second=-1;\\n        for(int i=0;i<n;i++){\\n            if(s[i] != p[i]){\\n                if(first==-1){\\n                    first=i;\\n                }else if(second==-1){\\n                    second=i;\\n                }else{\\n                    return false; // more than 2 mismatching characters\\n                }\\n            }\\n            freq[s[i]-\\'a\\']++;\\n        }\\n        \\n\\t\\t// similar strings\\n        if(first == -1 && second == -1){\\n            for(int i=0;i<26;i++) if(freq[i] > 1) return true; // can swap similar characters\\n            return false; // all characters occur only once\\n        }else if(second == -1){\\n            return false; // exactly 1 mismatch\\n        }\\n        \\n        return (s[first]==p[second] && s[second]==p[first]); // check similarity on 2 mismatched indexes\\n    }\\n};\\n```",
+        "buggy_code": "class Solution {\npublic:\n    bool buddyStrings(string s, string p) {\n        int n=s.length(), m=p.length();\n        if(n!=m) return false;\n        vector<int> freq(26,0);\n        int first=-1, second=-1;\n        for(int i=0;i<n;i++){\n            if(s[i] = p[i]){\n                if(first==-1){\n                    first=i;\n                }else if(second==-1){\n                    second=i;\n                }else{\n                    return false;\n                }\n            }\n            freq[s[i]-'a']++;\n        }\n        if(first == -1 && second == -1){\n            for(int i=0;i<26;i++) if(freq[i] > 1) return true;\n            return false;\n        }else if(second == -1){\n            return false;\n        }\n        return (s[first]==p[second] && s[second]==p[first]);\n    }\n};",
+        "bug_explanation": [
+            "Used assignment operator '=' in condition check instead of equality operator '==' which assigns p[i] value to s[i]."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                9
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            9
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                9
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            9
+        ],
+        "step5_parent_instance_id": 584,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 1343,
@@ -1641,7 +1930,11 @@
         "labels": [
             8,
             20
-        ]
+        ],
+        "step5_parent_instance_id": 55,
+        "step5_error_count": 2,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "lower-line-count variant contained in a higher-line-count variant"
     },
     {
         "instance_id": 1140,
@@ -1691,7 +1984,11 @@
         },
         "labels": [
             19
-        ]
+        ],
+        "step5_parent_instance_id": 63,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 1299,
@@ -1745,7 +2042,11 @@
         "labels": [
             8,
             24
-        ]
+        ],
+        "step5_parent_instance_id": 63,
+        "step5_error_count": 2,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "lower-line-count variant contained in a higher-line-count variant"
     },
     {
         "instance_id": 67,
@@ -1800,7 +2101,11 @@
         "labels": [
             7,
             10
-        ]
+        ],
+        "step5_parent_instance_id": 603,
+        "step5_error_count": 2,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "lower-line-count variant contained in a higher-line-count variant"
     },
     {
         "instance_id": 776,
@@ -1810,10 +2115,12 @@
         "slug": "find-the-longest-valid-obstacle-course-at-each-position",
         "language": "cpp",
         "category": [
+            "syntax error",
             "syntax error"
         ],
         "subtype": [
-            "missing colons"
+            "missing colons",
+            "misused == or ="
         ],
         "question": "You want to build some obstacle courses. You are given a 0-indexed integer array obstacles of length n, where obstacles[i] describes the height of the ith obstacle.\nFor every index i between 0 and n - 1 (inclusive), find the length of the longest obstacle course in obstacles such that:\n\nYou choose any number of obstacles between 0 and i inclusive.\nYou must include the ith obstacle in the course.\nYou must put the chosen obstacles in the same order as they appear in obstacles.\nEvery obstacle (except the first) is taller than or the same height as the obstacle immediately before it.\n\nReturn an array ans of length n, where ans[i] is the length of the longest obstacle course for index i as described above.",
         "examples": [
@@ -1828,7 +2135,8 @@
         "solution_explanation": "* ***Binary Search***\\n\\n* ***Time Complexity :- O(NlogN)***\\n\\n* ***Space Complexity :- O(N)***\\n\\n```\\nclass Solution {\\npublic:\\n    vector<int> longestObstacleCourseAtEachPosition(vector<int>& nums) {\\n        \\n        int n = nums.size();\\n        \\n        // lis store elements of longest increasing subsequence till ith\\n        \\n        vector<int> lis;\\n        \\n        // ans[i] store, no of elements satisfying the condition including ith\\n        \\n        vector<int> ans;\\n\\n        for(int i = 0; i < n; i++)\\n        {\\n            int idx = upper_bound(lis.begin(), lis.end(), nums[i]) - lis.begin();\\n                \\n            ans.push_back(idx + 1);\\n            \\n            if(idx == lis.size())\\n                lis.push_back(nums[i]);\\n            \\n            else\\n            {\\n                lis[idx] = nums[i];\\n            }\\n        }\\n        \\n        return ans;\\n    }\\n};\\n```",
         "buggy_code": "class Solution {\npublic:\n    vector<int> longestObstacleCourseAtEachPosition(vector<int>& nums) {\n        int n = nums.size();\n        vector<int> lis;\n        vector<int> ans;\n        for(int i = 0; i < n; i++) {\n            int idx = upper_bound(lis.begin(), lis.end(), nums[i]) - lis.begin();\n            ans.push_back(idx + 1);\n            if(idx = lis.size())\n                lis.push_back(nums[i]);\n            else {\n                lis[idx] = nums[i];\n            }\n        }\n        return ans;\n    }\n};",
         "bug_explanation": [
-            "In the if condition, '==' should be used. Using '=' assigns value instead of comparing."
+            "In the if condition, '==' should be used. Using '=' assigns value instead of comparing.",
+            "The bug is in the if statement where '==' is replaced with '=' thus it assigns value instead of comparing."
         ],
         "reverse_label_details": {
             "added": [],
@@ -1851,7 +2159,11 @@
         },
         "labels": [
             10
-        ]
+        ],
+        "step5_parent_instance_id": 67,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 833,
@@ -1902,58 +2214,11 @@
         },
         "labels": [
             9
-        ]
-    },
-    {
-        "instance_id": 1283,
-        "slug_id": 59,
-        "solution_id": 1,
-        "buggy_code_id": 6,
-        "slug": "find-the-longest-valid-obstacle-course-at-each-position",
-        "language": "cpp",
-        "category": [
-            "syntax error"
         ],
-        "subtype": [
-            "misused == or ="
-        ],
-        "question": "You want to build some obstacle courses. You are given a 0-indexed integer array obstacles of length n, where obstacles[i] describes the height of the ith obstacle.\nFor every index i between 0 and n - 1 (inclusive), find the length of the longest obstacle course in obstacles such that:\n\nYou choose any number of obstacles between 0 and i inclusive.\nYou must include the ith obstacle in the course.\nYou must put the chosen obstacles in the same order as they appear in obstacles.\nEvery obstacle (except the first) is taller than or the same height as the obstacle immediately before it.\n\nReturn an array ans of length n, where ans[i] is the length of the longest obstacle course for index i as described above.",
-        "examples": [
-            "Input: obstacles = [1,2,3,2]\nOutput: [1,2,3,3]\nExplanation: The longest valid obstacle course at each position is:\n- i = 0: [1], [1] has length 1.\n- i = 1: [1,2], [1,2] has length 2.\n- i = 2: [1,2,3], [1,2,3] has length 3.\n- i = 3: [1,2,3,2], [1,2,2] has length 3.",
-            "Input: obstacles = [2,2,1]\nOutput: [1,2,1]\nExplanation: The longest valid obstacle course at each position is:\n- i = 0: [2], [2] has length 1.\n- i = 1: [2,2], [2,2] has length 2.\n- i = 2: [2,2,1], [1] has length 1.",
-            "Input: obstacles = [3,1,5,6,4,2]\nOutput: [1,1,2,3,2,2]\nExplanation: The longest valid obstacle course at each position is:\n- i = 0: [3], [3] has length 1.\n- i = 1: [3,1], [1] has length 1.\n- i = 2: [3,1,5], [3,5] has length 2. [1,5] is also valid.\n- i = 3: [3,1,5,6], [3,5,6] has length 3. [1,5,6] is also valid.\n- i = 4: [3,1,5,6,4], [3,4] has length 2. [1,4] is also valid.\n- i = 5: [3,1,5,6,4,2], [1,2] has length 2."
-        ],
-        "constraints": "n == obstacles.length\n1 <= n <= 105\n1 <= obstacles[i] <= 107",
-        "release_time": 1683425182,
-        "level": "hard",
-        "correct_code": "class Solution {\npublic:\n    vector<int> longestObstacleCourseAtEachPosition(vector<int>& nums) {\n        int n = nums.size();\n        vector<int> lis;\n        vector<int> ans;\n        for(int i = 0; i < n; i++) {\n            int idx = upper_bound(lis.begin(), lis.end(), nums[i]) - lis.begin();\n            ans.push_back(idx + 1);\n            if(idx == lis.size())\n                lis.push_back(nums[i]);\n            else {\n                lis[idx] = nums[i];\n            }\n        }\n        return ans;\n    }\n};",
-        "solution_explanation": "* ***Binary Search***\\n\\n* ***Time Complexity :- O(NlogN)***\\n\\n* ***Space Complexity :- O(N)***\\n\\n```\\nclass Solution {\\npublic:\\n    vector<int> longestObstacleCourseAtEachPosition(vector<int>& nums) {\\n        \\n        int n = nums.size();\\n        \\n        // lis store elements of longest increasing subsequence till ith\\n        \\n        vector<int> lis;\\n        \\n        // ans[i] store, no of elements satisfying the condition including ith\\n        \\n        vector<int> ans;\\n\\n        for(int i = 0; i < n; i++)\\n        {\\n            int idx = upper_bound(lis.begin(), lis.end(), nums[i]) - lis.begin();\\n                \\n            ans.push_back(idx + 1);\\n            \\n            if(idx == lis.size())\\n                lis.push_back(nums[i]);\\n            \\n            else\\n            {\\n                lis[idx] = nums[i];\\n            }\\n        }\\n        \\n        return ans;\\n    }\\n};\\n```",
-        "buggy_code": "class Solution {\npublic:\n    vector<int> longestObstacleCourseAtEachPosition(vector<int>& nums) {\n        int n = nums.size();\n        vector<int> lis;\n        vector<int> ans;\n        for(int i = 0; i < n; i++) {\n            int idx = upper_bound(lis.begin(), lis.end(), nums[i]) - lis.begin();\n            ans.push_back(idx + 1);\n            if(idx = lis.size())\n                lis.push_back(nums[i]);\n            else {\n                lis[idx] = nums[i];\n            }\n        }\n        return ans;\n    }\n};",
-        "bug_explanation": [
-            "The bug is in the if statement where '==' is replaced with '=' thus it assigns value instead of comparing."
-        ],
-        "reverse_label_details": {
-            "added": [],
-            "removed": [],
-            "modified": [
-                10
-            ],
-            "deleted_marker": []
-        },
-        "reverse_labels": [
-            10
-        ],
-        "label_details": {
-            "added": [],
-            "modified": [
-                10
-            ],
-            "removed": [],
-            "deleted_marker": []
-        },
-        "labels": [
-            10
-        ]
+        "step5_parent_instance_id": 603,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 1367,
@@ -2004,7 +2269,11 @@
         },
         "labels": [
             7
-        ]
+        ],
+        "step5_parent_instance_id": 67,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 426,
@@ -2055,7 +2324,11 @@
         },
         "labels": [
             13
-        ]
+        ],
+        "step5_parent_instance_id": 76,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 1392,
@@ -2106,7 +2379,11 @@
         },
         "labels": [
             5
-        ]
+        ],
+        "step5_parent_instance_id": 76,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 416,
@@ -2156,7 +2433,11 @@
         },
         "labels": [
             7
-        ]
+        ],
+        "step5_parent_instance_id": 89,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 1259,
@@ -2206,7 +2487,11 @@
         },
         "labels": [
             4
-        ]
+        ],
+        "step5_parent_instance_id": 89,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 1173,
@@ -2256,7 +2541,11 @@
         },
         "labels": [
             22
-        ]
+        ],
+        "step5_parent_instance_id": 195,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 1292,
@@ -2306,7 +2595,11 @@
         },
         "labels": [
             17
-        ]
+        ],
+        "step5_parent_instance_id": 195,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 105,
@@ -2364,7 +2657,11 @@
         "labels": [
             6,
             10
-        ]
+        ],
+        "step5_parent_instance_id": 171,
+        "step5_error_count": 2,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "lower-line-count variant contained in a higher-line-count variant"
     },
     {
         "instance_id": 353,
@@ -2414,7 +2711,11 @@
         },
         "labels": [
             9
-        ]
+        ],
+        "step5_parent_instance_id": 105,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 1353,
@@ -2466,7 +2767,69 @@
         },
         "labels": [
             6
-        ]
+        ],
+        "step5_parent_instance_id": 105,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
+    },
+    {
+        "instance_id": 1379,
+        "slug_id": 76,
+        "solution_id": 1,
+        "buggy_code_id": 5,
+        "slug": "ugly-number-ii",
+        "language": "cpp",
+        "category": [
+            "reference error"
+        ],
+        "subtype": [
+            "undefined objects"
+        ],
+        "question": "An ugly number is a positive integer whose prime factors are limited to 2, 3, and 5.\nGiven an integer n, return the nth ugly number.",
+        "examples": [
+            "Input: n = 10\nOutput: 12\nExplanation: [1, 2, 3, 4, 5, 6, 8, 9, 10, 12] is the sequence of the first 10 ugly numbers.",
+            "Input: n = 1\nOutput: 1\nExplanation: 1 has no prime factors, therefore all of its prime factors are limited to 2, 3, and 5."
+        ],
+        "constraints": "1 <= n <= 1690",
+        "release_time": 1690716711,
+        "level": "medium",
+        "correct_code": "class Solution {\npublic:\n    int nthUglyNumber(int n) {\n        vector<int>dp(n);\n        dp[0]=1;\n        int p1=0;\n        int p2=0;\n        int p3=0;\n        for(int i=1;i<n;i++) {\n            int two=dp[p1]*2;\n            int three=dp[p2]*3;\n            int five=dp[p3]*5;\n            dp[i]=min(two,min(three,five));\n            if(dp[i]==two)\n            p1++;\n            if(dp[i]==three)\n            p2++;\n            if(dp[i]==five)\n            p3++;\n        }\n        return dp[n-1];\n    }\n};",
+        "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\n\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\n\\n# Complexity\\n- Time complexity:\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- Space complexity:\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\nclass Solution {\\npublic:\\n    int nthUglyNumber(int n) \\n    {\\n        vector<int>dp(n);\\n        dp[0]=1;\\n        int p1=0;\\n        int p2=0;\\n        int p3=0;\\n        for(int i=1;i<n;i++)\\n        {\\n            int two=dp[p1]*2;\\n            int three=dp[p2]*3;\\n            int five=dp[p3]*5;\\n            dp[i]=min(two,min(three,five));\\n            if(dp[i]==two)\\n            p1++;\\n            if(dp[i]==three)\\n            p2++;\\n            if(dp[i]==five)\\n            p3++;\\n        }\\n        return dp[n-1];\\n        \\n    }\\n};\\n```",
+        "buggy_code": "class Solution {\npublic:\n    int nthUglyNumber(int n) {\n        vector<int>dp(n);\n        dp[0]=1;\n        int p1=0;\n        int p2=0;\n        int p3=0;\n        for(int i=1;i<=n;i++) {\n            int two=dp[p1]*2;\n            int three=dp[p2]*3;\n            int five=dp[p3]*5;\n            dp[i]=min(two,min(three,five));\n            if(dp[i]==two)\n            p1++;\n            if(dp[i]==three)\n            p2++;\n            if(dp[i]==five)\n            p3++;\n        }\n        return dp[n];\n    }\n};",
+        "bug_explanation": [
+            "Vector dp has n elements, but loop runs n+1 times, causing an out-of-bound error."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                9,
+                21
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            9,
+            21
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                9,
+                21
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            9,
+            21
+        ],
+        "step5_parent_instance_id": 171,
+        "step5_error_count": 2,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "lower-line-count variant contained in a higher-line-count variant"
     },
     {
         "instance_id": 1197,
@@ -2517,7 +2880,11 @@
         },
         "labels": [
             5
-        ]
+        ],
+        "step5_parent_instance_id": 113,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 1341,
@@ -2568,7 +2935,11 @@
         },
         "labels": [
             7
-        ]
+        ],
+        "step5_parent_instance_id": 113,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 837,
@@ -2618,7 +2989,11 @@
         },
         "labels": [
             15
-        ]
+        ],
+        "step5_parent_instance_id": 116,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 1389,
@@ -2670,7 +3045,11 @@
         },
         "labels": [
             19
-        ]
+        ],
+        "step5_parent_instance_id": 116,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 354,
@@ -2720,7 +3099,11 @@
         },
         "labels": [
             6
-        ]
+        ],
+        "step5_parent_instance_id": 134,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 1332,
@@ -2770,7 +3153,11 @@
         },
         "labels": [
             23
-        ]
+        ],
+        "step5_parent_instance_id": 134,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 413,
@@ -2820,7 +3207,11 @@
         },
         "labels": [
             20
-        ]
+        ],
+        "step5_parent_instance_id": 301,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 1354,
@@ -2870,7 +3261,11 @@
         },
         "labels": [
             14
-        ]
+        ],
+        "step5_parent_instance_id": 301,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 1265,
@@ -2920,7 +3315,11 @@
         },
         "labels": [
             5
-        ]
+        ],
+        "step5_parent_instance_id": 154,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 1422,
@@ -2972,7 +3371,11 @@
         "labels": [
             11,
             12
-        ]
+        ],
+        "step5_parent_instance_id": 154,
+        "step5_error_count": 2,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "lower-line-count variant contained in a higher-line-count variant"
     },
     {
         "instance_id": 1449,
@@ -3023,7 +3426,11 @@
         },
         "labels": [
             19
-        ]
+        ],
+        "step5_parent_instance_id": 1849,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 2620,
@@ -3074,7 +3481,11 @@
         },
         "labels": [
             7
-        ]
+        ],
+        "step5_parent_instance_id": 1849,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 1278,
@@ -3124,7 +3535,11 @@
         },
         "labels": [
             5
-        ]
+        ],
+        "step5_parent_instance_id": 161,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 1337,
@@ -3174,7 +3589,11 @@
         },
         "labels": [
             4
-        ]
+        ],
+        "step5_parent_instance_id": 161,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 1167,
@@ -3229,7 +3648,11 @@
         "labels": [
             12,
             14
-        ]
+        ],
+        "step5_parent_instance_id": 162,
+        "step5_error_count": 2,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "lower-line-count variant contained in a higher-line-count variant"
     },
     {
         "instance_id": 1303,
@@ -3280,7 +3703,11 @@
         },
         "labels": [
             9
-        ]
+        ],
+        "step5_parent_instance_id": 162,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 1398,
@@ -3331,7 +3758,65 @@
         },
         "labels": [
             5
-        ]
+        ],
+        "step5_parent_instance_id": 227,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
+    },
+    {
+        "instance_id": 418,
+        "slug_id": 116,
+        "solution_id": 1,
+        "buggy_code_id": 2,
+        "slug": "minimum-time-to-complete-trips",
+        "language": "cpp",
+        "category": [
+            "logic error"
+        ],
+        "subtype": [
+            "condition error"
+        ],
+        "question": "You are given an array time where time[i] denotes the time taken by the ith bus to complete one trip.\nEach bus can make multiple trips successively; that is, the next trip can start immediately after completing the current trip. Also, each bus operates independently; that is, the trips of one bus do not influence the trips of any other bus.\nYou are also given an integer totalTrips, which denotes the number of trips all buses should make in total. Return the minimum time required for all buses to complete at least totalTrips trips.",
+        "examples": [
+            "Input: time = [1,2,3], totalTrips = 5\nOutput: 3\nExplanation:\n- At time t = 1, the number of trips completed by each bus are [1,0,0]. \n  The total number of trips completed is 1 + 0 + 0 = 1.\n- At time t = 2, the number of trips completed by each bus are [2,1,0]. \n  The total number of trips completed is 2 + 1 + 0 = 3.\n- At time t = 3, the number of trips completed by each bus are [3,1,1]. \n  The total number of trips completed is 3 + 1 + 1 = 5.\nSo the minimum time needed for all buses to complete at least 5 trips is 3.",
+            "Input: time = [2], totalTrips = 1\nOutput: 2\nExplanation:\nThere is only one bus, and it will complete its first trip at t = 2.\nSo the minimum time needed to complete 1 trip is 2."
+        ],
+        "constraints": "1 <= time.length <= 105\n1 <= time[i], totalTrips <= 107",
+        "release_time": 1678208037,
+        "level": "medium",
+        "correct_code": "#define ll long long\nclass Solution {\npublic:\n    long long minimumTime(vector<int>& time, int totalTrips) {\n        ll l = 1, r = 1e14;\n        while(l <= r) {\n            ll trip = 0, mid = (l + r) / 2;\n            for(int i=0; i<time.size(); i++) trip += mid / time[i];\n            if(trip < totalTrips) l = mid + 1;\n            else r = mid - 1;\n        }\n        return l;\n    }\n};",
+        "solution_explanation": "# Approach\\n<!-- Describe your approach to solving the problem. -->\\n    Binary Search\\n\\n# Complexity\\n- Time complexity:\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n    O(N * logN)\\n\\n- Space complexity:\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n    O(1)\\n\\n# Code\\n```\\n#define ll long long \\nclass Solution {\\npublic:\\n    long long minimumTime(vector<int>& time, int totalTrips) {\\n        ll l = 1, r = 1e14;\\n        while(l <= r) {\\n            ll trip = 0, mid = (l + r) / 2;\\n            for(int i=0; i<time.size(); i++) trip += mid / time[i];\\n            if(trip < totalTrips) l = mid + 1;\\n            else r = mid - 1;\\n        }\\n        return l;\\n    }\\n};\\n```",
+        "buggy_code": "#define ll long long\nclass Solution {\npublic:\n    long long minimumTime(vector<int>& time, int totalTrips) {\n        ll l = 1, r = 1e14;\n        while(l <= r) {\n            ll trip = 0, mid = (l + r) / 2;\n            for(int i=0; i<time.size(); i++) trip += mid / time[i];\n            if(trip <= totalTrips) l = mid + 1;\n            else r = mid - 1;\n        }\n        return l;\n    }\n};",
+        "bug_explanation": [
+            "The bug is in the condition check, it should only increment 'l' if 'trip' is strictly less than 'totalTrips'."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                9
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            9
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                9
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            9
+        ],
+        "step5_parent_instance_id": 209,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 1400,
@@ -3389,7 +3874,11 @@
         "labels": [
             6,
             13
-        ]
+        ],
+        "step5_parent_instance_id": 209,
+        "step5_error_count": 2,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "lower-line-count variant contained in a higher-line-count variant"
     },
     {
         "instance_id": 382,
@@ -3439,7 +3928,11 @@
         },
         "labels": [
             14
-        ]
+        ],
+        "step5_parent_instance_id": 219,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 1377,
@@ -3493,7 +3986,136 @@
         "labels": [
             7,
             8
-        ]
+        ],
+        "step5_parent_instance_id": 219,
+        "step5_error_count": 2,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "lower-line-count variant contained in a higher-line-count variant"
+    },
+    {
+        "instance_id": 404,
+        "slug_id": 120,
+        "solution_id": 1,
+        "buggy_code_id": 2,
+        "slug": "longest-alternating-subarray",
+        "language": "cpp",
+        "category": [
+            "logic error",
+            "reference error"
+        ],
+        "subtype": [
+            "condition error",
+            "faulty indexing"
+        ],
+        "question": "You are given a 0-indexed integer array nums. A subarray s of length m is called alternating if:\n\nm is greater than 1.\ns1 = s0 + 1.\nThe 0-indexed subarray s looks like [s0, s1, s0, s1,...,s(m-1) % 2]. In other words, s1 - s0 = 1, s2 - s1 = -1, s3 - s2 = 1, s4 - s3 = -1, and so on up to s[m - 1] - s[m - 2] = (-1)m.\n\nReturn the maximum length of all alternating subarrays present in nums or -1 if no such subarray exists.\nA subarray is a contiguous non-empty sequence of elements within an array.",
+        "examples": [
+            "Input: nums = [2,3,4,3,4]\nOutput: 4\nExplanation: The alternating subarrays are [3,4], [3,4,3], and [3,4,3,4]. The longest of these is [3,4,3,4], which is of length 4.",
+            "Input: nums = [4,5,6]\nOutput: 2\nExplanation: [4,5] and [5,6] are the only two alternating subarrays. They are both of length 2."
+        ],
+        "constraints": "2 <= nums.length <= 100\n1 <= nums[i] <= 104",
+        "release_time": 1688832407,
+        "level": "easy",
+        "correct_code": "class Solution {\npublic:\n    int alternatingSubarray(vector<int>& v) {\n        int ans = 0;\n        for(int i = 0; i < v.size() - 1; i += 1) {\n            bool flag = true;\n            int cnt = 1;\n            for(int j = i + 1; j < v.size(); j += 1) {\n                if(v[j] - v[j - 1] != (flag ? 1 : -1)) break;\n                flag = !flag;\n                cnt += 1;\n            }\n            ans = max(ans, cnt);\n        }\n        return ans <= 1 ? -1 : ans;\n    }\n};",
+        "solution_explanation": "```\\nclass Solution {\\npublic:\\n    int alternatingSubarray(vector<int>& v) {\\n        int ans = 0;\\n        for(int i = 0; i < v.size() - 1; i += 1) {\\n            bool flag = true;\\n            int cnt = 1;\\n            for(int j = i + 1; j < v.size(); j += 1) {\\n                if(v[j] - v[j - 1] != (flag ? 1 : -1)) break;\\n                flag = !flag;\\n                cnt += 1;\\n            }\\n            ans = max(ans, cnt);\\n        }\\n        return ans <= 1 ? -1 : ans;\\n    }\\n};\\n```",
+        "buggy_code": "class Solution {\npublic:\n    int alternatingSubarray(vector<int>& v) {\n        int ans = 0;\n        for(int i = 0; i <= v.size() - 1; i += 1) {\n            bool flag = true;\n            int cnt = 1;\n            for(int j = i + 1; j <= v.size(); j += 1) {\n                if(v[j] - v[j - 1] != (flag ? 1 : -1)) break;\n                flag = !flag;\n                cnt += 1;\n            }\n            ans = max(ans, cnt);\n        }\n        return ans <= 1 ? -1 : ans;\n    }\n};",
+        "bug_explanation": [
+            "Introduced off-by-one error, which results in reading beyond vector size causing unexpected behavior.",
+            "The bug added will cause an out of range error because of the incorrect use of \"<=\" operator in the for loop which will lead to access element out of array bound."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                5,
+                8
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            5,
+            8
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                5,
+                8
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            5,
+            8
+        ],
+        "step5_parent_instance_id": 220,
+        "step5_error_count": 2,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "lower-line-count variant contained in a higher-line-count variant"
+    },
+    {
+        "instance_id": 1423,
+        "slug_id": 120,
+        "solution_id": 1,
+        "buggy_code_id": 3,
+        "slug": "longest-alternating-subarray",
+        "language": "cpp",
+        "category": [
+            "reference error"
+        ],
+        "subtype": [
+            "undefined objects"
+        ],
+        "question": "You are given a 0-indexed integer array nums. A subarray s of length m is called alternating if:\n\nm is greater than 1.\ns1 = s0 + 1.\nThe 0-indexed subarray s looks like [s0, s1, s0, s1,...,s(m-1) % 2]. In other words, s1 - s0 = 1, s2 - s1 = -1, s3 - s2 = 1, s4 - s3 = -1, and so on up to s[m - 1] - s[m - 2] = (-1)m.\n\nReturn the maximum length of all alternating subarrays present in nums or -1 if no such subarray exists.\nA subarray is a contiguous non-empty sequence of elements within an array.",
+        "examples": [
+            "Input: nums = [2,3,4,3,4]\nOutput: 4\nExplanation: The alternating subarrays are [3,4], [3,4,3], and [3,4,3,4]. The longest of these is [3,4,3,4], which is of length 4.",
+            "Input: nums = [4,5,6]\nOutput: 2\nExplanation: [4,5] and [5,6] are the only two alternating subarrays. They are both of length 2."
+        ],
+        "constraints": "2 <= nums.length <= 100\n1 <= nums[i] <= 104",
+        "release_time": 1688832407,
+        "level": "easy",
+        "correct_code": "class Solution {\npublic:\n    int alternatingSubarray(vector<int>& v) {\n        int ans = 0;\n        for(int i = 0; i < v.size() - 1; i += 1) {\n            bool flag = true;\n            int cnt = 1;\n            for(int j = i + 1; j < v.size(); j += 1) {\n                if(v[j] - v[j - 1] != (flag ? 1 : -1)) break;\n                flag = !flag;\n                cnt += 1;\n            }\n            ans = max(ans, cnt);\n        }\n        return ans <= 1 ? -1 : ans;\n    }\n};",
+        "solution_explanation": "```\\nclass Solution {\\npublic:\\n    int alternatingSubarray(vector<int>& v) {\\n        int ans = 0;\\n        for(int i = 0; i < v.size() - 1; i += 1) {\\n            bool flag = true;\\n            int cnt = 1;\\n            for(int j = i + 1; j < v.size(); j += 1) {\\n                if(v[j] - v[j - 1] != (flag ? 1 : -1)) break;\\n                flag = !flag;\\n                cnt += 1;\\n            }\\n            ans = max(ans, cnt);\\n        }\\n        return ans <= 1 ? -1 : ans;\\n    }\\n};\\n```",
+        "buggy_code": "class Solution {\npublic:\n    int alternatingSubarray(vector<int>& v) {\n        int ans = 0;\n        int cnt = 1;\n        for(int i = 0; i < v.size() - 1; i += 1) {\n            bool flag = true;\n            for(int j = i + 1; j < v.size(); j += 1) {\n                if(v[j] - v[j - 1] != (flag ? 1 : -1)) break;\n                flag = !flag;\n                cnt += 1;\n            }\n            ans = max(ans, cnt);\n        }\n        return ans <= 1 ? -1 : ans;\n    }\n};",
+        "bug_explanation": [
+            "The counter 'cnt' should be initialized inside the first loop, not outside."
+        ],
+        "reverse_label_details": {
+            "added": [
+                7
+            ],
+            "removed": [
+                5
+            ],
+            "modified": [],
+            "deleted_marker": [
+                5
+            ]
+        },
+        "reverse_labels": [
+            5,
+            7
+        ],
+        "label_details": {
+            "added": [
+                5
+            ],
+            "modified": [],
+            "removed": [
+                7
+            ],
+            "deleted_marker": [
+                8
+            ]
+        },
+        "labels": [
+            5,
+            8
+        ],
+        "step5_parent_instance_id": 220,
+        "step5_error_count": 2,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "lower-line-count variant contained in a higher-line-count variant"
     },
     {
         "instance_id": 408,
@@ -3544,7 +4166,11 @@
         },
         "labels": [
             10
-        ]
+        ],
+        "step5_parent_instance_id": 246,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 1272,
@@ -3595,7 +4221,11 @@
         },
         "labels": [
             25
-        ]
+        ],
+        "step5_parent_instance_id": 246,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 1163,
@@ -3645,7 +4275,11 @@
         },
         "labels": [
             24
-        ]
+        ],
+        "step5_parent_instance_id": 283,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 1267,
@@ -3695,7 +4329,11 @@
         },
         "labels": [
             9
-        ]
+        ],
+        "step5_parent_instance_id": 283,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 1324,
@@ -3745,7 +4383,11 @@
         },
         "labels": [
             8
-        ]
+        ],
+        "step5_parent_instance_id": 437,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 2901,
@@ -3795,7 +4437,11 @@
         },
         "labels": [
             15
-        ]
+        ],
+        "step5_parent_instance_id": 3837,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 2996,
@@ -3845,7 +4491,11 @@
         },
         "labels": [
             13
-        ]
+        ],
+        "step5_parent_instance_id": 3837,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3837,
@@ -3899,7 +4549,11 @@
         "labels": [
             13,
             15
-        ]
+        ],
+        "step5_parent_instance_id": 3154,
+        "step5_error_count": 2,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "lower-line-count variant contained in a higher-line-count variant"
     },
     {
         "instance_id": 4209,
@@ -3949,7 +4603,11 @@
         },
         "labels": [
             16
-        ]
+        ],
+        "step5_parent_instance_id": 3154,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3120,
@@ -4001,7 +4659,11 @@
         },
         "labels": [
             14
-        ]
+        ],
+        "step5_parent_instance_id": 3802,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 4191,
@@ -4051,7 +4713,11 @@
         },
         "labels": [
             4
-        ]
+        ],
+        "step5_parent_instance_id": 3802,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 1502,
@@ -4101,7 +4767,11 @@
         },
         "labels": [
             8
-        ]
+        ],
+        "step5_parent_instance_id": 1976,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 2555,
@@ -4151,7 +4821,11 @@
         },
         "labels": [
             3
-        ]
+        ],
+        "step5_parent_instance_id": 1976,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 855,
@@ -4202,7 +4876,11 @@
         },
         "labels": [
             6
-        ]
+        ],
+        "step5_parent_instance_id": 1300,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3015,
@@ -4253,7 +4931,11 @@
         },
         "labels": [
             6
-        ]
+        ],
+        "step5_parent_instance_id": 3921,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3491,
@@ -4304,7 +4986,11 @@
         },
         "labels": [
             4
-        ]
+        ],
+        "step5_parent_instance_id": 3921,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3060,
@@ -4354,7 +5040,11 @@
         },
         "labels": [
             7
-        ]
+        ],
+        "step5_parent_instance_id": 3900,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 4197,
@@ -4404,7 +5094,11 @@
         },
         "labels": [
             10
-        ]
+        ],
+        "step5_parent_instance_id": 3900,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 2903,
@@ -4458,7 +5152,11 @@
         "labels": [
             13,
             14
-        ]
+        ],
+        "step5_parent_instance_id": 3163,
+        "step5_error_count": 2,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "lower-line-count variant contained in a higher-line-count variant"
     },
     {
         "instance_id": 3522,
@@ -4508,7 +5206,11 @@
         },
         "labels": [
             9
-        ]
+        ],
+        "step5_parent_instance_id": 3163,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3043,
@@ -4558,7 +5260,11 @@
         },
         "labels": [
             11
-        ]
+        ],
+        "step5_parent_instance_id": 3852,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 4204,
@@ -4608,7 +5314,11 @@
         },
         "labels": [
             6
-        ]
+        ],
+        "step5_parent_instance_id": 3852,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 1456,
@@ -4660,7 +5370,11 @@
         "labels": [
             7,
             8
-        ]
+        ],
+        "step5_parent_instance_id": 2037,
+        "step5_error_count": 2,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "lower-line-count variant contained in a higher-line-count variant"
     },
     {
         "instance_id": 2548,
@@ -4710,7 +5424,11 @@
         },
         "labels": [
             4
-        ]
+        ],
+        "step5_parent_instance_id": 2037,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 1465,
@@ -4760,7 +5478,11 @@
         },
         "labels": [
             10
-        ]
+        ],
+        "step5_parent_instance_id": 1996,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 2642,
@@ -4810,7 +5532,11 @@
         },
         "labels": [
             4
-        ]
+        ],
+        "step5_parent_instance_id": 1996,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 1479,
@@ -4860,7 +5586,11 @@
         },
         "labels": [
             9
-        ]
+        ],
+        "step5_parent_instance_id": 1952,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 2651,
@@ -4910,7 +5640,11 @@
         },
         "labels": [
             6
-        ]
+        ],
+        "step5_parent_instance_id": 1952,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 2949,
@@ -4960,7 +5694,11 @@
         },
         "labels": [
             9
-        ]
+        ],
+        "step5_parent_instance_id": 3914,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 4184,
@@ -5010,7 +5748,11 @@
         },
         "labels": [
             8
-        ]
+        ],
+        "step5_parent_instance_id": 3914,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 1486,
@@ -5060,7 +5802,11 @@
         },
         "labels": [
             10
-        ]
+        ],
+        "step5_parent_instance_id": 2021,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 2627,
@@ -5110,7 +5856,11 @@
         },
         "labels": [
             7
-        ]
+        ],
+        "step5_parent_instance_id": 2021,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 1490,
@@ -5160,7 +5910,11 @@
         },
         "labels": [
             9
-        ]
+        ],
+        "step5_parent_instance_id": 1926,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 2539,
@@ -5210,7 +5964,11 @@
         },
         "labels": [
             18
-        ]
+        ],
+        "step5_parent_instance_id": 2038,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 2638,
@@ -5260,7 +6018,11 @@
         },
         "labels": [
             5
-        ]
+        ],
+        "step5_parent_instance_id": 1926,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 1498,
@@ -5321,7 +6083,11 @@
         "labels": [
             27,
             33
-        ]
+        ],
+        "step5_parent_instance_id": 1992,
+        "step5_error_count": 2,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "lower-line-count variant contained in a higher-line-count variant"
     },
     {
         "instance_id": 2619,
@@ -5372,7 +6138,11 @@
         },
         "labels": [
             4
-        ]
+        ],
+        "step5_parent_instance_id": 1992,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 1964,
@@ -5382,60 +6152,11 @@
         "slug": "daily-temperatures",
         "language": "java",
         "category": [
-            "multiple error"
-        ],
-        "subtype": [
-            "double"
-        ],
-        "question": "Given an array of integers temperatures represents the daily temperatures, return an array answer such that answer[i] is the number of days you have to wait after the ith day to get a warmer temperature. If there is no future day for which this is possible, keep answer[i] == 0 instead.",
-        "examples": [
-            "Input: temperatures = [73,74,75,71,69,72,76,73]\nOutput: [1,1,4,2,1,1,0,0]",
-            "Input: temperatures = [30,40,50,60]\nOutput: [1,1,1,0]",
-            "Input: temperatures = [30,60,90]\nOutput: [1,1,0]"
-        ],
-        "constraints": "1 <= temperatures.length <= 105\n30 <= temperatures[i] <= 100",
-        "release_time": 1667472111,
-        "level": "medium",
-        "correct_code": "class Solution {\n    public int[] dailyTemperatures(int[] temperatures) {\n        int[] arr = new int[temperatures.length];\n        ArrayDeque<int[]> st = new ArrayDeque<>();\n        int i=0, j=temperatures.length-1 ;\n        while( j >= 0){\n            if(st.size()==0){\n                arr[i++] = 0;\n            } else  if (st.size()>0 && st.peek()[0]>temperatures[j]) {\n                arr[i++]=1;\n            } else if (st.size()>0 && st.peek()[0]<=temperatures[j])\n            {  while(st.size()>0 && st.peek()[0]<=temperatures[j]){\n                    st.pop();\n                }\n            if(st.size()==0){\n                arr[i++]=0;\n            } else{\n                arr[i++]=st.peek()[1]-j;\n            }\n            }\n        st.push(new int[]{temperatures[j],j});\n        j--;\n        }\n        int[] ans = new int[temperatures.length]; int k=0;\n        for(i=arr.length-1; i>=0; i--){\n            ans[k++]=arr[i];\n        }\n        return ans;\n    }\n}",
-        "solution_explanation": "```\\nclass Solution {\\n    public int[] dailyTemperatures(int[] temperatures) {\\n        \\n        int[] arr = new int[temperatures.length]; \\n        \\n        ArrayDeque<int[]> st = new ArrayDeque<>(); \\n        \\n        int i=0, j=temperatures.length-1 ; \\n        \\n        while( j >= 0){\\n            \\n            if(st.size()==0){\\n                arr[i++] = 0;\\n            }\\n            else  if (st.size()>0 && st.peek()[0]>temperatures[j])\\n            {\\n                arr[i++]=1;\\n            } \\n            else if (st.size()>0 && st.peek()[0]<=temperatures[j])\\n            \\n            {  while(st.size()>0 && st.peek()[0]<=temperatures[j]){\\n                    st.pop();\\n                    \\n                }\\n            if(st.size()==0){\\n                arr[i++]=0;\\n            }\\n            else{\\n                arr[i++]=st.peek()[1]-j;\\n            }\\n            } \\n        st.push(new int[]{temperatures[j],j}); \\n        j--;\\n        }\\n        \\n      \\n        int[] ans = new int[temperatures.length]; int k=0;\\n        for(i=arr.length-1; i>=0; i--){\\n            ans[k++]=arr[i];\\n        }\\n        return ans;\\n    }\\n}",
-        "buggy_code": "class Solution {\n    public int[] dailyTemperatures(int[] temperatures) {\n        int[] arr = new int[temperatures.length];\n        ArrayDeque<int[]> st = new ArrayDeque<>();\n        int i=0, j=temperatures.length ;\n        while( j >= 0){\n            if(st.size()==0){\n                arr[i++] = 0;\n            } else  if (st.size()>0 && st.peek()[0]>temperatures[j]) {\n                arr[i++]=1;\n            } else if (st.size()>0 && st.peek()[0]<=temperatures[j])\n            {  while(st.size()>0 && st.peek()[0]<=temperatures[j]){\n                    st.pop();\n                }\n            if(st.size()==0){\n                arr[i++]=0;\n            } else{\n                arr[i++]=st.peek()[1]-j;\n            }\n            }\n        st.push(new int[]{temperatures[j],j});\n        j--;\n        }\n        int[] ans = new int[temperatures.length]; int k=0;\n        for(i=arr.length-1; i>=0; i--){\n            ans[k++]=arr[i];\n        }\n        return ans;\n    }\n}",
-        "bug_explanation": [
-            "a mixture of variable value error, wrong comment mark"
-        ],
-        "reverse_label_details": {
-            "added": [],
-            "removed": [],
-            "modified": [
-                5
-            ],
-            "deleted_marker": []
-        },
-        "reverse_labels": [
-            5
-        ],
-        "label_details": {
-            "added": [],
-            "modified": [
-                5
-            ],
-            "removed": [],
-            "deleted_marker": []
-        },
-        "labels": [
-            5
-        ]
-    },
-    {
-        "instance_id": 2779,
-        "slug_id": 293,
-        "solution_id": 1,
-        "buggy_code_id": 37,
-        "slug": "daily-temperatures",
-        "language": "java",
-        "category": [
+            "multiple error",
             "logic error"
         ],
         "subtype": [
+            "double",
             "variable error"
         ],
         "question": "Given an array of integers temperatures represents the daily temperatures, return an array answer such that answer[i] is the number of days you have to wait after the ith day to get a warmer temperature. If there is no future day for which this is possible, keep answer[i] == 0 instead.",
@@ -5451,6 +6172,7 @@
         "solution_explanation": "```\\nclass Solution {\\n    public int[] dailyTemperatures(int[] temperatures) {\\n        \\n        int[] arr = new int[temperatures.length]; \\n        \\n        ArrayDeque<int[]> st = new ArrayDeque<>(); \\n        \\n        int i=0, j=temperatures.length-1 ; \\n        \\n        while( j >= 0){\\n            \\n            if(st.size()==0){\\n                arr[i++] = 0;\\n            }\\n            else  if (st.size()>0 && st.peek()[0]>temperatures[j])\\n            {\\n                arr[i++]=1;\\n            } \\n            else if (st.size()>0 && st.peek()[0]<=temperatures[j])\\n            \\n            {  while(st.size()>0 && st.peek()[0]<=temperatures[j]){\\n                    st.pop();\\n                    \\n                }\\n            if(st.size()==0){\\n                arr[i++]=0;\\n            }\\n            else{\\n                arr[i++]=st.peek()[1]-j;\\n            }\\n            } \\n        st.push(new int[]{temperatures[j],j}); \\n        j--;\\n        }\\n        \\n      \\n        int[] ans = new int[temperatures.length]; int k=0;\\n        for(i=arr.length-1; i>=0; i--){\\n            ans[k++]=arr[i];\\n        }\\n        return ans;\\n    }\\n}",
         "buggy_code": "class Solution {\n    public int[] dailyTemperatures(int[] temperatures) {\n        int[] arr = new int[temperatures.length];\n        ArrayDeque<int[]> st = new ArrayDeque<>();\n        int i=0, j=temperatures.length ;\n        while( j >= 0){\n            if(st.size()==0){\n                arr[i++] = 0;\n            } else  if (st.size()>0 && st.peek()[0]>temperatures[j]) {\n                arr[i++]=1;\n            } else if (st.size()>0 && st.peek()[0]<=temperatures[j])\n            {  while(st.size()>0 && st.peek()[0]<=temperatures[j]){\n                    st.pop();\n                }\n            if(st.size()==0){\n                arr[i++]=0;\n            } else{\n                arr[i++]=st.peek()[1]-j;\n            }\n            }\n        st.push(new int[]{temperatures[j],j});\n        j--;\n        }\n        int[] ans = new int[temperatures.length]; int k=0;\n        for(i=arr.length-1; i>=0; i--){\n            ans[k++]=arr[i];\n        }\n        return ans;\n    }\n}",
         "bug_explanation": [
+            "a mixture of variable value error, wrong comment mark",
             "The initial value for variable 'j' is out of array bounds, causing ArrayIndexOutOfBoundsException."
         ],
         "reverse_label_details": {
@@ -5474,7 +6196,11 @@
         },
         "labels": [
             5
-        ]
+        ],
+        "step5_parent_instance_id": 1638,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 2161,
@@ -5525,7 +6251,11 @@
         },
         "labels": [
             9
-        ]
+        ],
+        "step5_parent_instance_id": 1868,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 2743,
@@ -5576,7 +6306,11 @@
         },
         "labels": [
             16
-        ]
+        ],
+        "step5_parent_instance_id": 1868,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 2124,
@@ -5626,7 +6360,11 @@
         },
         "labels": [
             11
-        ]
+        ],
+        "step5_parent_instance_id": 1925,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 2658,
@@ -5680,7 +6418,11 @@
         "labels": [
             4,
             5
-        ]
+        ],
+        "step5_parent_instance_id": 1925,
+        "step5_error_count": 2,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "lower-line-count variant contained in a higher-line-count variant"
     },
     {
         "instance_id": 2120,
@@ -5731,7 +6473,11 @@
         },
         "labels": [
             6
-        ]
+        ],
+        "step5_parent_instance_id": 2648,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 2425,
@@ -5783,7 +6529,65 @@
         },
         "labels": [
             10
-        ]
+        ],
+        "step5_parent_instance_id": 1934,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
+    },
+    {
+        "instance_id": 2643,
+        "slug_id": 320,
+        "solution_id": 1,
+        "buggy_code_id": 8,
+        "slug": "maximum-average-pass-ratio",
+        "language": "java",
+        "category": [
+            "reference error"
+        ],
+        "subtype": [
+            "faulty indexing"
+        ],
+        "question": "There is a school that has classes of students and each class will be having a final exam. You are given a 2D integer array classes, where classes[i] = [passi, totali]. You know beforehand that in the ith class, there are totali total students, but only passi number of students will pass the exam.\nYou are also given an integer extraStudents. There are another extraStudents brilliant students that are guaranteed to pass the exam of any class they are assigned to. You want to assign each of the extraStudents students to a class in a way that maximizes the average pass ratio across all the classes.\nThe pass ratio of a class is equal to the number of students of the class that will pass the exam divided by the total number of students of the class. The average pass ratio is the sum of pass ratios of all the classes divided by the number of the classes.\nReturn the maximum possible average pass ratio after assigning the extraStudents students. Answers within 10-5 of the actual answer will be accepted.",
+        "examples": [
+            "Input: classes = [[1,2],[3,5],[2,2]], extraStudents = 2\nOutput: 0.78333\nExplanation: You can assign the two extra students to the first class. The average pass ratio will be equal to (3/4 + 3/5 + 2/2) / 3 = 0.78333.",
+            "Input: classes = [[2,4],[3,9],[4,5],[2,10]], extraStudents = 4\nOutput: 0.53485"
+        ],
+        "constraints": "1 <= classes.length <= 105\nclasses[i].length == 2\n1 <= passi <= totali <= 105\n1 <= extraStudents <= 105",
+        "release_time": 1675841173,
+        "level": "medium",
+        "correct_code": "class Solution {\n    public double maxAverageRatio(int[][] classes, int extraStudents) {\n        PriorityQueue<Class> pq = new PriorityQueue<>(new Compare());\n        for(int[] cl : classes){\n            pq.add(new Class(cl));\n        } while(extraStudents > 0){\n            Class c = pq.remove();\n            c.addExtraStudent();\n            extraStudents--;\n            pq.add(c);\n        }\n        double sum = 0;\n        while(!pq.isEmpty()){\n            Class c = pq.remove();\n            sum += c.pass / c.total;\n        }\n        return sum / classes.length;\n    }\n}\nclass Class{\n    double pass;\n    double total;\n    double inc;\n    public Class(int[] cl){\n        pass = cl[0];\n        total = cl[1];\n        inc = (pass + 1) / (total + 1) - pass / total;\n    }\n    public void addExtraStudent(){\n        pass += 1;\n        total += 1;\n        inc = (pass + 1) / (total + 1) - pass / total;\n    }\n}\nclass Compare implements Comparator<Class>{\n    public int compare(Class c1, Class c2){\n        if(c1.inc < c2.inc){\n            return 1;\n        }else if(c1.inc > c2.inc){\n            return -1;\n        }else{\n            return 0;\n        }\n    }\n}",
+        "solution_explanation": "\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\nclass Solution {\\n    public double maxAverageRatio(int[][] classes, int extraStudents) {\\n        PriorityQueue<Class> pq = new PriorityQueue<>(new Compare());\\n        for(int[] cl : classes){\\n            pq.add(new Class(cl));\\n        }\\n        while(extraStudents > 0){\\n            Class c = pq.remove();\\n            c.addExtraStudent();\\n            extraStudents--;\\n            pq.add(c);\\n        }\\n        double sum = 0;\\n        while(!pq.isEmpty()){\\n            Class c = pq.remove();\\n            sum += c.pass / c.total;\\n        }\\n        return sum / classes.length;\\n    }\\n}\\nclass Class{\\n    double pass;\\n    double total;\\n    double inc;\\n    public Class(int[] cl){\\n        pass = cl[0];\\n        total = cl[1];\\n        inc = (pass + 1) / (total + 1) - pass / total;\\n    }\\n    public void addExtraStudent(){\\n        pass += 1;\\n        total += 1;\\n        inc = (pass + 1) / (total + 1) - pass / total;\\n    }\\n}\\nclass Compare implements Comparator<Class>{\\n    public int compare(Class c1, Class c2){\\n        if(c1.inc < c2.inc){\\n            return 1;\\n        }else if(c1.inc > c2.inc){\\n            return -1;\\n        }else{\\n            return 0;\\n        }\\n    }\\n}\\n```",
+        "buggy_code": "class Solution {\n    public double maxAverageRatio(int[][] classes, int extraStudents) {\n        PriorityQueue<Class> pq = new PriorityQueue<>(new Compare());\n        for(int[] cl : classes){\n            pq.add(new Class(cl));\n        } while(extraStudents > 0){\n            Class c = pq.remove();\n            c.addExtraStudent();\n            extraStudents--;\n            pq.add(c);\n        }\n        double sum = 0;\n        while(!pq.isEmpty()){\n            Class c = pq.remove();\n            sum += c.pass / (c.total - 1);\n        }\n        return sum / classes.length;\n    }\n}\nclass Class{\n    double pass;\n    double total;\n    double inc;\n    public Class(int[] cl){\n        pass = cl[0];\n        total = cl[1];\n        inc = (pass + 1) / (total + 1) - pass / total;\n    }\n    public void addExtraStudent(){\n        pass += 1;\n        total += 1;\n        inc = (pass + 1) / (total + 1) - pass / total;\n    }\n}\nclass Compare implements Comparator<Class>{\n    public int compare(Class c1, Class c2){\n        if(c1.inc < c2.inc){\n            return 1;\n        }else if(c1.inc > c2.inc){\n            return -1;\n        }else{\n            return 0;\n        }\n    }\n}",
+        "bug_explanation": [
+            "In the calculation of sum, the denominator of the fraction is reduced by 1, causing an indexing error."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                15
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            15
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                15
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            15
+        ],
+        "step5_parent_instance_id": 1934,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 2122,
@@ -5832,7 +6636,11 @@
         },
         "labels": [
             19
-        ]
+        ],
+        "step5_parent_instance_id": 2061,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 2432,
@@ -5881,7 +6689,11 @@
         },
         "labels": [
             20
-        ]
+        ],
+        "step5_parent_instance_id": 2061,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 2668,
@@ -5936,7 +6748,11 @@
         "labels": [
             3,
             11
-        ]
+        ],
+        "step5_parent_instance_id": 2004,
+        "step5_error_count": 2,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "lower-line-count variant contained in a higher-line-count variant"
     },
     {
         "instance_id": 2783,
@@ -5987,7 +6803,11 @@
         },
         "labels": [
             5
-        ]
+        ],
+        "step5_parent_instance_id": 2004,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 2094,
@@ -6037,7 +6857,11 @@
         },
         "labels": [
             18
-        ]
+        ],
+        "step5_parent_instance_id": 1854,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 2527,
@@ -6087,7 +6911,11 @@
         },
         "labels": [
             10
-        ]
+        ],
+        "step5_parent_instance_id": 1854,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 1866,
@@ -6141,7 +6969,11 @@
         "labels": [
             10,
             11
-        ]
+        ],
+        "step5_parent_instance_id": 1650,
+        "step5_error_count": 2,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "lower-line-count variant contained in a higher-line-count variant"
     },
     {
         "instance_id": 2447,
@@ -6191,7 +7023,11 @@
         },
         "labels": [
             11
-        ]
+        ],
+        "step5_parent_instance_id": 1866,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 2635,
@@ -6241,7 +7077,11 @@
         },
         "labels": [
             10
-        ]
+        ],
+        "step5_parent_instance_id": 1866,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 2776,
@@ -6291,7 +7131,11 @@
         },
         "labels": [
             25
-        ]
+        ],
+        "step5_parent_instance_id": 1650,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 2669,
@@ -6341,7 +7185,11 @@
         },
         "labels": [
             9
-        ]
+        ],
+        "step5_parent_instance_id": 1940,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 2781,
@@ -6391,7 +7239,11 @@
         },
         "labels": [
             4
-        ]
+        ],
+        "step5_parent_instance_id": 1940,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 2420,
@@ -6445,7 +7297,11 @@
         "labels": [
             12,
             15
-        ]
+        ],
+        "step5_parent_instance_id": 1853,
+        "step5_error_count": 2,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "lower-line-count variant contained in a higher-line-count variant"
     },
     {
         "instance_id": 2626,
@@ -6495,7 +7351,65 @@
         },
         "labels": [
             7
-        ]
+        ],
+        "step5_parent_instance_id": 1853,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
+    },
+    {
+        "instance_id": 2130,
+        "slug_id": 368,
+        "solution_id": 1,
+        "buggy_code_id": 3,
+        "slug": "three-consecutive-odds",
+        "language": "java",
+        "category": [
+            "logic error"
+        ],
+        "subtype": [
+            "condition error"
+        ],
+        "question": "Given an integer array arr, return true if there are three consecutive odd numbers in the array. Otherwise, return false.",
+        "examples": [
+            "Input: arr = [2,6,4,1]\nOutput: false\nExplanation: There are no three consecutive odds.",
+            "Input: arr = [1,2,34,3,4,5,7,23,12]\nOutput: true\nExplanation: [5,7,23] are three consecutive odds."
+        ],
+        "constraints": "1 <= arr.length <= 1000\n1 <= arr[i] <= 1000",
+        "release_time": 1670908898,
+        "level": "easy",
+        "correct_code": "class Solution {\n    public boolean threeConsecutiveOdds(int[] arr) {\n        for (int i = 0; i < arr.length - 2; i++) {\n            boolean isOdd1 = arr[i] % 2 == 1;\n            boolean isOdd2 = arr[i + 1] % 2 == 1;\n            boolean isOdd3 = arr[i + 2] % 2 == 1;\n            if (isOdd1 && isOdd2 && isOdd3) return true;\n        }\n        return false;\n    }\n}",
+        "solution_explanation": "# Code\\n```\\nclass Solution {\\n    public boolean threeConsecutiveOdds(int[] arr) {\\n        for (int i = 0; i < arr.length - 2; i++) {\\n            boolean isOdd1 = arr[i] % 2 == 1;\\n            boolean isOdd2 = arr[i + 1] % 2 == 1;\\n            boolean isOdd3 = arr[i + 2] % 2 == 1;\\n            if (isOdd1 && isOdd2 && isOdd3) return true;\\n        }\\n        return false;\\n    }\\n}\\n```",
+        "buggy_code": "class Solution {\n    public boolean threeConsecutiveOdds(int[] arr) {\n        for (int i = 0; i < arr.length; i++) {\n            boolean isOdd1 = arr[i] % 2 == 1;\n            boolean isOdd2 = arr[i + 1] % 2 == 1;\n            boolean isOdd3 = arr[i + 2] % 2 == 1;\n            if (isOdd1 && isOdd2 && isOdd3) return true;\n        }\n        return false;\n    }\n}",
+        "bug_explanation": [
+            "The loop exceeds array bounds, causing OutOfBoundsException on arr[i+1] and arr[i+2]."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                3
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            3
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                3
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            3
+        ],
+        "step5_parent_instance_id": 2006,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 2554,
@@ -6547,7 +7461,11 @@
         },
         "labels": [
             3
-        ]
+        ],
+        "step5_parent_instance_id": 2006,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 2147,
@@ -6597,7 +7515,11 @@
         },
         "labels": [
             6
-        ]
+        ],
+        "step5_parent_instance_id": 1950,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 2536,
@@ -6647,7 +7569,66 @@
         },
         "labels": [
             3
-        ]
+        ],
+        "step5_parent_instance_id": 1950,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
+    },
+    {
+        "instance_id": 2113,
+        "slug_id": 375,
+        "solution_id": 1,
+        "buggy_code_id": 2,
+        "slug": "find-nearest-point-that-has-the-same-x-or-y-coordinate",
+        "language": "java",
+        "category": [
+            "logic error"
+        ],
+        "subtype": [
+            "condition error"
+        ],
+        "question": "You are given two integers, x and y, which represent your current location on a Cartesian grid: (x, y). You are also given an array points where each points[i] = [ai, bi] represents that a point exists at (ai, bi). A point is valid if it shares the same x-coordinate or the same y-coordinate as your location.\nReturn the index (0-indexed) of the valid point with the smallest Manhattan distance from your current location. If there are multiple, return the valid point with the smallest index. If there are no valid points, return -1.\nThe Manhattan distance between two points (x1, y1) and (x2, y2) is abs(x1 - x2) + abs(y1 - y2).",
+        "examples": [
+            "Input: x = 3, y = 4, points = [[1,2],[3,1],[2,4],[2,3],[4,4]]\nOutput: 2\nExplanation: Of all the points, only [3,1], [2,4] and [4,4] are valid. Of the valid points, [2,4] and [4,4] have the smallest Manhattan distance from your current location, with a distance of 1. [2,4] has the smallest index, so return 2.",
+            "Input: x = 3, y = 4, points = [[3,4]]\nOutput: 0\nExplanation: The answer is allowed to be on the same location as your current location.",
+            "Input: x = 3, y = 4, points = [[2,3]]\nOutput: -1\nExplanation: There are no valid points."
+        ],
+        "constraints": "1 <= points.length <= 104\npoints[i].length == 2\n1 <= x, y, ai, bi <= 104",
+        "release_time": 1678131044,
+        "level": "easy",
+        "correct_code": "class Solution {\n    public int nearestValidPoint(int x, int y, int[][] points) {\n        int sIndex = 100000;\n        int sDistance = 100000;\n        for (int i = 0; i < points.length; i++) {\n            if (points[i][0] == x || points[i][1] == y) {\n                int distance = Math.abs(x - points[i][0]) + Math.abs(y - points[i][1]);\n                if (sDistance > distance) {\n                    sDistance = distance;\n                    sIndex = i;\n                }\n            }\n        }\n        if (sIndex == 100000)\n            return -1;\n        return sIndex;\n    }\n}",
+        "solution_explanation": "# Approach\\n<!-- Describe your approach to solving the problem. -->\\nThe solution involves a simple **iteration of the array**. \\n\\n*At each iteration* we have to check if **the point is valid**, in this case we have to check if the distance of this point is shorter than the distance that we found in previous iterations.\\n\\n**Note:** The initialization of sIndex and sDistance is higher than the *maximum value allowed by the input conditions*.\\n \\n# Complexity\\n- **Time complexity:** $O(n)$\\n- **Speed Beats:** 100%\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- **Space complexity:** $O(1)$\\n- **Memory Beats:** 78.3%\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\nclass Solution {\\n    public int nearestValidPoint(int x, int y, int[][] points) {\\n        \\n        int sIndex = 100000;\\n        int sDistance = 100000;\\n\\n        for (int i = 0; i < points.length; i++) {\\n            \\n            // Check if is a valid point\\n            if (points[i][0] == x || points[i][1] == y) {\\n\\n                // Check if it is better than the previous best\\n                int distance = Math.abs(x - points[i][0]) + Math.abs(y - points[i][1]);\\n                if (sDistance > distance) {\\n                    sDistance = distance;\\n                    sIndex = i;\\n                }\\n            }\\n        }\\n\\n        // Check if we have a valid point to return\\n        if (sIndex == 100000)\\n            return -1;\\n        return sIndex;\\n    }\\n}\\n```",
+        "buggy_code": "class Solution {\n    public int nearestValidPoint(int x, int y, int[][] points) {\n        int sIndex = 100000;\n        int sDistance = 100000;\n        for (int i = 0; i <= points.length; i++) {\n            if (points[i][0] == x || points[i][1] == y) {\n                int distance = Math.abs(x - points[i][0]) + Math.abs(y - points[i][1]);\n                if (sDistance > distance) {\n                    sDistance = distance;\n                    sIndex = i;\n                }\n            }\n        }\n        if (sIndex == 100000)\n            return -1;\n        return sIndex;\n    }\n}",
+        "bug_explanation": [
+            "The for loop runs until i is less than or equal to points.length which eventually will throw ArrayIndexOutOfBoundsException, as arrays are 0-based."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                5
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            5
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                5
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            5
+        ],
+        "step5_parent_instance_id": 2053,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 2530,
@@ -6705,7 +7686,11 @@
         "labels": [
             5,
             14
-        ]
+        ],
+        "step5_parent_instance_id": 2053,
+        "step5_error_count": 2,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "lower-line-count variant contained in a higher-line-count variant"
     },
     {
         "instance_id": 2128,
@@ -6756,7 +7741,11 @@
         },
         "labels": [
             8
-        ]
+        ],
+        "step5_parent_instance_id": 2628,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 2967,
@@ -6806,7 +7795,11 @@
         },
         "labels": [
             7
-        ]
+        ],
+        "step5_parent_instance_id": 3974,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3079,
@@ -6856,7 +7849,11 @@
         },
         "labels": [
             6
-        ]
+        ],
+        "step5_parent_instance_id": 3974,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 2883,
@@ -6907,7 +7904,11 @@
         },
         "labels": [
             4
-        ]
+        ],
+        "step5_parent_instance_id": 3374,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 2919,
@@ -6958,7 +7959,11 @@
         },
         "labels": [
             36
-        ]
+        ],
+        "step5_parent_instance_id": 3835,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3459,
@@ -7009,7 +8014,11 @@
         },
         "labels": [
             16
-        ]
+        ],
+        "step5_parent_instance_id": 3374,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3510,
@@ -7060,7 +8069,11 @@
         },
         "labels": [
             26
-        ]
+        ],
+        "step5_parent_instance_id": 3835,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3835,
@@ -7115,7 +8128,11 @@
         "labels": [
             26,
             36
-        ]
+        ],
+        "step5_parent_instance_id": 3398,
+        "step5_error_count": 2,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "lower-line-count variant contained in a higher-line-count variant"
     },
     {
         "instance_id": 2894,
@@ -7176,7 +8193,11 @@
         "labels": [
             12,
             14
-        ]
+        ],
+        "step5_parent_instance_id": 3818,
+        "step5_error_count": 2,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "lower-line-count variant contained in a higher-line-count variant"
     },
     {
         "instance_id": 2908,
@@ -7227,7 +8248,11 @@
         },
         "labels": [
             15
-        ]
+        ],
+        "step5_parent_instance_id": 3818,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3000,
@@ -7280,7 +8305,66 @@
         },
         "labels": [
             5
-        ]
+        ],
+        "step5_parent_instance_id": 3834,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
+    },
+    {
+        "instance_id": 4199,
+        "slug_id": 429,
+        "solution_id": 2,
+        "buggy_code_id": 8,
+        "slug": "binary-tree-level-order-traversal-ii",
+        "language": "python3",
+        "category": [
+            "reference error"
+        ],
+        "subtype": [
+            "faulty indexing"
+        ],
+        "question": "Given the root of a binary tree, return the bottom-up level order traversal of its nodes' values. (i.e., from left to right, level by level from leaf to root).",
+        "examples": [
+            "Input: root = [3,9,20,null,null,15,7]\nOutput: [[15,7],[9,20],[3]]",
+            "Input: root = [1]\nOutput: [[1]]",
+            "Input: root = []\nOutput: []"
+        ],
+        "constraints": "The number of nodes in the tree is in the range [0, 2000].\n-1000 <= Node.val <= 1000",
+        "release_time": 1686416191,
+        "level": "medium",
+        "correct_code": "class Solution:\n    def levelOrderBottom(self, root: Optional[TreeNode]) -> List[List[int]]:\n        queue=deque()\n        queue.append(root)\n        lst=[]\n        while queue:\n            levels=[]\n            for i in range(len(queue)):\n                tmp=queue.popleft()\n                if tmp:\n                    levels.append(tmp.val)\n                    queue.append(tmp.left)\n                    queue.append(tmp.right)\n            if levels:\n                lst.append(levels)\n        return lst[::-1]",
+        "solution_explanation": "# Code\\n```\\n# Definition for a binary tree node.\\n# class TreeNode:\\n#     def __init__(self, val=0, left=None, right=None):\\n#         self.val = val\\n#         self.left = left\\n#         self.right = right\\nclass Solution:\\n    def levelOrderBottom(self, root: Optional[TreeNode]) -> List[List[int]]:\\n        queue=deque()\\n        queue.append(root)\\n        lst=[]\\n        while queue:\\n            levels=[]\\n            for i in range(len(queue)):\\n                tmp=queue.popleft()\\n                if tmp:\\n                    levels.append(tmp.val)\\n                    queue.append(tmp.left)\\n                    queue.append(tmp.right)\\n\\n            if levels:\\n                lst.append(levels)\\n        return lst[::-1]\\n```",
+        "buggy_code": "class Solution:\n    def levelOrderBottom(self, root: Optional[TreeNode]) -> List[List[int]]:\n        queue=deque()\n        queue.append(root)\n        lst=[]\n        while queue:\n            levels=[]\n            for i in range(len(queue)+1):\n                tmp=queue.popleft()\n                if tmp:\n                    levels.append(tmp.val)\n                    queue.append(tmp.left)\n                    queue.append(tmp.right)\n            if levels:\n                lst.append(levels)\n        return lst[::-1]",
+        "bug_explanation": [
+            "The for loop index goes beyond the length of the queue, causing an IndexError."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                8
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            8
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                8
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            8
+        ],
+        "step5_parent_instance_id": 3834,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3006,
@@ -7331,7 +8415,11 @@
         },
         "labels": [
             4
-        ]
+        ],
+        "step5_parent_instance_id": 3995,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3426,
@@ -7382,7 +8470,11 @@
         },
         "labels": [
             9
-        ]
+        ],
+        "step5_parent_instance_id": 3995,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3411,
@@ -7432,7 +8524,11 @@
         },
         "labels": [
             10
-        ]
+        ],
+        "step5_parent_instance_id": 3759,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 4183,
@@ -7482,7 +8578,65 @@
         },
         "labels": [
             16
-        ]
+        ],
+        "step5_parent_instance_id": 3759,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
+    },
+    {
+        "instance_id": 2898,
+        "slug_id": 443,
+        "solution_id": 1,
+        "buggy_code_id": 2,
+        "slug": "sum-of-subarray-minimums",
+        "language": "python3",
+        "category": [
+            "logic error"
+        ],
+        "subtype": [
+            "other error"
+        ],
+        "question": "Given an array of integers arr, find the sum of min(b), where b ranges over every (contiguous) subarray of arr. Since the answer may be large, return the answer modulo 109 + 7.",
+        "examples": [
+            "Input: arr = [3,1,2,4]\nOutput: 17\nExplanation: \nSubarrays are [3], [1], [2], [4], [3,1], [1,2], [2,4], [3,1,2], [1,2,4], [3,1,2,4]. \nMinimums are 3, 1, 2, 4, 1, 1, 2, 1, 1, 1.\nSum is 17.",
+            "Input: arr = [11,81,94,43,3]\nOutput: 444"
+        ],
+        "constraints": "1 <= arr.length <= 3 * 104\n1 <= arr[i] <= 3 * 104",
+        "release_time": 1669419936,
+        "level": "medium",
+        "correct_code": "class Solution:\n    def sumSubarrayMins(self, arr: List[int]) -> int:\n        stack = []\n        res = 0\n        arr = [float('-inf')] + arr + [float('-inf')]\n        for i, num in enumerate(arr):\n            while stack and arr[stack[-1]] > num:\n                cur = stack.pop()\n                res += arr[cur] * (i - cur) * (cur - stack[-1])\n            stack.append(i)\n        return res % (10**9 + 7)",
+        "solution_explanation": "Maintain a stack of indexes of subarrays, \\nwhich would have the minimum number at the top of the stack.\\n \\nUse following logic to compute the sum(i):\\n- If arr[i] is small, then arr[i] is minimum for all subarrays \\nstarting at arr[i].\\n- If arr[i] is greater, then find the smallest element from the top of stack which is bigger than arr[i]. \\n- Let the index of the smallest element be on top. \\n- Now, arr[i] is minimum for all subarrays starting at arr[top+1]. \\n\\nWe already know the value of sum(top), so add sum(top) + arr[i] * (i \\u2013 top) to result. Finally, push the index of arr[i] to stack.\\n\\n# Complexity\\nTime Complexity: O(N)\\nSpace Complexity: O(N)\\n\\n# Code\\n```\\nclass Solution:\\n    def sumSubarrayMins(self, arr: List[int]) -> int:\\n        stack = []\\n        res = 0\\n        arr = [float(\\'-inf\\')] + arr + [float(\\'-inf\\')]\\n        for i, num in enumerate(arr):\\n            while stack and arr[stack[-1]] > num:\\n                cur = stack.pop()\\n                res += arr[cur] * (i - cur) * (cur - stack[-1])\\n            stack.append(i)\\n        return res % (10**9 + 7)\\n\\n```",
+        "buggy_code": "class Solution:\n    def sumSubarrayMins(self, arr: List[int]) -> int:\n        stack = []\n        res = 0\n        arr = [float('-inf')] + arr + [float('-inf')]\n        for i, num in enumerate(arr):\n            while stack and arr[stack[-1]] > num:\n                cur = stack.pop()\n                res += arr[cur] * (cur - i) * (cur - stack[-1])\n            stack.append(i)\n        return res % (10**9 + 7)",
+        "bug_explanation": [
+            "Switching (i - cur) to (cur - i) in calculating res leads to incorrect results."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                9
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            9
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                9
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            9
+        ],
+        "step5_parent_instance_id": 3906,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3034,
@@ -7534,7 +8688,11 @@
         },
         "labels": [
             5
-        ]
+        ],
+        "step5_parent_instance_id": 3906,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3456,
@@ -7586,7 +8744,11 @@
         },
         "labels": [
             17
-        ]
+        ],
+        "step5_parent_instance_id": 3787,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3470,
@@ -7636,7 +8798,11 @@
         },
         "labels": [
             10
-        ]
+        ],
+        "step5_parent_instance_id": 3787,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3062,
@@ -7687,7 +8853,11 @@
         },
         "labels": [
             3
-        ]
+        ],
+        "step5_parent_instance_id": 3899,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 4225,
@@ -7738,7 +8908,11 @@
         },
         "labels": [
             4
-        ]
+        ],
+        "step5_parent_instance_id": 3899,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3008,
@@ -7790,7 +8964,11 @@
         },
         "labels": [
             5
-        ]
+        ],
+        "step5_parent_instance_id": 3403,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3144,
@@ -7844,7 +9022,11 @@
         "labels": [
             15,
             18
-        ]
+        ],
+        "step5_parent_instance_id": 3883,
+        "step5_error_count": 2,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "lower-line-count variant contained in a higher-line-count variant"
     },
     {
         "instance_id": 4170,
@@ -7894,7 +9076,65 @@
         },
         "labels": [
             9
-        ]
+        ],
+        "step5_parent_instance_id": 3403,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
+    },
+    {
+        "instance_id": 4219,
+        "slug_id": 450,
+        "solution_id": 1,
+        "buggy_code_id": 40,
+        "slug": "median-of-two-sorted-arrays",
+        "language": "python3",
+        "category": [
+            "reference error"
+        ],
+        "subtype": [
+            "faulty indexing"
+        ],
+        "question": "Given two sorted arrays nums1 and nums2 of size m and n respectively, return the median of the two sorted arrays.\nThe overall run time complexity should be O(log (m+n)).",
+        "examples": [
+            "Input: nums1 = [1,3], nums2 = [2]\nOutput: 2.00000\nExplanation: merged array = [1,2,3] and median is 2.",
+            "Input: nums1 = [1,2], nums2 = [3,4]\nOutput: 2.50000\nExplanation: merged array = [1,2,3,4] and median is (2 + 3) / 2 = 2.5."
+        ],
+        "constraints": "nums1.length == m\nnums2.length == n\n0 <= m <= 1000\n0 <= n <= 1000\n1 <= m + n <= 2000\n-106 <= nums1[i], nums2[i] <= 106",
+        "release_time": 1691292624,
+        "level": "hard",
+        "correct_code": "class Solution:\n    def findMedianSortedArrays(self, nums1: List[int], nums2: List[int]) -> float:\n        p1 = 0\n        p2 = 0\n        new = []\n        while p1 < len(nums1) and p2 < len(nums2):\n            if nums1[p1] < nums2[p2]:\n                new.append(nums1[p1])\n                p1 += 1\n            else:\n                new.append(nums2[p2])\n                p2 += 1\n        while p1 < len(nums1):\n            new.append(nums1[p1])\n            p1 += 1\n        while p2 < len(nums2):\n            new.append(nums2[p2])\n            p2+= 1\n        if len(new) % 2 == 0:\n            index = len(new) // 2\n            median = (new[index] + new[index-1]) / 2\n        else:\n            median = float(new[len(new)//2])\n        return median",
+        "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\nThe intuition behind this approach is to merge the two sorted arrays while maintaining the order, and then finding the median based on the length of the merged array.\\n\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\n1. Initialize two pointers, p1 and p2, for the two input arrays nums1 and nums2, respectively, both starting at index 0.\\n2. Create an empty list new to store the merged array.\\n3. Iterate through both arrays using the pointers. Compare the elements pointed to by p1 and p2. Append the smaller element to the new array and increment the corresponding pointer.\\n4. After the iteration, there might be remaining elements in one of the arrays. Iterate through the remaining elements and append them to the new array.\\n5. Calculate the median based on the length of the new array. If the length is even, take the average of the middle two elements. If the length is odd, take the middle element.\\n\\n# Complexity\\n- Time complexity:\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\nO(m + n), where m and n are the lengths of the two input arrays.\\n\\n- Space complexity:\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\nO(m + n), as the merged array new can contain all the elements from the two input arrays.\\n\\n# Code\\n```\\nclass Solution:\\n    def findMedianSortedArrays(self, nums1: List[int], nums2: List[int]) -> float:\\n        p1 = 0\\n        p2 = 0\\n        new = []\\n        while p1 < len(nums1) and p2 < len(nums2):\\n            if nums1[p1] < nums2[p2]:\\n                new.append(nums1[p1])\\n                p1 += 1\\n            else:\\n                new.append(nums2[p2])\\n                p2 += 1\\n        while p1 < len(nums1):\\n            new.append(nums1[p1])\\n            p1 += 1\\n        while p2 < len(nums2):\\n            new.append(nums2[p2])\\n            p2+= 1\\n        if len(new) % 2 == 0:\\n            index = len(new) // 2\\n            median = (new[index] + new[index-1]) / 2\\n        else:\\n            median = float(new[len(new)//2])\\n        return median\\n```",
+        "buggy_code": "class Solution:\n    def findMedianSortedArrays(self, nums1: List[int], nums2: List[int]) -> float:\n        p1 = 0\n        p2 = 0\n        new = []\n        while p1 < len(nums1) and p2 < len(nums2):\n            if nums1[p1] < nums2[p2]:\n                new.append(nums1[p1])\n                p1 += 1\n            else:\n                new.append(nums2[p2])\n                p2 += 1\n        while p1 < len(nums1):\n            new.append(nums1[p1])\n            p1 += 1\n        while p2 <= len(nums2):\n            new.append(nums2[p2])\n            p2+= 1\n        if len(new) % 2 == 0:\n            index = len(new) // 2\n            median = (new[index] + new[index-1]) / 2\n        else:\n            median = float(new[len(new)//2])\n        return median",
+        "bug_explanation": [
+            "The loop while p2 <= len(nums2): will cause an out-of-index error when p2 = len(nums2)."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                16
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            16
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                16
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            16
+        ],
+        "step5_parent_instance_id": 3403,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 2889,
@@ -7944,7 +9184,67 @@
         },
         "labels": [
             3
-        ]
+        ],
+        "step5_parent_instance_id": 3760,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
+    },
+    {
+        "instance_id": 2943,
+        "slug_id": 454,
+        "solution_id": 1,
+        "buggy_code_id": 2,
+        "slug": "lexicographical-numbers",
+        "language": "python3",
+        "category": [
+            "reference error"
+        ],
+        "subtype": [
+            "illegal keywords"
+        ],
+        "question": "Given an integer n, return all the numbers in the range [1, n] sorted in lexicographical order.\nYou must write an algorithm that runs in O(n) time and uses O(1) extra space.",
+        "examples": [
+            "Input: n = 13\nOutput: [1,10,11,12,13,2,3,4,5,6,7,8,9]",
+            "Input: n = 2\nOutput: [1,2]"
+        ],
+        "constraints": "1 <= n <= 5 * 104",
+        "release_time": 1673196351,
+        "level": "medium",
+        "correct_code": "class Solution:\n    def lexicalOrder(self, n: int) -> List[int]:\n        lst=[str(i) for i in range(1,n+1)]\n        lst.sort()\n        return [int(i) for i in lst]",
+        "solution_explanation": "\\n```\\nclass Solution:\\n    def lexicalOrder(self, n: int) -> List[int]:\\n        lst=[str(i) for i in range(1,n+1)]\\n        lst.sort()\\n        return [int(i) for i in lst]\\n        \\n```",
+        "buggy_code": "class Solution:\n    def lexicalOrder(self, n: int) -> List[int]:\n        lst=[str(i) for i in range(1,n+1)]\n        lst.sort()\n        return [int(i) for i in lst]\n    console.log(lexicalOrder(13));",
+        "bug_explanation": [
+            "The bug is that console.log() is a JavaScript function, not a Python function."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [
+                6
+            ],
+            "modified": [],
+            "deleted_marker": [
+                5
+            ]
+        },
+        "reverse_labels": [
+            5
+        ],
+        "label_details": {
+            "added": [
+                6
+            ],
+            "modified": [],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            6
+        ],
+        "step5_parent_instance_id": 3973,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3024,
@@ -7996,7 +9296,64 @@
         },
         "labels": [
             4
-        ]
+        ],
+        "step5_parent_instance_id": 3760,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
+    },
+    {
+        "instance_id": 2905,
+        "slug_id": 463,
+        "solution_id": 1,
+        "buggy_code_id": 1,
+        "slug": "generate-random-point-in-a-circle",
+        "language": "python3",
+        "category": [
+            "reference error"
+        ],
+        "subtype": [
+            "illegal keywords"
+        ],
+        "question": "Given the radius and the position of the center of a circle, implement the function randPoint which generates a uniform random point inside the circle.\nImplement the Solution class:\n\nSolution(double radius, double x_center, double y_center) initializes the object with the radius of the circle radius and the position of the center (x_center, y_center).\nrandPoint() returns a random point inside the circle. A point on the circumference of the circle is considered to be in the circle. The answer is returned as an array [x, y].",
+        "examples": [
+            "Input\n[\"Solution\", \"randPoint\", \"randPoint\", \"randPoint\"]\n[[1.0, 0.0, 0.0], [], [], []]\nOutput\n[null, [-0.02493, -0.38077], [0.82314, 0.38945], [0.36572, 0.17248]]\n\nExplanation\nSolution solution = new Solution(1.0, 0.0, 0.0);\nsolution.randPoint(); // return [-0.02493, -0.38077]\nsolution.randPoint(); // return [0.82314, 0.38945]\nsolution.randPoint(); // return [0.36572, 0.17248]"
+        ],
+        "constraints": "0 < radius <= 108\n-107 <= x_center, y_center <= 107\nAt most 3 * 104 calls will be made to randPoint.",
+        "release_time": 1673625736,
+        "level": "medium",
+        "correct_code": "class Solution:\n    def __init__(self, radius: float, x_center: float, y_center: float):\n        self.radius = radius\n        self.x_center = x_center\n        self.y_center = y_center\n        self.x = x_center\n        self.y = y_center\n        self.r = radius\n    def randPoint(self) -> List[float]:\n        while True:\n            x = random.uniform(self.x - self.r, self.x + self.r)\n            y = random.uniform(self.y - self.r, self.y + self.r)\n            if (x - self.x) ** 2 + (y - self.y) ** 2 <= self.r ** 2:\n                return [x, y]",
+        "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\nThe problem is to randomly generate points within a circle of radius radius and center point (x_center, y_center).\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\nThe approach is to use the built-in random.uniform(a, b) function which generates a random float number between a and b. We use this function to generate x and y coordinates for the point. We then check if the point is within the circle by checking if the point\\'s distance from the center of the circle is less than or equal to the radius. If it is, we return the point. If not, we continue generating new points until we find one that is within the circle.\\n# Complexity\\n- Time complexity: O(n)\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- Space complexity: O(1)\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\nclass Solution:\\n\\n    def __init__(self, radius: float, x_center: float, y_center: float):\\n        self.radius = radius\\n        self.x_center = x_center\\n        self.y_center = y_center\\n        self.x = x_center\\n        self.y = y_center\\n        self.r = radius\\n\\n    def randPoint(self) -> List[float]:\\n        while True:\\n            x = random.uniform(self.x - self.r, self.x + self.r)\\n            y = random.uniform(self.y - self.r, self.y + self.r)\\n            if (x - self.x) ** 2 + (y - self.y) ** 2 <= self.r ** 2:\\n                return [x, y]\\n# Your Solution object will be instantiated and called as such:\\n# obj = Solution(radius, x_center, y_center)\\n# param_1 = obj.randPoint()\\n```",
+        "buggy_code": "class Solution:\n    def __init__(self, radius: float, x_center: float, y_center: float):\n        self.radius = radius\n        self.x_center = x_center\n        self.y_center = y_center\n        self.x = x_center\n        self.y = y_center\n        self.r = radius\n    def randPoint(self) -> List[float]:\n        while True:\n            x = random.uniform(self.x - self.r, self.x + self.r)\n            y = random.uniform(self.y - self.r, console.log(y + self.r))\n            if (x - self.x) ** 2 + (y - self.y) ** 2 <= self.r ** 2:\n                return [x, y]",
+        "bug_explanation": [
+            "'console.log' is not defined in Python, it's a JavaScript function causing the syntax error."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                12
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            12
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                12
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            12
+        ],
+        "step5_parent_instance_id": 3766,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3521,
@@ -8053,7 +9410,11 @@
         "labels": [
             1,
             9
-        ]
+        ],
+        "step5_parent_instance_id": 3766,
+        "step5_error_count": 2,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "lower-line-count variant contained in a higher-line-count variant"
     },
     {
         "instance_id": 2911,
@@ -8103,7 +9464,11 @@
         },
         "labels": [
             7
-        ]
+        ],
+        "step5_parent_instance_id": 3843,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3147,
@@ -8153,7 +9518,11 @@
         },
         "labels": [
             4
-        ]
+        ],
+        "step5_parent_instance_id": 3843,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3460,
@@ -8204,7 +9573,11 @@
         },
         "labels": [
             18
-        ]
+        ],
+        "step5_parent_instance_id": 3388,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3484,
@@ -8255,7 +9628,11 @@
         },
         "labels": [
             14
-        ]
+        ],
+        "step5_parent_instance_id": 3388,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 4253,
@@ -8306,7 +9683,11 @@
         },
         "labels": [
             26
-        ]
+        ],
+        "step5_parent_instance_id": 3388,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 4154,
@@ -8357,7 +9738,11 @@
         },
         "labels": [
             24
-        ]
+        ],
+        "step5_parent_instance_id": 3915,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 4241,
@@ -8408,7 +9793,11 @@
         },
         "labels": [
             5
-        ]
+        ],
+        "step5_parent_instance_id": 3915,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3110,
@@ -8458,7 +9847,11 @@
         },
         "labels": [
             31
-        ]
+        ],
+        "step5_parent_instance_id": 3957,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3503,
@@ -8512,7 +9905,11 @@
         "labels": [
             10,
             11
-        ]
+        ],
+        "step5_parent_instance_id": 3957,
+        "step5_error_count": 2,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "lower-line-count variant contained in a higher-line-count variant"
     },
     {
         "instance_id": 2934,
@@ -8562,7 +9959,11 @@
         },
         "labels": [
             3
-        ]
+        ],
+        "step5_parent_instance_id": 3963,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3068,
@@ -8612,7 +10013,11 @@
         },
         "labels": [
             14
-        ]
+        ],
+        "step5_parent_instance_id": 3963,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 2938,
@@ -8663,7 +10068,11 @@
         },
         "labels": [
             6
-        ]
+        ],
+        "step5_parent_instance_id": 3795,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3007,
@@ -8716,7 +10125,70 @@
         },
         "labels": [
             3
-        ]
+        ],
+        "step5_parent_instance_id": 3312,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
+    },
+    {
+        "instance_id": 3241,
+        "slug_id": 479,
+        "solution_id": 1,
+        "buggy_code_id": 3,
+        "slug": "largest-positive-integer-that-exists-with-its-negative",
+        "language": "python3",
+        "category": [
+            "multiple error"
+        ],
+        "subtype": [
+            "triple"
+        ],
+        "question": "Given an integer array nums that does not contain any zeros, find the largest positive integer k such that -k also exists in the array.\nReturn the positive integer k. If there is no such integer, return -1.",
+        "examples": [
+            "Input: nums = [-1,2,-3,3]\nOutput: 3\nExplanation: 3 is the only valid k we can find in the array.",
+            "Input: nums = [-1,10,6,7,-7,1]\nOutput: 7\nExplanation: Both 1 and 7 have their corresponding negative values in the array. 7 has a larger value.",
+            "Input: nums = [-10,8,6,7,-2,-3]\nOutput: -1\nExplanation: There is no a single valid k, we return -1."
+        ],
+        "constraints": "1 <= nums.length <= 1000\n-1000 <= nums[i] <= 1000\nnums[i] != 0",
+        "release_time": 1665895358,
+        "level": "easy",
+        "correct_code": "class Solution:\n    def findMaxK(self, nums: List[int]) -> int:\n        nums=sorted(nums,reverse=True)\n        s=set(nums)\n        for i in range(len(nums)):\n            if 0-nums[i] in s:\n                return nums[i]\n        return -1",
+        "solution_explanation": "\\n\\n\\n# Complexity\\n- Time complexity:\\nO(n)\\n\\n\\n\\n# Code\\n```\\nclass Solution:\\n    def findMaxK(self, nums: List[int]) -> int:\\n        nums=sorted(nums,reverse=True)\\n        s=set(nums)\\n        for i in range(len(nums)):\\n            if 0-nums[i] in s:\\n                return nums[i]\\n        return -1\\n\\n```",
+        "buggy_code": "class Solution:\n    def findMaxK(self, nums: List[int]) -> int:\n        nums=sorted(nums,reverse=True)\n        s=set(nums)\n        for i in range(len(nums)+1):\n            if thisnums[i] in s:\n                return nums[i]\n        return -1",
+        "bug_explanation": [
+            "a mixture of operation error, undefined keywords from other languages, indexing error"
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                5,
+                6
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            5,
+            6
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                5,
+                6
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            5,
+            6
+        ],
+        "step5_parent_instance_id": 3564,
+        "step5_error_count": 2,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "lower-line-count variant contained in a higher-line-count variant"
     },
     {
         "instance_id": 3312,
@@ -8775,7 +10247,11 @@
         "labels": [
             3,
             5
-        ]
+        ],
+        "step5_parent_instance_id": 3564,
+        "step5_error_count": 2,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "lower-line-count variant contained in a higher-line-count variant"
     },
     {
         "instance_id": 3433,
@@ -8826,7 +10302,70 @@
         },
         "labels": [
             6
-        ]
+        ],
+        "step5_parent_instance_id": 3771,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
+    },
+    {
+        "instance_id": 3771,
+        "slug_id": 479,
+        "solution_id": 1,
+        "buggy_code_id": 8,
+        "slug": "largest-positive-integer-that-exists-with-its-negative",
+        "language": "python3",
+        "category": [
+            "multiple error"
+        ],
+        "subtype": [
+            "double"
+        ],
+        "question": "Given an integer array nums that does not contain any zeros, find the largest positive integer k such that -k also exists in the array.\nReturn the positive integer k. If there is no such integer, return -1.",
+        "examples": [
+            "Input: nums = [-1,2,-3,3]\nOutput: 3\nExplanation: 3 is the only valid k we can find in the array.",
+            "Input: nums = [-1,10,6,7,-7,1]\nOutput: 7\nExplanation: Both 1 and 7 have their corresponding negative values in the array. 7 has a larger value.",
+            "Input: nums = [-10,8,6,7,-2,-3]\nOutput: -1\nExplanation: There is no a single valid k, we return -1."
+        ],
+        "constraints": "1 <= nums.length <= 1000\n-1000 <= nums[i] <= 1000\nnums[i] != 0",
+        "release_time": 1665895358,
+        "level": "easy",
+        "correct_code": "class Solution:\n    def findMaxK(self, nums: List[int]) -> int:\n        nums=sorted(nums,reverse=True)\n        s=set(nums)\n        for i in range(len(nums)):\n            if 0-nums[i] in s:\n                return nums[i]\n        return -1",
+        "solution_explanation": "\\n\\n\\n# Complexity\\n- Time complexity:\\nO(n)\\n\\n\\n\\n# Code\\n```\\nclass Solution:\\n    def findMaxK(self, nums: List[int]) -> int:\\n        nums=sorted(nums,reverse=True)\\n        s=set(nums)\\n        for i in range(len(nums)):\\n            if 0-nums[i] in s:\\n                return nums[i]\\n        return -1\\n\\n```",
+        "buggy_code": "class Solution:\n    def findMaxK(self, nums: List[int]) -> int:\n        nums=sorted(nums,reverse=True)\n        s=set(nums)\n        for i in range(len(nums)+1):\n            if nums[i] in s:\n                return nums[i]\n        return -1",
+        "bug_explanation": [
+            "a mixture of operation error, indexing error"
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                5,
+                6
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            5,
+            6
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                5,
+                6
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            5,
+            6
+        ],
+        "step5_parent_instance_id": 3339,
+        "step5_error_count": 2,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "lower-line-count variant contained in a higher-line-count variant"
     },
     {
         "instance_id": 3941,
@@ -8885,7 +10424,11 @@
         "labels": [
             3,
             4
-        ]
+        ],
+        "step5_parent_instance_id": 3339,
+        "step5_error_count": 2,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "lower-line-count variant contained in a higher-line-count variant"
     },
     {
         "instance_id": 3984,
@@ -8936,7 +10479,11 @@
         },
         "labels": [
             6
-        ]
+        ],
+        "step5_parent_instance_id": 3241,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 4236,
@@ -8987,7 +10534,11 @@
         },
         "labels": [
             5
-        ]
+        ],
+        "step5_parent_instance_id": 3241,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 4249,
@@ -9037,7 +10588,11 @@
         },
         "labels": [
             4
-        ]
+        ],
+        "step5_parent_instance_id": 3657,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 2950,
@@ -9087,7 +10642,11 @@
         },
         "labels": [
             9
-        ]
+        ],
+        "step5_parent_instance_id": 3173,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 2961,
@@ -9137,7 +10696,11 @@
         },
         "labels": [
             21
-        ]
+        ],
+        "step5_parent_instance_id": 3822,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3063,
@@ -9187,7 +10750,11 @@
         },
         "labels": [
             15
-        ]
+        ],
+        "step5_parent_instance_id": 3822,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3822,
@@ -9241,7 +10808,11 @@
         "labels": [
             15,
             21
-        ]
+        ],
+        "step5_parent_instance_id": 3362,
+        "step5_error_count": 2,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "lower-line-count variant contained in a higher-line-count variant"
     },
     {
         "instance_id": 3840,
@@ -9295,7 +10866,11 @@
         "labels": [
             21,
             23
-        ]
+        ],
+        "step5_parent_instance_id": 3362,
+        "step5_error_count": 2,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "lower-line-count variant contained in a higher-line-count variant"
     },
     {
         "instance_id": 3860,
@@ -9349,7 +10924,11 @@
         "labels": [
             15,
             23
-        ]
+        ],
+        "step5_parent_instance_id": 3362,
+        "step5_error_count": 2,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "lower-line-count variant contained in a higher-line-count variant"
     },
     {
         "instance_id": 4203,
@@ -9399,7 +10978,11 @@
         },
         "labels": [
             23
-        ]
+        ],
+        "step5_parent_instance_id": 3840,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 2963,
@@ -9454,7 +11037,11 @@
         "labels": [
             10,
             12
-        ]
+        ],
+        "step5_parent_instance_id": 3928,
+        "step5_error_count": 2,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "lower-line-count variant contained in a higher-line-count variant"
     },
     {
         "instance_id": 4227,
@@ -9505,7 +11092,11 @@
         },
         "labels": [
             4
-        ]
+        ],
+        "step5_parent_instance_id": 3928,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3064,
@@ -9556,7 +11147,11 @@
         },
         "labels": [
             4
-        ]
+        ],
+        "step5_parent_instance_id": 3847,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3507,
@@ -9607,7 +11202,11 @@
         },
         "labels": [
             5
-        ]
+        ],
+        "step5_parent_instance_id": 3847,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 2979,
@@ -9661,7 +11260,11 @@
         "labels": [
             13,
             14
-        ]
+        ],
+        "step5_parent_instance_id": 3823,
+        "step5_error_count": 2,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "lower-line-count variant contained in a higher-line-count variant"
     },
     {
         "instance_id": 3508,
@@ -9711,7 +11314,11 @@
         },
         "labels": [
             3
-        ]
+        ],
+        "step5_parent_instance_id": 3823,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 2984,
@@ -9762,7 +11369,11 @@
         },
         "labels": [
             7
-        ]
+        ],
+        "step5_parent_instance_id": 3331,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3116,
@@ -9813,7 +11424,11 @@
         },
         "labels": [
             6
-        ]
+        ],
+        "step5_parent_instance_id": 3909,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3909,
@@ -9868,7 +11483,11 @@
         "labels": [
             6,
             10
-        ]
+        ],
+        "step5_parent_instance_id": 3331,
+        "step5_error_count": 2,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "lower-line-count variant contained in a higher-line-count variant"
     },
     {
         "instance_id": 4186,
@@ -9919,7 +11538,11 @@
         },
         "labels": [
             10
-        ]
+        ],
+        "step5_parent_instance_id": 3909,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 2988,
@@ -9969,7 +11592,11 @@
         },
         "labels": [
             12
-        ]
+        ],
+        "step5_parent_instance_id": 3813,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3486,
@@ -10027,7 +11654,11 @@
         "labels": [
             26,
             38
-        ]
+        ],
+        "step5_parent_instance_id": 3895,
+        "step5_error_count": 2,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "lower-line-count variant contained in a higher-line-count variant"
     },
     {
         "instance_id": 4218,
@@ -10077,7 +11708,11 @@
         },
         "labels": [
             27
-        ]
+        ],
+        "step5_parent_instance_id": 3813,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 2995,
@@ -10127,7 +11762,11 @@
         },
         "labels": [
             17
-        ]
+        ],
+        "step5_parent_instance_id": 3924,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3106,
@@ -10177,7 +11816,11 @@
         },
         "labels": [
             14
-        ]
+        ],
+        "step5_parent_instance_id": 3924,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3003,
@@ -10227,7 +11870,11 @@
         },
         "labels": [
             3
-        ]
+        ],
+        "step5_parent_instance_id": 3238,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "manually reviewed and merged into instance_id 3238"
     },
     {
         "instance_id": 3070,
@@ -10278,7 +11925,11 @@
         },
         "labels": [
             20
-        ]
+        ],
+        "step5_parent_instance_id": 3902,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 4214,
@@ -10329,7 +11980,11 @@
         },
         "labels": [
             5
-        ]
+        ],
+        "step5_parent_instance_id": 3902,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3409,
@@ -10379,7 +12034,11 @@
         },
         "labels": [
             32
-        ]
+        ],
+        "step5_parent_instance_id": 3944,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 4234,
@@ -10429,7 +12088,11 @@
         },
         "labels": [
             19
-        ]
+        ],
+        "step5_parent_instance_id": 3944,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3089,
@@ -10484,7 +12147,11 @@
         "labels": [
             10,
             12
-        ]
+        ],
+        "step5_parent_instance_id": 3815,
+        "step5_error_count": 2,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "lower-line-count variant contained in a higher-line-count variant"
     },
     {
         "instance_id": 4226,
@@ -10535,7 +12202,65 @@
         },
         "labels": [
             8
-        ]
+        ],
+        "step5_parent_instance_id": 3815,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 3,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
+    },
+    {
+        "instance_id": 4045,
+        "slug_id": 543,
+        "solution_id": 1,
+        "buggy_code_id": 3,
+        "slug": "most-common-word",
+        "language": "python3",
+        "category": [
+            "syntax error"
+        ],
+        "subtype": [
+            "unclosed string"
+        ],
+        "question": "Given a string paragraph and a string array of the banned words banned, return the most frequent word that is not banned. It is guaranteed there is at least one word that is not banned, and that the answer is unique.\nThe words in paragraph are case-insensitive and the answer should be returned in lowercase.",
+        "examples": [
+            "Input: paragraph = \"Bob hit a ball, the hit BALL flew far after it was hit.\", banned = [\"hit\"]\nOutput: \"ball\"\nExplanation: \n\"hit\" occurs 3 times, but it is a banned word.\n\"ball\" occurs twice (and no other word does), so it is the most frequent non-banned word in the paragraph. \nNote that words in the paragraph are not case sensitive,\nthat punctuation is ignored (even if adjacent to words, such as \"ball,\"), \nand that \"hit\" isn't the answer even though it occurs more because it is banned.",
+            "Input: paragraph = \"a.\", banned = []\nOutput: \"a\""
+        ],
+        "constraints": "1 <= paragraph.length <= 1000\nparagraph consists of English letters, space ' ', or one of the symbols: \"!?',;.\".\n0 <= banned.length <= 100\n1 <= banned[i].length <= 10\nbanned[i] consists of only lowercase English letters.",
+        "release_time": 1663933249,
+        "level": "easy",
+        "correct_code": "import re\nclass Solution:\n    def mostCommonWord(self, paragraph: str, banned: List[str]) -> str:\n        paragraph = re.subn(\"[.,!?;']\", ' ', paragraph.lower())[0].split(' ')\n        paragraph = list(filter(lambda x: x not in banned + [''], paragraph))\n        return Counter(paragraph).most_common(1)[0][0]",
+        "solution_explanation": "```\\n#Import RegEx\\nimport re\\n\\nclass Solution:\\n    def mostCommonWord(self, paragraph: str, banned: List[str]) -> str:\\n        #List words in paragraph, replacing punctuation with \\' \\' and all lower case\\n        paragraph = re.subn(\"[.,!?;\\']\", \\' \\', paragraph.lower())[0].split(\\' \\')\\n        \\n        #Remove any \\'\\' or words in banned from paragraph list\\n        paragraph = list(filter(lambda x: x not in banned + [\\'\\'], paragraph))\\n        \\n        #Return most common word in filtered list\\n        return Counter(paragraph).most_common(1)[0][0]",
+        "buggy_code": "import re\nclass Solution:\n    def mostCommonWord(self, paragraph: str, banned: List[str]) -> str:\n        paragraph = re.subn(\"[.,!?;']\", ' ', paragraph.lower())[0],split(' ')\n        paragraph = list(filter(lambda x: x not in banned + [''], paragraph))\n        return Counter(paragraph).most_common(1)[0][0]",
+        "bug_explanation": [
+            "The string closing inverted commas are missing in regular expression provided in re.subn function."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                4
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            4
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                4
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            4
+        ],
+        "step5_parent_instance_id": 3966,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3139,
@@ -10586,7 +12311,11 @@
         },
         "labels": [
             7
-        ]
+        ],
+        "step5_parent_instance_id": 3201,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3467,
@@ -10637,7 +12366,11 @@
         },
         "labels": [
             3
-        ]
+        ],
+        "step5_parent_instance_id": 3201,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3421,
@@ -10687,7 +12420,11 @@
         },
         "labels": [
             6
-        ]
+        ],
+        "step5_parent_instance_id": 3310,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3471,
@@ -10737,7 +12474,11 @@
         },
         "labels": [
             7
-        ]
+        ],
+        "step5_parent_instance_id": 3310,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 3417,
@@ -10788,7 +12529,11 @@
         },
         "labels": [
             9
-        ]
+        ],
+        "step5_parent_instance_id": 3796,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     },
     {
         "instance_id": 4239,
@@ -10839,6 +12584,10 @@
         },
         "labels": [
             12
-        ]
+        ],
+        "step5_parent_instance_id": 3796,
+        "step5_error_count": 1,
+        "step5_parent_error_count": 2,
+        "step5_removal_reason": "single-error source contained in a higher-line-count variant"
     }
 ]

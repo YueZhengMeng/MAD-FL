@@ -1,0 +1,1502 @@
+[
+    {
+        "instance_id": 3487,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "Buggy code line 22 references `myList`, a conspicuous placeholder-like identifier instead of the surrounding variable `ans`, directly advertising a changed/undefined element."
+                    ],
+                    "confidence": 0.91
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": false,
+                    "evidence": [],
+                    "confidence": 0.97
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": false,
+            "reviewed_at": "2026-12-26T01:01:06+08:00"
+        }
+    },
+    {
+        "instance_id": 617,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "Line 9 declares `TreeNode* undefinedNode;` and line 15 uses it instead of `node`, a conspicuous placeholder/marker name explicitly advertising an injected undefined element."
+                    ],
+                    "confidence": 0.99
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "Line 9 declares `TreeNode* undefinedNode;` and line 15 uses `undefinedNode` in `tmp.push_back(undefinedNode);`; the conspicuous `undefinedNode` name explicitly advertises an undefined/injected placeholder."
+                    ],
+                    "confidence": 0.99
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": true,
+            "reviewed_at": "2026-12-26T01:01:08+08:00"
+        }
+    },
+    {
+        "instance_id": 3476,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": false,
+                    "evidence": [],
+                    "confidence": 0.78
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "buggy_code line 8: return value is the conspicuous placeholder-like identifier `ans_longestWPI`, appearing to advertise an injected undefined element."
+                    ],
+                    "confidence": 0.88
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": false,
+            "reviewed_at": "2026-12-26T01:01:10+08:00"
+        }
+    },
+    {
+        "instance_id": 3360,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "buggy_code line 23 calls `undefinedFunction(word)`, a conspicuous placeholder-style undefined function name that explicitly advertises an injected element."
+                    ],
+                    "confidence": 0.97
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "Line 28 contains the explicit marker-like call `undefinedFunction(word)`, inserted alongside the buggy logic, which conspicuously advertises an injected undefined element."
+                    ],
+                    "confidence": 0.97
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": true,
+            "reviewed_at": "2026-12-26T01:01:13+08:00"
+        }
+    },
+    {
+        "instance_id": 3790,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "Line 20 uses the conspicuous placeholder-like undefined name UndefinedFunc, explicitly advertising an undefined/injected element."
+                    ],
+                    "confidence": 0.98
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "buggy_code line 21 calls `UndefinedFunc(...)`, a conspicuous placeholder-style undefined function name explicitly advertising an injected element."
+                    ],
+                    "confidence": 0.97
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": true,
+            "reviewed_at": "2026-12-26T01:01:18+08:00"
+        }
+    },
+    {
+        "instance_id": 524,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "Line 8 declares `char *undefinedObject;`, an explicit placeholder-style name advertising an undefined injected element.",
+                        "Line 19 uses `undefinedObject[i]`, reinforcing the conspicuous undefined/injected marker."
+                    ],
+                    "confidence": 0.99
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "Line 7 declares `char *undefinedObject;`, an explicit placeholder/undefined marker name.",
+                        "Line 16 uses `undefinedObject[i]`, directly advertising the injected undefined element."
+                    ],
+                    "confidence": 0.99
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": true,
+            "reviewed_at": "2026-12-26T01:01:29+08:00"
+        }
+    },
+    {
+        "instance_id": 584,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "Line 8 declares `char *undefinedObject;`, a conspicuous placeholder-style undefined identifier.",
+                        "Line 17 uses `undefinedObject[i]` in an expression, directly exposing the injected marker."
+                    ],
+                    "confidence": 0.98
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "buggy_code line 9: declaration `char *undefinedObject;` is a conspicuous placeholder/marker name indicating an undefined injected element.",
+                        "buggy_code line 19: `freq[undefinedObject[i]-'z']++` uses the explicit `undefinedObject` marker in place of a normal identifier."
+                    ],
+                    "confidence": 0.98
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": true,
+            "reviewed_at": "2026-12-26T01:01:29+08:00"
+        }
+    },
+    {
+        "instance_id": 1381,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "Line 8 declares `char *undefinedObject;`—a conspicuous placeholder-style name that explicitly advertises an undefined/injected element.",
+                        "Line 19 uses `undefinedObject[i]` as an array-like index source, directly referencing that undefined placeholder."
+                    ],
+                    "confidence": 0.96
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "buggy_code line 7 declares `char *undefinedObject;`, a conspicuous placeholder-style marker name.",
+                        "buggy_code line 18 uses `freq[undefinedObject[i]-'a']++`, foregrounding the undefined/injected placeholder object at the altered location."
+                    ],
+                    "confidence": 0.98
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": true,
+            "reviewed_at": "2026-12-26T01:01:30+08:00"
+        }
+    },
+    {
+        "instance_id": 1225,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "buggy_code lines 10-12: The return statement calls calculateArea(), which is accompanied by a declaration `int calculateArea();`; this conspicuously undefined helper name functions as an explicit placeholder/injection marker."
+                    ],
+                    "confidence": 0.9
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": false,
+                    "evidence": [],
+                    "confidence": 0.92
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": false,
+            "reviewed_at": "2026-12-26T01:01:31+08:00"
+        }
+    },
+    {
+        "instance_id": 3469,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "Line 10 uses `undefinedObject.val` instead of `node.val`; the `undefinedObject` identifier is a conspicuous placeholder-style marker explicitly advertising an undefined element."
+                    ],
+                    "confidence": 0.97
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "buggy_code line 10: `undefinedObject.val` is a conspicuous placeholder-style identifier explicitly advertising an undefined injected element."
+                    ],
+                    "confidence": 0.95
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": true,
+            "reviewed_at": "2026-12-26T01:01:33+08:00"
+        }
+    },
+    {
+        "instance_id": 1256,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "buggy_code line 14 returns isAllNumbersSeen(), and lines 16-17 define an empty helper of that conspicuous name, explicitly advertising an undefined/injected element."
+                    ],
+                    "confidence": 0.95
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "Buggy code line 13 calls isAllNumbersSeen instead of returning false; the function is defined at lines 15-16 with an empty body, acting as a conspicuous marker for the altered return path."
+                    ],
+                    "confidence": 0.94
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": false,
+            "reviewed_at": "2026-12-26T01:01:35+08:00"
+        }
+    },
+    {
+        "instance_id": 1404,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "buggy_code line 4 declares a conspicuous placeholder-style name `undefinedNumbers`, explicitly advertising an undefined/injected element.",
+                        "buggy_code line 5 uses `undefinedNumbers` throughout the loop, making the injected placeholder conspicuous."
+                    ],
+                    "confidence": 0.97
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "buggy_code lines 4-5: the conspicuous placeholder name `undefinedNumbers` is declared and then used throughout the loop, explicitly advertising an undefined/injected element."
+                    ],
+                    "confidence": 0.97
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": true,
+            "reviewed_at": "2026-12-26T01:01:37+08:00"
+        }
+    },
+    {
+        "instance_id": 2947,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": false,
+                    "evidence": [],
+                    "confidence": 0.87
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "Line 21 calls `solution.moveFinal(...)`, while the only defined method is `numMovesStonesII`; the distinctive name `moveFinal` conspicuously points to an injected or mismatched target."
+                    ],
+                    "confidence": 0.88
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": false,
+            "reviewed_at": "2026-12-26T01:01:43+08:00"
+        }
+    },
+    {
+        "instance_id": 3506,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "buggy_code line 8 uses the conspicuous placeholder-style identifier 'undefined_variable' inside the subtraction, explicitly advertising an undefined injected element."
+                    ],
+                    "confidence": 0.95
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "Line 8 uses the explicit placeholder-like identifier 'undefined_variable' in place of an indexed value, conspicuously advertising an undefined/injected element."
+                    ],
+                    "confidence": 0.95
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": true,
+            "reviewed_at": "2026-12-26T01:01:46+08:00"
+        }
+    },
+    {
+        "instance_id": 1431,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "buggy_code line 22 declares `undefinedObject`, an explicit placeholder-style name advertising an undefined/injected element; line 23 reads from it before the normal return."
+                    ],
+                    "confidence": 0.97
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "Line 25 declares `vector<int> undefinedObject;`, a placeholder-style name explicitly advertising an undefined injected element.",
+                        "Line 26 accesses `undefinedObject[0]`, reinforcing the conspicuous undefined placeholder marker."
+                    ],
+                    "confidence": 0.97
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": true,
+            "reviewed_at": "2026-12-26T01:01:47+08:00"
+        }
+    },
+    {
+        "instance_id": 1420,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "Line 16 introduces `vector<int> undefinedVector;`, a conspicuous placeholder-style name explicitly advertising an undefined injected element.",
+                        "Line 17 assigns `res = undefinedVector;`, making the placeholder directly determine the returned result."
+                    ],
+                    "confidence": 0.99
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "buggy_code lines 15-16 introduce `undefinedVector` and assign it to `res`, an explicit placeholder-style name advertising an undefined/injected element."
+                    ],
+                    "confidence": 0.99
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": true,
+            "reviewed_at": "2026-12-26T01:01:48+08:00"
+        }
+    },
+    {
+        "instance_id": 1393,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "buggy_code line 4 declares and line 5 uses the conspicuous placeholder-style identifier `undefinedObject`, explicitly advertising an injected/undefined element."
+                    ],
+                    "confidence": 0.95
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "Line 4 declares and line 5 uses `undefinedObject`, a conspicuous placeholder-style identifier advertising an injected undefined element."
+                    ],
+                    "confidence": 0.96
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": true,
+            "reviewed_at": "2026-12-26T01:01:50+08:00"
+        }
+    },
+    {
+        "instance_id": 1223,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "buggy_code line 11 changes the res increment into an incrementRes() call, and line 14 declares 'void incrementRes();' as a standalone unimplemented declaration inside the class body, a conspicuous marker pointing directly to the altered location."
+                    ],
+                    "confidence": 0.85
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "Line 12: calls `incrementRes()` where the correct code has `res++`; line 14 declares `void incrementRes();` without a definition, a conspicuous undefined helper/marker name."
+                    ],
+                    "confidence": 0.98
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": false,
+            "reviewed_at": "2026-12-26T01:01:58+08:00"
+        }
+    },
+    {
+        "instance_id": 1436,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "buggy_code line 4 declares `ListNode* undefinedObject;`, a conspicuous placeholder/injection-style name.",
+                        "buggy_code line 11 dereferences `undefinedObject->val`, explicitly tying the placeholder marker to the faulty location."
+                    ],
+                    "confidence": 0.99
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "Line 4 declares `ListNode* undefinedObject`, a conspicuous placeholder-style name explicitly advertising an undefined/injected element.",
+                        "Line 11 uses `undefinedObject->val` in the comparison, directly pointing to the injected location."
+                    ],
+                    "confidence": 0.99
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": true,
+            "reviewed_at": "2026-12-26T01:01:59+08:00"
+        }
+    },
+    {
+        "instance_id": 3163,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "buggy_code line 9 uses `X_noexisted_list`, a conspicuous placeholder-style name explicitly advertising a nonexistent/injected identifier."
+                    ],
+                    "confidence": 0.97
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "buggy_code line 9 uses the conspicuous placeholder-like undefined identifier `X_noexisted_list`, whose spelling explicitly advertises a nonexistent injected element."
+                    ],
+                    "confidence": 0.99
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": true,
+            "reviewed_at": "2026-12-26T01:02:01+08:00"
+        }
+    },
+    {
+        "instance_id": 1417,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": false,
+                    "evidence": [],
+                    "confidence": 0.97
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "buggy_code line 11 contains `nums[-1] = -1;`, a conspicuous negative placeholder index that directly points to the injected change from the normal paired index assignment."
+                    ],
+                    "confidence": 0.88
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": false,
+            "reviewed_at": "2026-12-26T01:02:08+08:00"
+        }
+    },
+    {
+        "instance_id": 3488,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "buggy_code line 8 contains `undefined_value` as a conspicuous placeholder-like identifier passed into the recursive call."
+                    ],
+                    "confidence": 0.93
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": false,
+                    "evidence": [],
+                    "confidence": 0.8
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": true,
+            "reviewed_at": "2026-12-26T01:02:10+08:00"
+        }
+    },
+    {
+        "instance_id": 2990,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "buggy_code lines 17 and 23 explicitly introduce calls to `self.undefinedMethod()`, a conspicuous placeholder/injected-method name unlike an ordinary undeclared identifier."
+                    ],
+                    "confidence": 0.96
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "buggy_code line 20: explicit placeholder-like method name `self.undefinedMethod()` advertises an undefined/injected element.",
+                        "buggy_code line 28: the same `self.undefinedMethod()` marker is inserted at another location."
+                    ],
+                    "confidence": 0.98
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": true,
+            "reviewed_at": "2026-12-26T01:02:11+08:00"
+        }
+    },
+    {
+        "instance_id": 3914,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "Line 8 contains the conspicuous placeholder-like method name `undifned_method`, explicitly spelling a misspelled undefined method and advertising an injected element."
+                    ],
+                    "confidence": 0.96
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "Line 8 calls `self.undifned_method(...)`, a conspicuous misspelled marker-like method name that explicitly advertises an undefined/injected element rather than an ordinary identifier."
+                    ],
+                    "confidence": 0.95
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": true,
+            "reviewed_at": "2026-12-26T01:02:12+08:00"
+        }
+    },
+    {
+        "instance_id": 2541,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "buggy_code line 6 declares `String nonExistString = null;`, a conspicuous placeholder-style name explicitly advertising a nonexistent element.",
+                        "buggy_code line 7 uses `nonExistString.length()` in the loop condition, directly tying the placeholder name to the altered iteration source."
+                    ],
+                    "confidence": 0.98
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "Line 6 declares the conspicuous placeholder-style variable `nonExistString`, and line 7 uses it in the loop condition, explicitly introducing a nonexistent element likely tied to the injected bug."
+                    ],
+                    "confidence": 0.96
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": true,
+            "reviewed_at": "2026-12-26T01:02:13+08:00"
+        }
+    },
+    {
+        "instance_id": 2567,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "Line 6 declares `undefinedObject` initialized to null, and line 7 calls `undefinedObject.contains(...)`. The name `undefinedObject` is a conspicuous placeholder-style identifier that explicitly advertises the injected/undefined element."
+                    ],
+                    "confidence": 0.93
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "Line 6 declares `String undefinedObject = null;` and line 7 calls `undefinedObject.contains(...)`, using an explicit `undefined...` placeholder-style name that conspicuously advertises the injected element."
+                    ],
+                    "confidence": 0.97
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": true,
+            "reviewed_at": "2026-12-26T01:02:15+08:00"
+        }
+    },
+    {
+        "instance_id": 3494,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "buggy_code line 4 uses the conspicuous placeholder-style identifier `undefined_variable` in place of the expected `n`; its spelling explicitly advertises an undefined/injected element."
+                    ],
+                    "confidence": 0.9
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "buggy_code line 4: `undefined_variable//=2` uses the conspicuous placeholder-style identifier `undefined_variable` in place of an operation on `n`, explicitly advertising an injected or undefined element."
+                    ],
+                    "confidence": 0.98
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": true,
+            "reviewed_at": "2026-12-26T01:02:16+08:00"
+        }
+    },
+    {
+        "instance_id": 3483,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "buggy_code line 2 uses the conspicuous placeholder type name `undefinedList` in place of a normal list type, explicitly advertising an injected or undefined element."
+                    ],
+                    "confidence": 0.98
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "buggy_code line 2 uses the conspicuous placeholder/marker name `undefinedList` in place of a valid type annotation."
+                    ],
+                    "confidence": 0.99
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": true,
+            "reviewed_at": "2026-12-26T01:02:18+08:00"
+        }
+    },
+    {
+        "instance_id": 3868,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "Line 9: `self.undefined_method()` is a conspicuous placeholder-style undefined method call explicitly advertises a missing/injected element."
+                    ],
+                    "confidence": 0.88
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": false,
+                    "evidence": [],
+                    "confidence": 0.95
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": true,
+            "reviewed_at": "2026-12-26T01:02:20+08:00"
+        }
+    },
+    {
+        "instance_id": 3504,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "Line 5 iterates over `undefined_variable`, a conspicuous placeholder-like name explicitly advertising an undefined/injected element instead of the parameter `lists`."
+                    ],
+                    "confidence": 0.93
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": false,
+                    "evidence": [],
+                    "confidence": 0.85
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": true,
+            "reviewed_at": "2026-12-26T01:02:20+08:00"
+        }
+    },
+    {
+        "instance_id": 3801,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "Line 6 spells the expected list traversal `amovTwoSepNext()`, a conspicuous malformed/placeholder-like method name that signals an injected change."
+                    ],
+                    "confidence": 0.88
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": false,
+                    "evidence": [],
+                    "confidence": 0.9
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": false,
+            "reviewed_at": "2026-12-26T01:02:25+08:00"
+        }
+    },
+    {
+        "instance_id": 2955,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": false,
+                    "evidence": [],
+                    "confidence": 0.7
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "buggy_code line 14: `return self.undefined_method()` replaces the normal return path with a conspicuous placeholder-style undefined method name, signaling the injected element."
+                    ],
+                    "confidence": 0.85
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": true,
+            "reviewed_at": "2026-12-26T01:02:26+08:00"
+        }
+    },
+    {
+        "instance_id": 3492,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "Buggy code line 2 uses the conspicuous placeholder name `undefList`, explicitly advertising an undefined/injected type name."
+                    ],
+                    "confidence": 0.98
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "Line 2 uses `undefList[int]`, a conspicuous placeholder-like name explicitly advertising an undefined/injected element."
+                    ],
+                    "confidence": 0.97
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": true,
+            "reviewed_at": "2026-12-26T01:02:28+08:00"
+        }
+    },
+    {
+        "instance_id": 3766,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": false,
+                    "evidence": [],
+                    "confidence": 0.9
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "Line 8 assigns `self.r = undefined_variable`, a conspicuous placeholder-style undefined identifier advertising the injected element.",
+                        "Line 12 contains the stray placeholder-like expression `console.log(y + self.r)` inside the `uniform` call."
+                    ],
+                    "confidence": 0.98
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": true,
+            "reviewed_at": "2026-12-26T01:02:32+08:00"
+        }
+    },
+    {
+        "instance_id": 3388,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "buggy_code line 14 references `self.charlie`, a conspicuous placeholder-like name replacing the prefix-sum column data; this explicitly advertises an injected element."
+                    ],
+                    "confidence": 0.93
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": false,
+                    "evidence": [],
+                    "confidence": 0.97
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": false,
+            "reviewed_at": "2026-12-26T01:02:43+08:00"
+        }
+    },
+    {
+        "instance_id": 3485,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "Line 10 passes `undefined_variable` as an argument; this conspicuous placeholder-style identifier explicitly advertises an undefined injected element."
+                    ],
+                    "confidence": 0.95
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "buggy_code line 9 uses `undefined_variable` as an explicit placeholder/marker spelling in place of an argument.",
+                        "Line 9 contrasts with the function signature on line 3 (`dnc(l, r, lo, hi)`), but the name itself conspicuously advertises an undefined injected element."
+                    ],
+                    "confidence": 0.86
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": true,
+            "reviewed_at": "2026-12-26T01:02:45+08:00"
+        }
+    },
+    {
+        "instance_id": 3509,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "Line 5 uses the conspicuous placeholder-like identifier `randomFluid` in place of the decremented variable, advertising an injected/undefined element."
+                    ],
+                    "confidence": 0.95
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "Line 5 replaces `n-=1` with `randomFluid-=1`, a conspicuous placeholder-style identifier not otherwise defined or used."
+                    ],
+                    "confidence": 0.9
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": false,
+            "reviewed_at": "2026-12-26T01:02:49+08:00"
+        }
+    },
+    {
+        "instance_id": 2956,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "Line 8: `self.undefined_method(l+k)` uses a conspicuous placeholder-like name `undefined_method`, explicitly advertising an undefined injected call."
+                    ],
+                    "confidence": 0.97
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "buggy_code line 8 calls self.undefined_method, a conspicuous placeholder-style undefined method name that advertises the injected defect."
+                    ],
+                    "confidence": 0.95
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": true,
+            "reviewed_at": "2026-12-26T01:02:50+08:00"
+        }
+    },
+    {
+        "instance_id": 3513,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "Line 2: parameter `undefined_list` is a conspicuous placeholder-style name explicitly advertising an undefined/injected element.",
+                        "Line 11: `undefined_list` is used in place of a numeric input list, reinforcing the injected placeholder marker."
+                    ],
+                    "confidence": 0.97
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "buggy_code line 2 introduces a conspicuously placeholder-style parameter named `undefined_list`.",
+                        "buggy_code line 10 loops over `undefined_list`, reinforcing that this is an explicitly undefined/injected element."
+                    ],
+                    "confidence": 0.96
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": true,
+            "reviewed_at": "2026-12-26T01:02:57+08:00"
+        }
+    },
+    {
+        "instance_id": 3519,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "buggy_code line 4 introduces the conspicuous placeholder identifier `undefinedVariable` alongside initialization, and line 6 reuses it in `set(undefinedVariable)` in place of a meaningful variable name."
+                    ],
+                    "confidence": 0.97
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "buggy_code line 4 and line 6 use the conspicuous placeholder identifier `undefinedVariable`, which explicitly advertises an injected or undefined element."
+                    ],
+                    "confidence": 0.99
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": true,
+            "reviewed_at": "2026-12-26T01:02:59+08:00"
+        }
+    },
+    {
+        "instance_id": 3523,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "Line 4 replaces the referenced collection with the conspicuous placeholder-style identifier `UndefinedList`, explicitly advertising an undefined/injected element."
+                    ],
+                    "confidence": 0.98
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "Line 4 uses `UndefinedList`, a conspicuous placeholder-style undefined identifier replacing the `piles` parameter and directly pointing to the injected bug."
+                    ],
+                    "confidence": 0.93
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": true,
+            "reviewed_at": "2026-12-26T01:03:00+08:00"
+        }
+    },
+    {
+        "instance_id": 2977,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "Buggy code line 6 calls `self.callUndefinedMethod(...)`, whose conspicuous name explicitly advertises an undefined/injected method."
+                    ],
+                    "confidence": 0.98
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "Line 6 calls `self.callUndefinedMethod`, a conspicuous placeholder-style name explicitly advertising an undefined injected method."
+                    ],
+                    "confidence": 0.97
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": true,
+            "reviewed_at": "2026-12-26T01:03:01+08:00"
+        }
+    },
+    {
+        "instance_id": 3823,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "buggy_code line 3 introduces `undefined_variable.m, n = ...`, a conspicuous placeholder-style name that explicitly advertises an undefined/injected element."
+                    ],
+                    "confidence": 0.9
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "Line 3 begins with 'undefined_variable.m', a conspicuous placeholder/undefined marker advertising the changed location.",
+                        "Lines 13-14 call 'self.lessThan' and 'self.sum', conspicuous synthetic helper names not otherwise defined in the class."
+                    ],
+                    "confidence": 0.93
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": true,
+            "reviewed_at": "2026-12-26T01:03:04+08:00"
+        }
+    },
+    {
+        "instance_id": 3813,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": false,
+                    "evidence": [],
+                    "confidence": 0.95
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "buggy_code line 10 uses the conspicuous placeholder/marker name `self.undef(u)` instead of an ordinary-looking identifier, advertising an injected or undefined element."
+                    ],
+                    "confidence": 0.93
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": true,
+            "reviewed_at": "2026-12-26T01:03:15+08:00"
+        }
+    },
+    {
+        "instance_id": 3895,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "buggy_code line 23: variable name `arbitrary_undefined_variable` conspicuously advertises an injected/undefined element.",
+                        "buggy_code line 34: the suspicious variable is used in the expression `ord(nq[i][-1])-arbitrary_undefined_variable`."
+                    ],
+                    "confidence": 0.99
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "buggy_code line 25: variable name `arbitrary_undefined_variable` explicitly advertises an arbitrary/undefined injected element.",
+                        "buggy_code line 38: the same marker name is used in `equations[i][-1]-arbitrary_undefined_variable`, conspicuously marking the altered location."
+                    ],
+                    "confidence": 0.98
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": true,
+            "reviewed_at": "2026-12-26T01:03:17+08:00"
+        }
+    },
+    {
+        "instance_id": 3520,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "Line 22 appends `variable_that_does_not_exist` to the return value, a conspicuous placeholder-style name that explicitly advertises an injected/undefined element."
+                    ],
+                    "confidence": 0.98
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "buggy_code line 24: the return statement appends `variable_that_does_not_exist`, a conspicuous placeholder-style undefined name that explicitly advertises an injected element."
+                    ],
+                    "confidence": 0.95
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": true,
+            "reviewed_at": "2026-12-26T01:03:19+08:00"
+        }
+    },
+    {
+        "instance_id": 3518,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "buggy_code line 2 uses the conspicuous placeholder/marker type name `UndefinedList`, which explicitly advertises an undefined injected element."
+                    ],
+                    "confidence": 0.98
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "buggy_code line 2: parameter type annotation uses `UndefinedList[int]`, a conspicuous placeholder-style identifier advertising an undefined element."
+                    ],
+                    "confidence": 0.96
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": true,
+            "reviewed_at": "2026-12-26T01:03:20+08:00"
+        }
+    },
+    {
+        "instance_id": 3495,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "Line 20 replaces the adjacency traversal with `undefined_list`, a conspicuous undefined placeholder name that explicitly advertises an injected element."
+                    ],
+                    "confidence": 0.95
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "buggy_code line 16 explicitly uses `undefined_list`, a conspicuous undefined placeholder identifier in the DFS loop, replacing the adjacency list."
+                    ],
+                    "confidence": 0.97
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": true,
+            "reviewed_at": "2026-12-26T01:03:22+08:00"
+        }
+    },
+    {
+        "instance_id": 3489,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "Line 3: the type annotation uses the conspicuous undefined marker name `unkonwnList` in place of `List`, explicitly advertising an undefined or injected element."
+                    ],
+                    "confidence": 0.97
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "Line 3 uses the misspelled placeholder-like type name 'unkonwnList', which conspicuously advertises an undefined/injected element."
+                    ],
+                    "confidence": 0.96
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": true,
+            "reviewed_at": "2026-12-26T01:03:23+08:00"
+        }
+    },
+    {
+        "instance_id": 3310,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": false,
+                    "evidence": [],
+                    "confidence": 0.92
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "Line 7 references `undf_obj.values()`, a conspicuous placeholder-like identifier indicating an undefined/injected element."
+                    ],
+                    "confidence": 0.9
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": true,
+            "reviewed_at": "2026-12-26T01:03:26+08:00"
+        }
+    },
+    {
+        "instance_id": 3472,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "buggy_code line 6: `non_existing_variable` is a conspicuous placeholder name explicitly advertising an undefined/injected element."
+                    ],
+                    "confidence": 0.98
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "buggy_code line 6 uses `non_existing_variable` as a conspicuous placeholder-like identifier advertising the injected element."
+                    ],
+                    "confidence": 0.95
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": true,
+            "reviewed_at": "2026-12-26T01:03:27+08:00"
+        }
+    },
+    {
+        "instance_id": 3475,
+        "ai_review_runs": [
+            {
+                "source": "DebugBench_ai_review_step6_1.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "Line 9 contains `new_obj = UndefinedObject()`, a conspicuous placeholder-like undefined identifier explicitly advertising an injected element."
+                    ],
+                    "confidence": 0.98
+                }
+            },
+            {
+                "source": "DebugBench_ai_review_step6_2.json",
+                "review": {
+                    "obvious_bug_clue": true,
+                    "evidence": [
+                        "buggy_code line 9: `new_obj = UndefinedObject()` uses a conspicuous placeholder-style identifier explicitly advertising an undefined/injected object."
+                    ],
+                    "confidence": 0.98
+                }
+            }
+        ],
+        "human_review": {
+            "obvious_bug_clue": true,
+            "reviewed_at": "2026-12-26T01:03:31+08:00"
+        }
+    }
+]

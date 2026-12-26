@@ -3959,62 +3959,11 @@
         "slug": "calculate-money-in-leetcode-bank",
         "language": "python3",
         "category": [
-            "logic error"
-        ],
-        "subtype": [
-            "variable error"
-        ],
-        "question": "Hercy wants to save money for his first car. He puts money in the Leetcode\u00a0bank every day.\nHe starts by putting in $1 on Monday, the first day. Every day from Tuesday to Sunday, he will put in $1 more than the day before. On every subsequent Monday, he will put in $1 more than the previous Monday. \nGiven n, return the total amount of money he will have in the Leetcode bank at the end of the nth day.",
-        "examples": [
-            "Input: n = 4\nOutput: 10\nExplanation:\u00a0After the 4th day, the total is 1 + 2 + 3 + 4 = 10.",
-            "Input: n = 10\nOutput: 37\nExplanation:\u00a0After the 10th day, the total is (1 + 2 + 3 + 4 + 5 + 6 + 7) + (2 + 3 + 4) = 37. Notice that on the 2nd Monday, Hercy only puts in $2.",
-            "Input: n = 20\nOutput: 96\nExplanation:\u00a0After the 20th day, the total is (1 + 2 + 3 + 4 + 5 + 6 + 7) + (2 + 3 + 4 + 5 + 6 + 7 + 8) + (3 + 4 + 5 + 6 + 7 + 8) = 96."
-        ],
-        "constraints": "1 <= n <= 1000",
-        "release_time": 1691471559,
-        "level": "easy",
-        "correct_code": "class Solution:\n    def totalMoney(self, n: int) -> int:\n        income=1;a=[1];ans=0\n        for i in range(n):\n            if i%7==0 and i!=0:income=(a[len(a)-7])\n            ans+=income;income+=1;a.append(income)\n        return ans",
-        "solution_explanation": "![image.png](https://assets.leetcode.com/users/images/2f3418d9-04d9-483c-a41f-87c71b45cc76_1691471550.6305616.png)\\n\\n# Code\\n```\\nclass Solution:\\n    def totalMoney(self, n: int) -> int:\\n        income=1;a=[1];ans=0\\n        for i in range(n):\\n            if i%7==0 and i!=0:income=(a[len(a)-7])\\n            ans+=income;income+=1;a.append(income)      \\n        return ans\\n```",
-        "buggy_code": "class Solution:\n    def totalMoney(self, n: int) -> int:\n        income=1;a=[1];ans=0\n        for i in range(n):\n            if i%7==0 and i!=0:income=(a[len(a)-8])\n            ans+=income;income+=1;a.append(income)\n        return ans",
-        "bug_explanation": [
-            "The reason is incorrect index used causing incorrect total income calculation after 7 days."
-        ],
-        "reverse_label_details": {
-            "added": [],
-            "removed": [],
-            "modified": [
-                5
-            ],
-            "deleted_marker": []
-        },
-        "reverse_labels": [
-            5
-        ],
-        "label_details": {
-            "added": [],
-            "modified": [
-                5
-            ],
-            "removed": [],
-            "deleted_marker": []
-        },
-        "labels": [
-            5
-        ],
-        "compilable": true,
-        "compile_message": "Basic syntax check successful."
-    },
-    {
-        "instance_id": 4233,
-        "slug_id": 31,
-        "solution_id": 2,
-        "buggy_code_id": 2,
-        "slug": "calculate-money-in-leetcode-bank",
-        "language": "python3",
-        "category": [
+            "logic error",
             "reference error"
         ],
         "subtype": [
+            "variable error",
             "faulty indexing"
         ],
         "question": "Hercy wants to save money for his first car. He puts money in the Leetcode\u00a0bank every day.\nHe starts by putting in $1 on Monday, the first day. Every day from Tuesday to Sunday, he will put in $1 more than the day before. On every subsequent Monday, he will put in $1 more than the previous Monday. \nGiven n, return the total amount of money he will have in the Leetcode bank at the end of the nth day.",
@@ -4030,6 +3979,7 @@
         "solution_explanation": "![image.png](https://assets.leetcode.com/users/images/2f3418d9-04d9-483c-a41f-87c71b45cc76_1691471550.6305616.png)\\n\\n# Code\\n```\\nclass Solution:\\n    def totalMoney(self, n: int) -> int:\\n        income=1;a=[1];ans=0\\n        for i in range(n):\\n            if i%7==0 and i!=0:income=(a[len(a)-7])\\n            ans+=income;income+=1;a.append(income)      \\n        return ans\\n```",
         "buggy_code": "class Solution:\n    def totalMoney(self, n: int) -> int:\n        income=1;a=[1];ans=0\n        for i in range(n):\n            if i%7==0 and i!=0:income=(a[len(a)-8])\n            ans+=income;income+=1;a.append(income)\n        return ans",
         "bug_explanation": [
+            "The reason is incorrect index used causing incorrect total income calculation after 7 days.",
             "The index at len(a)-8 will throw an indexing error before the 8th day."
         ],
         "reverse_label_details": {
@@ -6564,63 +6514,12 @@
         "language": "cpp",
         "category": [
             "logic error",
-            "multiple error"
-        ],
-        "subtype": [
-            "other error",
-            "double"
-        ],
-        "question": "You are given a 0-indexed integer array nums. In one operation, you can:\n\nChoose two different indices i and j such that 0 <= i, j < nums.length.\nChoose a non-negative integer k such that the kth bit (0-indexed) in the binary representation of nums[i] and nums[j] is 1.\nSubtract 2k from nums[i] and nums[j].\n\nA subarray is beautiful if it is possible to make all of its elements equal to 0 after applying the above operation any number of times.\nReturn the number of beautiful subarrays in the array nums.\nA subarray is a contiguous non-empty sequence of elements within an array.",
-        "examples": [
-            "Input: nums = [4,3,1,2,4]\nOutput: 2\nExplanation: There are 2 beautiful subarrays in nums: [4,3,1,2,4] and [4,3,1,2,4].\n- We can make all elements in the subarray [3,1,2] equal to 0 in the following way:\n  - Choose [3, 1, 2] and k = 1. Subtract 21 from both numbers. The subarray becomes [1, 1, 0].\n  - Choose [1, 1, 0] and k = 0. Subtract 20 from both numbers. The subarray becomes [0, 0, 0].\n- We can make all elements in the subarray [4,3,1,2,4] equal to 0 in the following way:\n  - Choose [4, 3, 1, 2, 4] and k = 2. Subtract 22 from both numbers. The subarray becomes [0, 3, 1, 2, 0].\n  - Choose [0, 3, 1, 2, 0] and k = 0. Subtract 20 from both numbers. The subarray becomes [0, 2, 0, 2, 0].\n  - Choose [0, 2, 0, 2, 0] and k = 1. Subtract 21 from both numbers. The subarray becomes [0, 0, 0, 0, 0].",
-            "Input: nums = [1,10,4]\nOutput: 0\nExplanation: There are no beautiful subarrays in nums."
-        ],
-        "constraints": "1 <= nums.length <= 105\n0 <= nums[i] <= 106",
-        "release_time": 1679377731,
-        "level": "medium",
-        "correct_code": "class Solution {\npublic:\n    long long beautifulSubarrays(vector<int>& nums) {\n        int n = nums.size();\n        long long ans = 0;\n        unordered_map<int, int> mp;\n        mp[0] = 1;\n        int curr_xorr = 0;\n        for(int i = 0; i < n; i++) {\n            curr_xorr = (curr_xorr ^ nums[i]);\n            if(mp.count(curr_xorr)) {\n                ans += mp[curr_xorr];\n            }\n            mp[curr_xorr]++;\n        }\n        return ans;\n    }\n};",
-        "solution_explanation": "* ***Using Hashmap && Bit Manipulation***\\n\\n* ***Time Complexity :- O(N)***\\n\\n* ***Space Complexity :- O(N)***\\n\\n```\\nclass Solution {\\npublic:\\n    long long beautifulSubarrays(vector<int>& nums) {\\n        \\n        int n = nums.size();\\n        \\n        long long ans = 0;\\n        \\n        // declare an unordered map\\n        \\n        unordered_map<int, int> mp;\\n        \\n        // insert 0 with the frequncy of 1\\n        \\n        mp[0] = 1;\\n        \\n        int curr_xorr = 0;\\n        \\n        // traverse over the nums\\n        \\n        for(int i = 0; i < n; i++)\\n        {\\n            // find xorr\\n            \\n            curr_xorr = (curr_xorr ^ nums[i]);\\n            \\n            // if curr_xorr exit in map then update ans\\n            \\n            if(mp.count(curr_xorr))\\n            {\\n                ans += mp[curr_xorr];\\n            }\\n            \\n            // increment the freq of curr_xorr\\n            \\n            mp[curr_xorr]++;\\n        }\\n        \\n        return ans;\\n    }\\n};\\n```",
-        "buggy_code": "class Solution {\npublic:\n    long long beautifulSubarrays(vector<int>& nums) {\n        int n = nums.size();\n        long long ans = 0;\n        unordered_map<int, int> mp;\n        mp[0] = 1;\n        int curr_xorr = 0;\n        for(int i = 0; i <= n; i++) {\n            curr_xorr = (curr_xorr ^ nums[i]);\n            if(mp.count(curr_xorr)) {\n                ans += mp[curr_xorr];\n            }\n            mp[curr_xorr]++;\n        }\n        return ans;\n    }\n};",
-        "bug_explanation": [
-            "The bug is in the loop condition. It tries to access nums[n] which is out of bounds.",
-            "a mixture of other error, indexing error"
-        ],
-        "reverse_label_details": {
-            "added": [],
-            "removed": [],
-            "modified": [
-                9
-            ],
-            "deleted_marker": []
-        },
-        "reverse_labels": [
-            9
-        ],
-        "label_details": {
-            "added": [],
-            "modified": [
-                9
-            ],
-            "removed": [],
-            "deleted_marker": []
-        },
-        "labels": [
-            9
-        ],
-        "compilable": true,
-        "compile_message": "Compilation successful."
-    },
-    {
-        "instance_id": 1345,
-        "slug_id": 46,
-        "solution_id": 1,
-        "buggy_code_id": 2,
-        "slug": "count-the-number-of-beautiful-subarrays",
-        "language": "cpp",
-        "category": [
+            "multiple error",
             "reference error"
         ],
         "subtype": [
+            "other error",
+            "double",
             "faulty indexing"
         ],
         "question": "You are given a 0-indexed integer array nums. In one operation, you can:\n\nChoose two different indices i and j such that 0 <= i, j < nums.length.\nChoose a non-negative integer k such that the kth bit (0-indexed) in the binary representation of nums[i] and nums[j] is 1.\nSubtract 2k from nums[i] and nums[j].\n\nA subarray is beautiful if it is possible to make all of its elements equal to 0 after applying the above operation any number of times.\nReturn the number of beautiful subarrays in the array nums.\nA subarray is a contiguous non-empty sequence of elements within an array.",
@@ -6635,6 +6534,8 @@
         "solution_explanation": "* ***Using Hashmap && Bit Manipulation***\\n\\n* ***Time Complexity :- O(N)***\\n\\n* ***Space Complexity :- O(N)***\\n\\n```\\nclass Solution {\\npublic:\\n    long long beautifulSubarrays(vector<int>& nums) {\\n        \\n        int n = nums.size();\\n        \\n        long long ans = 0;\\n        \\n        // declare an unordered map\\n        \\n        unordered_map<int, int> mp;\\n        \\n        // insert 0 with the frequncy of 1\\n        \\n        mp[0] = 1;\\n        \\n        int curr_xorr = 0;\\n        \\n        // traverse over the nums\\n        \\n        for(int i = 0; i < n; i++)\\n        {\\n            // find xorr\\n            \\n            curr_xorr = (curr_xorr ^ nums[i]);\\n            \\n            // if curr_xorr exit in map then update ans\\n            \\n            if(mp.count(curr_xorr))\\n            {\\n                ans += mp[curr_xorr];\\n            }\\n            \\n            // increment the freq of curr_xorr\\n            \\n            mp[curr_xorr]++;\\n        }\\n        \\n        return ans;\\n    }\\n};\\n```",
         "buggy_code": "class Solution {\npublic:\n    long long beautifulSubarrays(vector<int>& nums) {\n        int n = nums.size();\n        long long ans = 0;\n        unordered_map<int, int> mp;\n        mp[0] = 1;\n        int curr_xorr = 0;\n        for(int i = 0; i <= n; i++) {\n            curr_xorr = (curr_xorr ^ nums[i]);\n            if(mp.count(curr_xorr)) {\n                ans += mp[curr_xorr];\n            }\n            mp[curr_xorr]++;\n        }\n        return ans;\n    }\n};",
         "bug_explanation": [
+            "The bug is in the loop condition. It tries to access nums[n] which is out of bounds.",
+            "a mixture of other error, indexing error",
             "The bug comes from indexing beyond the bounds of the vector by iterating until i<=n."
         ],
         "reverse_label_details": {
@@ -8511,10 +8412,12 @@
         "slug": "find-the-longest-valid-obstacle-course-at-each-position",
         "language": "cpp",
         "category": [
+            "multiple error",
             "multiple error"
         ],
         "subtype": [
-            "triple"
+            "triple",
+            "quadruple"
         ],
         "question": "You want to build some obstacle courses. You are given a 0-indexed integer array obstacles of length n, where obstacles[i] describes the height of the ith obstacle.\nFor every index i between 0 and n - 1 (inclusive), find the length of the longest obstacle course in obstacles such that:\n\nYou choose any number of obstacles between 0 and i inclusive.\nYou must include the ith obstacle in the course.\nYou must put the chosen obstacles in the same order as they appear in obstacles.\nEvery obstacle (except the first) is taller than or the same height as the obstacle immediately before it.\n\nReturn an array ans of length n, where ans[i] is the length of the longest obstacle course for index i as described above.",
         "examples": [
@@ -8529,7 +8432,8 @@
         "solution_explanation": "* ***Binary Search***\\n\\n* ***Time Complexity :- O(NlogN)***\\n\\n* ***Space Complexity :- O(N)***\\n\\n```\\nclass Solution {\\npublic:\\n    vector<int> longestObstacleCourseAtEachPosition(vector<int>& nums) {\\n        \\n        int n = nums.size();\\n        \\n        // lis store elements of longest increasing subsequence till ith\\n        \\n        vector<int> lis;\\n        \\n        // ans[i] store, no of elements satisfying the condition including ith\\n        \\n        vector<int> ans;\\n\\n        for(int i = 0; i < n; i++)\\n        {\\n            int idx = upper_bound(lis.begin(), lis.end(), nums[i]) - lis.begin();\\n                \\n            ans.push_back(idx + 1);\\n            \\n            if(idx == lis.size())\\n                lis.push_back(nums[i]);\\n            \\n            else\\n            {\\n                lis[idx] = nums[i];\\n            }\\n        }\\n        \\n        return ans;\\n    }\\n};\\n```",
         "buggy_code": "class Solution {\npublic:\n    vector<int> longestObstacleCourseAtEachPosition(vector<int>& nums) {\n        int n = nums.size();\n        vector<int> lis;\n        vector<int> ans;\n        for(int i = 0; i <= n; i++) {\n            int idx = upper_bound(lis.begin(), lis.end(), nums[i]) - lis.begin();\n            ans.push_back(idx + 2);\n            if(idx = lis.size())\n                lis.push_back(nums[i]);\n            else {\n                lis[idx] = nums[i];\n            }\n        }\n        return ans;\n    }\n};",
         "bug_explanation": [
-            "a mixture of indexing error, operation error, colon missing"
+            "a mixture of indexing error, operation error, colon missing",
+            "a mixture of == and = confusion, indexing error, operation error, colon missing"
         ],
         "reverse_label_details": {
             "added": [],
@@ -8572,10 +8476,12 @@
         "slug": "find-the-longest-valid-obstacle-course-at-each-position",
         "language": "cpp",
         "category": [
+            "syntax error",
             "syntax error"
         ],
         "subtype": [
-            "missing colons"
+            "missing colons",
+            "misused == or ="
         ],
         "question": "You want to build some obstacle courses. You are given a 0-indexed integer array obstacles of length n, where obstacles[i] describes the height of the ith obstacle.\nFor every index i between 0 and n - 1 (inclusive), find the length of the longest obstacle course in obstacles such that:\n\nYou choose any number of obstacles between 0 and i inclusive.\nYou must include the ith obstacle in the course.\nYou must put the chosen obstacles in the same order as they appear in obstacles.\nEvery obstacle (except the first) is taller than or the same height as the obstacle immediately before it.\n\nReturn an array ans of length n, where ans[i] is the length of the longest obstacle course for index i as described above.",
         "examples": [
@@ -8590,7 +8496,8 @@
         "solution_explanation": "* ***Binary Search***\\n\\n* ***Time Complexity :- O(NlogN)***\\n\\n* ***Space Complexity :- O(N)***\\n\\n```\\nclass Solution {\\npublic:\\n    vector<int> longestObstacleCourseAtEachPosition(vector<int>& nums) {\\n        \\n        int n = nums.size();\\n        \\n        // lis store elements of longest increasing subsequence till ith\\n        \\n        vector<int> lis;\\n        \\n        // ans[i] store, no of elements satisfying the condition including ith\\n        \\n        vector<int> ans;\\n\\n        for(int i = 0; i < n; i++)\\n        {\\n            int idx = upper_bound(lis.begin(), lis.end(), nums[i]) - lis.begin();\\n                \\n            ans.push_back(idx + 1);\\n            \\n            if(idx == lis.size())\\n                lis.push_back(nums[i]);\\n            \\n            else\\n            {\\n                lis[idx] = nums[i];\\n            }\\n        }\\n        \\n        return ans;\\n    }\\n};\\n```",
         "buggy_code": "class Solution {\npublic:\n    vector<int> longestObstacleCourseAtEachPosition(vector<int>& nums) {\n        int n = nums.size();\n        vector<int> lis;\n        vector<int> ans;\n        for(int i = 0; i < n; i++) {\n            int idx = upper_bound(lis.begin(), lis.end(), nums[i]) - lis.begin();\n            ans.push_back(idx + 1);\n            if(idx = lis.size())\n                lis.push_back(nums[i]);\n            else {\n                lis[idx] = nums[i];\n            }\n        }\n        return ans;\n    }\n};",
         "bug_explanation": [
-            "In the if condition, '==' should be used. Using '=' assigns value instead of comparing."
+            "In the if condition, '==' should be used. Using '=' assigns value instead of comparing.",
+            "The bug is in the if statement where '==' is replaced with '=' thus it assigns value instead of comparing."
         ],
         "reverse_label_details": {
             "added": [],
@@ -8666,120 +8573,6 @@
         },
         "labels": [
             9
-        ],
-        "compilable": true,
-        "compile_message": "Compilation successful."
-    },
-    {
-        "instance_id": 1115,
-        "slug_id": 59,
-        "solution_id": 1,
-        "buggy_code_id": 5,
-        "slug": "find-the-longest-valid-obstacle-course-at-each-position",
-        "language": "cpp",
-        "category": [
-            "multiple error"
-        ],
-        "subtype": [
-            "quadruple"
-        ],
-        "question": "You want to build some obstacle courses. You are given a 0-indexed integer array obstacles of length n, where obstacles[i] describes the height of the ith obstacle.\nFor every index i between 0 and n - 1 (inclusive), find the length of the longest obstacle course in obstacles such that:\n\nYou choose any number of obstacles between 0 and i inclusive.\nYou must include the ith obstacle in the course.\nYou must put the chosen obstacles in the same order as they appear in obstacles.\nEvery obstacle (except the first) is taller than or the same height as the obstacle immediately before it.\n\nReturn an array ans of length n, where ans[i] is the length of the longest obstacle course for index i as described above.",
-        "examples": [
-            "Input: obstacles = [1,2,3,2]\nOutput: [1,2,3,3]\nExplanation: The longest valid obstacle course at each position is:\n- i = 0: [1], [1] has length 1.\n- i = 1: [1,2], [1,2] has length 2.\n- i = 2: [1,2,3], [1,2,3] has length 3.\n- i = 3: [1,2,3,2], [1,2,2] has length 3.",
-            "Input: obstacles = [2,2,1]\nOutput: [1,2,1]\nExplanation: The longest valid obstacle course at each position is:\n- i = 0: [2], [2] has length 1.\n- i = 1: [2,2], [2,2] has length 2.\n- i = 2: [2,2,1], [1] has length 1.",
-            "Input: obstacles = [3,1,5,6,4,2]\nOutput: [1,1,2,3,2,2]\nExplanation: The longest valid obstacle course at each position is:\n- i = 0: [3], [3] has length 1.\n- i = 1: [3,1], [1] has length 1.\n- i = 2: [3,1,5], [3,5] has length 2. [1,5] is also valid.\n- i = 3: [3,1,5,6], [3,5,6] has length 3. [1,5,6] is also valid.\n- i = 4: [3,1,5,6,4], [3,4] has length 2. [1,4] is also valid.\n- i = 5: [3,1,5,6,4,2], [1,2] has length 2."
-        ],
-        "constraints": "n == obstacles.length\n1 <= n <= 105\n1 <= obstacles[i] <= 107",
-        "release_time": 1683425182,
-        "level": "hard",
-        "correct_code": "class Solution {\npublic:\n    vector<int> longestObstacleCourseAtEachPosition(vector<int>& nums) {\n        int n = nums.size();\n        vector<int> lis;\n        vector<int> ans;\n        for(int i = 0; i < n; i++) {\n            int idx = upper_bound(lis.begin(), lis.end(), nums[i]) - lis.begin();\n            ans.push_back(idx + 1);\n            if(idx == lis.size())\n                lis.push_back(nums[i]);\n            else {\n                lis[idx] = nums[i];\n            }\n        }\n        return ans;\n    }\n};",
-        "solution_explanation": "* ***Binary Search***\\n\\n* ***Time Complexity :- O(NlogN)***\\n\\n* ***Space Complexity :- O(N)***\\n\\n```\\nclass Solution {\\npublic:\\n    vector<int> longestObstacleCourseAtEachPosition(vector<int>& nums) {\\n        \\n        int n = nums.size();\\n        \\n        // lis store elements of longest increasing subsequence till ith\\n        \\n        vector<int> lis;\\n        \\n        // ans[i] store, no of elements satisfying the condition including ith\\n        \\n        vector<int> ans;\\n\\n        for(int i = 0; i < n; i++)\\n        {\\n            int idx = upper_bound(lis.begin(), lis.end(), nums[i]) - lis.begin();\\n                \\n            ans.push_back(idx + 1);\\n            \\n            if(idx == lis.size())\\n                lis.push_back(nums[i]);\\n            \\n            else\\n            {\\n                lis[idx] = nums[i];\\n            }\\n        }\\n        \\n        return ans;\\n    }\\n};\\n```",
-        "buggy_code": "class Solution {\npublic:\n    vector<int> longestObstacleCourseAtEachPosition(vector<int>& nums) {\n        int n = nums.size();\n        vector<int> lis;\n        vector<int> ans;\n        for(int i = 0; i <= n; i++) {\n            int idx = upper_bound(lis.begin(), lis.end(), nums[i]) - lis.begin();\n            ans.push_back(idx + 2);\n            if(idx = lis.size())\n                lis.push_back(nums[i]);\n            else {\n                lis[idx] = nums[i];\n            }\n        }\n        return ans;\n    }\n};",
-        "bug_explanation": [
-            "a mixture of == and = confusion, indexing error, operation error, colon missing"
-        ],
-        "reverse_label_details": {
-            "added": [],
-            "removed": [],
-            "modified": [
-                7,
-                9,
-                10
-            ],
-            "deleted_marker": []
-        },
-        "reverse_labels": [
-            7,
-            9,
-            10
-        ],
-        "label_details": {
-            "added": [],
-            "modified": [
-                7,
-                9,
-                10
-            ],
-            "removed": [],
-            "deleted_marker": []
-        },
-        "labels": [
-            7,
-            9,
-            10
-        ],
-        "compilable": true,
-        "compile_message": "Compilation successful."
-    },
-    {
-        "instance_id": 1283,
-        "slug_id": 59,
-        "solution_id": 1,
-        "buggy_code_id": 6,
-        "slug": "find-the-longest-valid-obstacle-course-at-each-position",
-        "language": "cpp",
-        "category": [
-            "syntax error"
-        ],
-        "subtype": [
-            "misused == or ="
-        ],
-        "question": "You want to build some obstacle courses. You are given a 0-indexed integer array obstacles of length n, where obstacles[i] describes the height of the ith obstacle.\nFor every index i between 0 and n - 1 (inclusive), find the length of the longest obstacle course in obstacles such that:\n\nYou choose any number of obstacles between 0 and i inclusive.\nYou must include the ith obstacle in the course.\nYou must put the chosen obstacles in the same order as they appear in obstacles.\nEvery obstacle (except the first) is taller than or the same height as the obstacle immediately before it.\n\nReturn an array ans of length n, where ans[i] is the length of the longest obstacle course for index i as described above.",
-        "examples": [
-            "Input: obstacles = [1,2,3,2]\nOutput: [1,2,3,3]\nExplanation: The longest valid obstacle course at each position is:\n- i = 0: [1], [1] has length 1.\n- i = 1: [1,2], [1,2] has length 2.\n- i = 2: [1,2,3], [1,2,3] has length 3.\n- i = 3: [1,2,3,2], [1,2,2] has length 3.",
-            "Input: obstacles = [2,2,1]\nOutput: [1,2,1]\nExplanation: The longest valid obstacle course at each position is:\n- i = 0: [2], [2] has length 1.\n- i = 1: [2,2], [2,2] has length 2.\n- i = 2: [2,2,1], [1] has length 1.",
-            "Input: obstacles = [3,1,5,6,4,2]\nOutput: [1,1,2,3,2,2]\nExplanation: The longest valid obstacle course at each position is:\n- i = 0: [3], [3] has length 1.\n- i = 1: [3,1], [1] has length 1.\n- i = 2: [3,1,5], [3,5] has length 2. [1,5] is also valid.\n- i = 3: [3,1,5,6], [3,5,6] has length 3. [1,5,6] is also valid.\n- i = 4: [3,1,5,6,4], [3,4] has length 2. [1,4] is also valid.\n- i = 5: [3,1,5,6,4,2], [1,2] has length 2."
-        ],
-        "constraints": "n == obstacles.length\n1 <= n <= 105\n1 <= obstacles[i] <= 107",
-        "release_time": 1683425182,
-        "level": "hard",
-        "correct_code": "class Solution {\npublic:\n    vector<int> longestObstacleCourseAtEachPosition(vector<int>& nums) {\n        int n = nums.size();\n        vector<int> lis;\n        vector<int> ans;\n        for(int i = 0; i < n; i++) {\n            int idx = upper_bound(lis.begin(), lis.end(), nums[i]) - lis.begin();\n            ans.push_back(idx + 1);\n            if(idx == lis.size())\n                lis.push_back(nums[i]);\n            else {\n                lis[idx] = nums[i];\n            }\n        }\n        return ans;\n    }\n};",
-        "solution_explanation": "* ***Binary Search***\\n\\n* ***Time Complexity :- O(NlogN)***\\n\\n* ***Space Complexity :- O(N)***\\n\\n```\\nclass Solution {\\npublic:\\n    vector<int> longestObstacleCourseAtEachPosition(vector<int>& nums) {\\n        \\n        int n = nums.size();\\n        \\n        // lis store elements of longest increasing subsequence till ith\\n        \\n        vector<int> lis;\\n        \\n        // ans[i] store, no of elements satisfying the condition including ith\\n        \\n        vector<int> ans;\\n\\n        for(int i = 0; i < n; i++)\\n        {\\n            int idx = upper_bound(lis.begin(), lis.end(), nums[i]) - lis.begin();\\n                \\n            ans.push_back(idx + 1);\\n            \\n            if(idx == lis.size())\\n                lis.push_back(nums[i]);\\n            \\n            else\\n            {\\n                lis[idx] = nums[i];\\n            }\\n        }\\n        \\n        return ans;\\n    }\\n};\\n```",
-        "buggy_code": "class Solution {\npublic:\n    vector<int> longestObstacleCourseAtEachPosition(vector<int>& nums) {\n        int n = nums.size();\n        vector<int> lis;\n        vector<int> ans;\n        for(int i = 0; i < n; i++) {\n            int idx = upper_bound(lis.begin(), lis.end(), nums[i]) - lis.begin();\n            ans.push_back(idx + 1);\n            if(idx = lis.size())\n                lis.push_back(nums[i]);\n            else {\n                lis[idx] = nums[i];\n            }\n        }\n        return ans;\n    }\n};",
-        "bug_explanation": [
-            "The bug is in the if statement where '==' is replaced with '=' thus it assigns value instead of comparing."
-        ],
-        "reverse_label_details": {
-            "added": [],
-            "removed": [],
-            "modified": [
-                10
-            ],
-            "deleted_marker": []
-        },
-        "reverse_labels": [
-            10
-        ],
-        "label_details": {
-            "added": [],
-            "modified": [
-                10
-            ],
-            "removed": [],
-            "deleted_marker": []
-        },
-        "labels": [
-            10
         ],
         "compilable": true,
         "compile_message": "Compilation successful."
@@ -15455,62 +15248,11 @@
         "slug": "plus-one",
         "language": "cpp",
         "category": [
-            "logic error"
-        ],
-        "subtype": [
-            "operation error"
-        ],
-        "question": "You are given a large integer represented as an integer array digits, where each digits[i] is the ith digit of the integer. The digits are ordered from most significant to least significant in left-to-right order. The large integer does not contain any leading 0's.\nIncrement the large integer by one and return the resulting array of digits.",
-        "examples": [
-            "Input: digits = [1,2,3]\nOutput: [1,2,4]\nExplanation: The array represents the integer 123.\nIncrementing by one gives 123 + 1 = 124.\nThus, the result should be [1,2,4].",
-            "Input: digits = [4,3,2,1]\nOutput: [4,3,2,2]\nExplanation: The array represents the integer 4321.\nIncrementing by one gives 4321 + 1 = 4322.\nThus, the result should be [4,3,2,2].",
-            "Input: digits = [9]\nOutput: [1,0]\nExplanation: The array represents the integer 9.\nIncrementing by one gives 9 + 1 = 10.\nThus, the result should be [1,0]."
-        ],
-        "constraints": "1 <= digits.length <= 100\n0 <= digits[i] <= 9\ndigits does not contain any leading 0's.",
-        "release_time": 1691775412,
-        "level": "easy",
-        "correct_code": "class Solution {\npublic:\n    vector<int> plusOne(vector<int>& digits) {\n        int n=digits.size();\n        digits[n-1]++;\n        for(int i=n-1;i>=1;i--) {\n            if(digits[i]>9) {\n                digits[i]%=10;\n                digits[i-1]++;\n            }\n        }\n        if(digits[0]>9) {\n            digits.insert(digits.begin(),1);\n            digits[1]%=10;\n        }\n        return digits;\n    }\n};",
-        "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\nsimple iterative approach.\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\nIterated all index from the end , then manually checked for 0th index and did the needful.\\n\\n# Complexity\\n- Time complexity: O(n)\\n<!-- Add your time complexity here, e.g. $$O(n)$$ --> \\n\\n\\n# Code\\n```\\nclass Solution {\\npublic:\\n    vector<int> plusOne(vector<int>& digits) {\\n        int n=digits.size();\\n        digits[n-1]++;\\n        for(int i=n-1;i>=1;i--)\\n        {\\n            if(digits[i]>9)\\n            {\\n                digits[i]%=10;\\n                digits[i-1]++;\\n            }\\n        }\\n        if(digits[0]>9)\\n        {\\n            digits.insert(digits.begin(),1);\\n            digits[1]%=10;\\n        }\\n        return digits;\\n    }\\n};\\n```",
-        "buggy_code": "class Solution {\npublic:\n    vector<int> plusOne(vector<int>& digits) {\n        int n=digits.size();\n        digits[n]++;\n        for(int i=n-1;i>=1;i--) {\n            if(digits[i]>9) {\n                digits[i]%=10;\n                digits[i-1]++;\n            }\n        }\n        if(digits[0]>9) {\n            digits.insert(digits.begin(),1);\n            digits[1]%=10;\n        }\n        return digits;\n    }\n};",
-        "bug_explanation": [
-            "Trying to increment index n of vector 'digits', which is out of bound."
-        ],
-        "reverse_label_details": {
-            "added": [],
-            "removed": [],
-            "modified": [
-                5
-            ],
-            "deleted_marker": []
-        },
-        "reverse_labels": [
-            5
-        ],
-        "label_details": {
-            "added": [],
-            "modified": [
-                5
-            ],
-            "removed": [],
-            "deleted_marker": []
-        },
-        "labels": [
-            5
-        ],
-        "compilable": true,
-        "compile_message": "Compilation successful."
-    },
-    {
-        "instance_id": 1340,
-        "slug_id": 105,
-        "solution_id": 1,
-        "buggy_code_id": 8,
-        "slug": "plus-one",
-        "language": "cpp",
-        "category": [
+            "logic error",
             "reference error"
         ],
         "subtype": [
+            "operation error",
             "faulty indexing"
         ],
         "question": "You are given a large integer represented as an integer array digits, where each digits[i] is the ith digit of the integer. The digits are ordered from most significant to least significant in left-to-right order. The large integer does not contain any leading 0's.\nIncrement the large integer by one and return the resulting array of digits.",
@@ -15526,6 +15268,7 @@
         "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\nsimple iterative approach.\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\nIterated all index from the end , then manually checked for 0th index and did the needful.\\n\\n# Complexity\\n- Time complexity: O(n)\\n<!-- Add your time complexity here, e.g. $$O(n)$$ --> \\n\\n\\n# Code\\n```\\nclass Solution {\\npublic:\\n    vector<int> plusOne(vector<int>& digits) {\\n        int n=digits.size();\\n        digits[n-1]++;\\n        for(int i=n-1;i>=1;i--)\\n        {\\n            if(digits[i]>9)\\n            {\\n                digits[i]%=10;\\n                digits[i-1]++;\\n            }\\n        }\\n        if(digits[0]>9)\\n        {\\n            digits.insert(digits.begin(),1);\\n            digits[1]%=10;\\n        }\\n        return digits;\\n    }\\n};\\n```",
         "buggy_code": "class Solution {\npublic:\n    vector<int> plusOne(vector<int>& digits) {\n        int n=digits.size();\n        digits[n]++;\n        for(int i=n-1;i>=1;i--) {\n            if(digits[i]>9) {\n                digits[i]%=10;\n                digits[i-1]++;\n            }\n        }\n        if(digits[0]>9) {\n            digits.insert(digits.begin(),1);\n            digits[1]%=10;\n        }\n        return digits;\n    }\n};",
         "bug_explanation": [
+            "Trying to increment index n of vector 'digits', which is out of bound.",
             "Indexing starts from 0 in C++. 'n' is out of bounds when it is used to access an element in the vector."
         ],
         "reverse_label_details": {
@@ -33889,10 +33632,12 @@
         "slug": "daily-temperatures",
         "language": "java",
         "category": [
+            "multiple error",
             "multiple error"
         ],
         "subtype": [
-            "triple"
+            "triple",
+            "double"
         ],
         "question": "Given an array of integers temperatures represents the daily temperatures, return an array answer such that answer[i] is the number of days you have to wait after the ith day to get a warmer temperature. If there is no future day for which this is possible, keep answer[i] == 0 instead.",
         "examples": [
@@ -33907,7 +33652,8 @@
         "solution_explanation": "```\\nclass Solution {\\n    public int[] dailyTemperatures(int[] temperatures) {\\n        \\n        int[] arr = new int[temperatures.length]; \\n        \\n        ArrayDeque<int[]> st = new ArrayDeque<>(); \\n        \\n        int i=0, j=temperatures.length-1 ; \\n        \\n        while( j >= 0){\\n            \\n            if(st.size()==0){\\n                arr[i++] = 0;\\n            }\\n            else  if (st.size()>0 && st.peek()[0]>temperatures[j])\\n            {\\n                arr[i++]=1;\\n            } \\n            else if (st.size()>0 && st.peek()[0]<=temperatures[j])\\n            \\n            {  while(st.size()>0 && st.peek()[0]<=temperatures[j]){\\n                    st.pop();\\n                    \\n                }\\n            if(st.size()==0){\\n                arr[i++]=0;\\n            }\\n            else{\\n                arr[i++]=st.peek()[1]-j;\\n            }\\n            } \\n        st.push(new int[]{temperatures[j],j}); \\n        j--;\\n        }\\n        \\n      \\n        int[] ans = new int[temperatures.length]; int k=0;\\n        for(i=arr.length-1; i>=0; i--){\\n            ans[k++]=arr[i];\\n        }\\n        return ans;\\n    }\\n}",
         "buggy_code": "class Solution {\n    public int[] dailyTemperatures(int[] temperatures) {\n        int[] arr = new int[temperatures.length + 1];\n        ArrayDeque<int[]> st = new ArrayDeque<>();\n        int i=0, j=temperatures.length ;\n        while( j >= 0){\n            if(st.size()==0){\n                arr[i++] = 0;\n            } else  if (st.size()>0 && st.peek()[0]>temperatures[j]) {\n                arr[i++]=1;\n            } else if (st.size()>0 && st.peek()[0]<=temperatures[j])\n            {  while(st.size()>0 && st.peek()[0]<=temperatures[j]){\n                    st.pop();\n                }\n            if(st.size()==0){\n                arr[i++]=0;\n            } else{\n                arr[i++]=st.peek()[1]-j;\n            }\n            }\n        st.push(new int[]{temperatures[j],j});\n        j--;\n        }\n        int[] ans = new int[temperatures.length]; int k=0;\n        for(i=arr.length-1 + 1; i>=0; i--){\n            ans[k++]=arr[i];\n        }\n        return ans;\n    }\n}",
         "bug_explanation": [
-            "a mixture of variable value error, wrong comment mark, indexing error"
+            "a mixture of variable value error, wrong comment mark, indexing error",
+            "a mixture of variable value error, indexing error"
         ],
         "reverse_label_details": {
             "added": [],
@@ -33950,10 +33696,12 @@
         "slug": "daily-temperatures",
         "language": "java",
         "category": [
-            "multiple error"
+            "multiple error",
+            "logic error"
         ],
         "subtype": [
-            "double"
+            "double",
+            "variable error"
         ],
         "question": "Given an array of integers temperatures represents the daily temperatures, return an array answer such that answer[i] is the number of days you have to wait after the ith day to get a warmer temperature. If there is no future day for which this is possible, keep answer[i] == 0 instead.",
         "examples": [
@@ -33968,7 +33716,8 @@
         "solution_explanation": "```\\nclass Solution {\\n    public int[] dailyTemperatures(int[] temperatures) {\\n        \\n        int[] arr = new int[temperatures.length]; \\n        \\n        ArrayDeque<int[]> st = new ArrayDeque<>(); \\n        \\n        int i=0, j=temperatures.length-1 ; \\n        \\n        while( j >= 0){\\n            \\n            if(st.size()==0){\\n                arr[i++] = 0;\\n            }\\n            else  if (st.size()>0 && st.peek()[0]>temperatures[j])\\n            {\\n                arr[i++]=1;\\n            } \\n            else if (st.size()>0 && st.peek()[0]<=temperatures[j])\\n            \\n            {  while(st.size()>0 && st.peek()[0]<=temperatures[j]){\\n                    st.pop();\\n                    \\n                }\\n            if(st.size()==0){\\n                arr[i++]=0;\\n            }\\n            else{\\n                arr[i++]=st.peek()[1]-j;\\n            }\\n            } \\n        st.push(new int[]{temperatures[j],j}); \\n        j--;\\n        }\\n        \\n      \\n        int[] ans = new int[temperatures.length]; int k=0;\\n        for(i=arr.length-1; i>=0; i--){\\n            ans[k++]=arr[i];\\n        }\\n        return ans;\\n    }\\n}",
         "buggy_code": "class Solution {\n    public int[] dailyTemperatures(int[] temperatures) {\n        int[] arr = new int[temperatures.length];\n        ArrayDeque<int[]> st = new ArrayDeque<>();\n        int i=0, j=temperatures.length ;\n        while( j >= 0){\n            if(st.size()==0){\n                arr[i++] = 0;\n            } else  if (st.size()>0 && st.peek()[0]>temperatures[j]) {\n                arr[i++]=1;\n            } else if (st.size()>0 && st.peek()[0]<=temperatures[j])\n            {  while(st.size()>0 && st.peek()[0]<=temperatures[j]){\n                    st.pop();\n                }\n            if(st.size()==0){\n                arr[i++]=0;\n            } else{\n                arr[i++]=st.peek()[1]-j;\n            }\n            }\n        st.push(new int[]{temperatures[j],j});\n        j--;\n        }\n        int[] ans = new int[temperatures.length]; int k=0;\n        for(i=arr.length-1; i>=0; i--){\n            ans[k++]=arr[i];\n        }\n        return ans;\n    }\n}",
         "bug_explanation": [
-            "a mixture of variable value error, wrong comment mark"
+            "a mixture of variable value error, wrong comment mark",
+            "The initial value for variable 'j' is out of array bounds, causing ArrayIndexOutOfBoundsException."
         ],
         "reverse_label_details": {
             "added": [],
@@ -33991,67 +33740,6 @@
         },
         "labels": [
             5
-        ],
-        "compilable": true,
-        "compile_message": "Compilation successful."
-    },
-    {
-        "instance_id": 1990,
-        "slug_id": 293,
-        "solution_id": 1,
-        "buggy_code_id": 16,
-        "slug": "daily-temperatures",
-        "language": "java",
-        "category": [
-            "multiple error"
-        ],
-        "subtype": [
-            "double"
-        ],
-        "question": "Given an array of integers temperatures represents the daily temperatures, return an array answer such that answer[i] is the number of days you have to wait after the ith day to get a warmer temperature. If there is no future day for which this is possible, keep answer[i] == 0 instead.",
-        "examples": [
-            "Input: temperatures = [73,74,75,71,69,72,76,73]\nOutput: [1,1,4,2,1,1,0,0]",
-            "Input: temperatures = [30,40,50,60]\nOutput: [1,1,1,0]",
-            "Input: temperatures = [30,60,90]\nOutput: [1,1,0]"
-        ],
-        "constraints": "1 <=\u00a0temperatures.length <= 105\n30 <=\u00a0temperatures[i] <= 100",
-        "release_time": 1667472111,
-        "level": "medium",
-        "correct_code": "class Solution {\n    public int[] dailyTemperatures(int[] temperatures) {\n        int[] arr = new int[temperatures.length];\n        ArrayDeque<int[]> st = new ArrayDeque<>();\n        int i=0, j=temperatures.length-1 ;\n        while( j >= 0){\n            if(st.size()==0){\n                arr[i++] = 0;\n            } else  if (st.size()>0 && st.peek()[0]>temperatures[j]) {\n                arr[i++]=1;\n            } else if (st.size()>0 && st.peek()[0]<=temperatures[j])\n            {  while(st.size()>0 && st.peek()[0]<=temperatures[j]){\n                    st.pop();\n                }\n            if(st.size()==0){\n                arr[i++]=0;\n            } else{\n                arr[i++]=st.peek()[1]-j;\n            }\n            }\n        st.push(new int[]{temperatures[j],j});\n        j--;\n        }\n        int[] ans = new int[temperatures.length]; int k=0;\n        for(i=arr.length-1; i>=0; i--){\n            ans[k++]=arr[i];\n        }\n        return ans;\n    }\n}",
-        "solution_explanation": "```\\nclass Solution {\\n    public int[] dailyTemperatures(int[] temperatures) {\\n        \\n        int[] arr = new int[temperatures.length]; \\n        \\n        ArrayDeque<int[]> st = new ArrayDeque<>(); \\n        \\n        int i=0, j=temperatures.length-1 ; \\n        \\n        while( j >= 0){\\n            \\n            if(st.size()==0){\\n                arr[i++] = 0;\\n            }\\n            else  if (st.size()>0 && st.peek()[0]>temperatures[j])\\n            {\\n                arr[i++]=1;\\n            } \\n            else if (st.size()>0 && st.peek()[0]<=temperatures[j])\\n            \\n            {  while(st.size()>0 && st.peek()[0]<=temperatures[j]){\\n                    st.pop();\\n                    \\n                }\\n            if(st.size()==0){\\n                arr[i++]=0;\\n            }\\n            else{\\n                arr[i++]=st.peek()[1]-j;\\n            }\\n            } \\n        st.push(new int[]{temperatures[j],j}); \\n        j--;\\n        }\\n        \\n      \\n        int[] ans = new int[temperatures.length]; int k=0;\\n        for(i=arr.length-1; i>=0; i--){\\n            ans[k++]=arr[i];\\n        }\\n        return ans;\\n    }\\n}",
-        "buggy_code": "class Solution {\n    public int[] dailyTemperatures(int[] temperatures) {\n        int[] arr = new int[temperatures.length + 1];\n        ArrayDeque<int[]> st = new ArrayDeque<>();\n        int i=0, j=temperatures.length ;\n        while( j >= 0){\n            if(st.size()==0){\n                arr[i++] = 0;\n            } else  if (st.size()>0 && st.peek()[0]>temperatures[j]) {\n                arr[i++]=1;\n            } else if (st.size()>0 && st.peek()[0]<=temperatures[j])\n            {  while(st.size()>0 && st.peek()[0]<=temperatures[j]){\n                    st.pop();\n                }\n            if(st.size()==0){\n                arr[i++]=0;\n            } else{\n                arr[i++]=st.peek()[1]-j;\n            }\n            }\n        st.push(new int[]{temperatures[j],j});\n        j--;\n        }\n        int[] ans = new int[temperatures.length]; int k=0;\n        for(i=arr.length-1 + 1; i>=0; i--){\n            ans[k++]=arr[i];\n        }\n        return ans;\n    }\n}",
-        "bug_explanation": [
-            "a mixture of variable value error, indexing error"
-        ],
-        "reverse_label_details": {
-            "added": [],
-            "removed": [],
-            "modified": [
-                3,
-                5,
-                25
-            ],
-            "deleted_marker": []
-        },
-        "reverse_labels": [
-            3,
-            5,
-            25
-        ],
-        "label_details": {
-            "added": [],
-            "modified": [
-                3,
-                5,
-                25
-            ],
-            "removed": [],
-            "deleted_marker": []
-        },
-        "labels": [
-            3,
-            5,
-            25
         ],
         "compilable": true,
         "compile_message": "Compilation successful."
@@ -34109,59 +33797,6 @@
         "labels": [
             3,
             24
-        ],
-        "compilable": true,
-        "compile_message": "Compilation successful."
-    },
-    {
-        "instance_id": 2779,
-        "slug_id": 293,
-        "solution_id": 1,
-        "buggy_code_id": 37,
-        "slug": "daily-temperatures",
-        "language": "java",
-        "category": [
-            "logic error"
-        ],
-        "subtype": [
-            "variable error"
-        ],
-        "question": "Given an array of integers temperatures represents the daily temperatures, return an array answer such that answer[i] is the number of days you have to wait after the ith day to get a warmer temperature. If there is no future day for which this is possible, keep answer[i] == 0 instead.",
-        "examples": [
-            "Input: temperatures = [73,74,75,71,69,72,76,73]\nOutput: [1,1,4,2,1,1,0,0]",
-            "Input: temperatures = [30,40,50,60]\nOutput: [1,1,1,0]",
-            "Input: temperatures = [30,60,90]\nOutput: [1,1,0]"
-        ],
-        "constraints": "1 <=\u00a0temperatures.length <= 105\n30 <=\u00a0temperatures[i] <= 100",
-        "release_time": 1667472111,
-        "level": "medium",
-        "correct_code": "class Solution {\n    public int[] dailyTemperatures(int[] temperatures) {\n        int[] arr = new int[temperatures.length];\n        ArrayDeque<int[]> st = new ArrayDeque<>();\n        int i=0, j=temperatures.length-1 ;\n        while( j >= 0){\n            if(st.size()==0){\n                arr[i++] = 0;\n            } else  if (st.size()>0 && st.peek()[0]>temperatures[j]) {\n                arr[i++]=1;\n            } else if (st.size()>0 && st.peek()[0]<=temperatures[j])\n            {  while(st.size()>0 && st.peek()[0]<=temperatures[j]){\n                    st.pop();\n                }\n            if(st.size()==0){\n                arr[i++]=0;\n            } else{\n                arr[i++]=st.peek()[1]-j;\n            }\n            }\n        st.push(new int[]{temperatures[j],j});\n        j--;\n        }\n        int[] ans = new int[temperatures.length]; int k=0;\n        for(i=arr.length-1; i>=0; i--){\n            ans[k++]=arr[i];\n        }\n        return ans;\n    }\n}",
-        "solution_explanation": "```\\nclass Solution {\\n    public int[] dailyTemperatures(int[] temperatures) {\\n        \\n        int[] arr = new int[temperatures.length]; \\n        \\n        ArrayDeque<int[]> st = new ArrayDeque<>(); \\n        \\n        int i=0, j=temperatures.length-1 ; \\n        \\n        while( j >= 0){\\n            \\n            if(st.size()==0){\\n                arr[i++] = 0;\\n            }\\n            else  if (st.size()>0 && st.peek()[0]>temperatures[j])\\n            {\\n                arr[i++]=1;\\n            } \\n            else if (st.size()>0 && st.peek()[0]<=temperatures[j])\\n            \\n            {  while(st.size()>0 && st.peek()[0]<=temperatures[j]){\\n                    st.pop();\\n                    \\n                }\\n            if(st.size()==0){\\n                arr[i++]=0;\\n            }\\n            else{\\n                arr[i++]=st.peek()[1]-j;\\n            }\\n            } \\n        st.push(new int[]{temperatures[j],j}); \\n        j--;\\n        }\\n        \\n      \\n        int[] ans = new int[temperatures.length]; int k=0;\\n        for(i=arr.length-1; i>=0; i--){\\n            ans[k++]=arr[i];\\n        }\\n        return ans;\\n    }\\n}",
-        "buggy_code": "class Solution {\n    public int[] dailyTemperatures(int[] temperatures) {\n        int[] arr = new int[temperatures.length];\n        ArrayDeque<int[]> st = new ArrayDeque<>();\n        int i=0, j=temperatures.length ;\n        while( j >= 0){\n            if(st.size()==0){\n                arr[i++] = 0;\n            } else  if (st.size()>0 && st.peek()[0]>temperatures[j]) {\n                arr[i++]=1;\n            } else if (st.size()>0 && st.peek()[0]<=temperatures[j])\n            {  while(st.size()>0 && st.peek()[0]<=temperatures[j]){\n                    st.pop();\n                }\n            if(st.size()==0){\n                arr[i++]=0;\n            } else{\n                arr[i++]=st.peek()[1]-j;\n            }\n            }\n        st.push(new int[]{temperatures[j],j});\n        j--;\n        }\n        int[] ans = new int[temperatures.length]; int k=0;\n        for(i=arr.length-1; i>=0; i--){\n            ans[k++]=arr[i];\n        }\n        return ans;\n    }\n}",
-        "bug_explanation": [
-            "The initial value for variable 'j' is out of array bounds, causing ArrayIndexOutOfBoundsException."
-        ],
-        "reverse_label_details": {
-            "added": [],
-            "removed": [],
-            "modified": [
-                5
-            ],
-            "deleted_marker": []
-        },
-        "reverse_labels": [
-            5
-        ],
-        "label_details": {
-            "added": [],
-            "modified": [
-                5
-            ],
-            "removed": [],
-            "deleted_marker": []
-        },
-        "labels": [
-            5
         ],
         "compilable": true,
         "compile_message": "Compilation successful."
@@ -47375,61 +47010,11 @@
         "slug": "minimum-bit-flips-to-convert-number",
         "language": "python3",
         "category": [
-            "logic error"
-        ],
-        "subtype": [
-            "condition error"
-        ],
-        "question": "A bit flip of a number x is choosing a bit in the binary representation of x and flipping it from either 0 to 1 or 1 to 0.\n\nFor example, for x = 7, the binary representation is 111 and we may choose any bit (including any leading zeros not shown) and flip it. We can flip the first bit from the right to get 110, flip the second bit from the right to get 101, flip the fifth bit from the right (a leading zero) to get 10111, etc.\n\nGiven two integers start and goal, return the minimum number of bit flips to convert start to goal.",
-        "examples": [
-            "Input: start = 10, goal = 7\nOutput: 3\nExplanation: The binary representation of 10 and 7 are 1010 and 0111 respectively. We can convert 10 to 7 in 3 steps:\n- Flip the first bit from the right: 1010 -> 1011.\n- Flip the third bit from the right: 1011 -> 1111.\n- Flip the fourth bit from the right: 1111 -> 0111.\nIt can be shown we cannot convert 10 to 7 in less than 3 steps. Hence, we return 3.",
-            "Input: start = 3, goal = 4\nOutput: 3\nExplanation: The binary representation of 3 and 4 are 011 and 100 respectively. We can convert 3 to 4 in 3 steps:\n- Flip the first bit from the right: 011 -> 010.\n- Flip the second bit from the right: 010 -> 000.\n- Flip the third bit from the right: 000 -> 100.\nIt can be shown we cannot convert 3 to 4 in less than 3 steps. Hence, we return 3."
-        ],
-        "constraints": "0 <= start, goal <= 109",
-        "release_time": 1677410468,
-        "level": "easy",
-        "correct_code": "class Solution:\n    def minBitFlips(self, start: int, goal: int) -> int:\n        s=bin(start)[2:].zfill(50)\n        g=bin(goal)[2:].zfill(50)\n        count=0\n        for i in range(50):\n            if s[i]!=g[i]:\n                count+=1\n        return count",
-        "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\n\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\n\\n# Complexity\\n- Time complexity:\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- Space complexity:\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\nclass Solution:\\n    def minBitFlips(self, start: int, goal: int) -> int:\\n        s=bin(start)[2:].zfill(50)\\n        g=bin(goal)[2:].zfill(50)\\n        count=0\\n        for i in range(50):\\n            if s[i]!=g[i]:\\n                count+=1\\n        return count\\n```",
-        "buggy_code": "class Solution:\n    def minBitFlips(self, start: int, goal: int) -> int:\n        s=bin(start)[2:].zfill(50)\n        g=bin(goal)[2:].zfill(50)\n        count=0\n        for i in range(51):\n            if s[i]!=g[i]:\n                count+=1\n        return count",
-        "bug_explanation": [
-            "The loop is iterating 51 times instead of 50, which will cause an index error."
-        ],
-        "reverse_label_details": {
-            "added": [],
-            "removed": [],
-            "modified": [
-                6
-            ],
-            "deleted_marker": []
-        },
-        "reverse_labels": [
-            6
-        ],
-        "label_details": {
-            "added": [],
-            "modified": [
-                6
-            ],
-            "removed": [],
-            "deleted_marker": []
-        },
-        "labels": [
-            6
-        ],
-        "compilable": true,
-        "compile_message": "Basic syntax check successful."
-    },
-    {
-        "instance_id": 4245,
-        "slug_id": 442,
-        "solution_id": 1,
-        "buggy_code_id": 5,
-        "slug": "minimum-bit-flips-to-convert-number",
-        "language": "python3",
-        "category": [
+            "logic error",
             "reference error"
         ],
         "subtype": [
+            "condition error",
             "faulty indexing"
         ],
         "question": "A bit flip of a number x is choosing a bit in the binary representation of x and flipping it from either 0 to 1 or 1 to 0.\n\nFor example, for x = 7, the binary representation is 111 and we may choose any bit (including any leading zeros not shown) and flip it. We can flip the first bit from the right to get 110, flip the second bit from the right to get 101, flip the fifth bit from the right (a leading zero) to get 10111, etc.\n\nGiven two integers start and goal, return the minimum number of bit flips to convert start to goal.",
@@ -47444,6 +47029,7 @@
         "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\n\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\n\\n# Complexity\\n- Time complexity:\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- Space complexity:\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\nclass Solution:\\n    def minBitFlips(self, start: int, goal: int) -> int:\\n        s=bin(start)[2:].zfill(50)\\n        g=bin(goal)[2:].zfill(50)\\n        count=0\\n        for i in range(50):\\n            if s[i]!=g[i]:\\n                count+=1\\n        return count\\n```",
         "buggy_code": "class Solution:\n    def minBitFlips(self, start: int, goal: int) -> int:\n        s=bin(start)[2:].zfill(50)\n        g=bin(goal)[2:].zfill(50)\n        count=0\n        for i in range(51):\n            if s[i]!=g[i]:\n                count+=1\n        return count",
         "bug_explanation": [
+            "The loop is iterating 51 times instead of 50, which will cause an index error.",
             "The range in the for loop goes past the last index of s and g."
         ],
         "reverse_label_details": {

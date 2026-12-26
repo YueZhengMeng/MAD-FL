@@ -1,0 +1,2293 @@
+[
+    {
+        "instance_id": 617,
+        "slug_id": 8,
+        "solution_id": 1,
+        "buggy_code_id": 6,
+        "slug": "reverse-odd-levels-of-binary-tree",
+        "language": "cpp",
+        "category": [
+            "multiple error"
+        ],
+        "subtype": [
+            "triple"
+        ],
+        "question": "Given the root of a perfect binary tree, reverse the node values at each odd level of the tree.\n\nFor example, suppose the node values at level 3 are [2,1,3,4,7,11,29,18], then it should become [18,29,11,7,4,3,1,2].\n\nReturn the root of the reversed tree.\nA binary tree is perfect if all parent nodes have two children and all leaves are on the same level.\nThe level of a node is the number of edges along the path between it and the root node.",
+        "examples": [
+            "Input: root = [2,3,5,8,13,21,34]\nOutput: [2,5,3,8,13,21,34]\nExplanation: \nThe tree has only one odd level.\nThe nodes at level 1 are 3, 5 respectively, which are reversed and become 5, 3.",
+            "Input: root = [7,13,11]\nOutput: [7,11,13]\nExplanation: \nThe nodes at level 1 are 13, 11, which are reversed and become 11, 13.",
+            "Input: root = [0,1,2,0,0,0,0,1,1,1,1,2,2,2,2]\nOutput: [0,2,1,0,0,0,0,2,2,2,2,1,1,1,1]\nExplanation: \nThe odd levels have non-zero values.\nThe nodes at level 1 were 1, 2, and are 2, 1 after the reversal.\nThe nodes at level 3 were 1, 1, 1, 1, 2, 2, 2, 2, and are 2, 2, 2, 2, 1, 1, 1, 1 after the reversal."
+        ],
+        "constraints": "The number of nodes in the tree is in the range [1, 214].\n0 <= Node.val <= 105\nroot is a perfect binary tree.",
+        "release_time": 1665040875,
+        "level": "medium",
+        "correct_code": "class Solution {\npublic:\n    TreeNode* reverseOddLevels(TreeNode* root) {\n        queue<TreeNode*> q;\n        q.push(root);\n        int x = 1,n,i,z;\n        vector<TreeNode*> tmp;\n        TreeNode* node;\n        while(!q.empty()){\n            tmp.clear();\n            n = q.size();\n            while(n--){\n                node = q.front();q.pop();\n                if(x==0){\n                    tmp.push_back(node);\n                }\n                if(node->left)\n                    q.push(node->left);\n                if(node->right){\n                    q.push(node->right);\n                }\n            }\n            n = tmp.size();\n            for(i = 0; i < n/2; i++){\n                z = tmp[i]->val;\n                tmp[i]->val = tmp[n-1-i]->val;\n                tmp[n-1-i]->val = z;\n            }\n            x ^= 1;\n            n = 0;\n        }\n        return root;\n    }\n};",
+        "solution_explanation": "```\\nclass Solution {\\npublic:\\n    TreeNode* reverseOddLevels(TreeNode* root) {\\n        queue<TreeNode*> q;\\n        q.push(root);\\n        int x = 1,n,i,z;\\n        vector<TreeNode*> tmp;\\n        TreeNode* node;\\n        while(!q.empty()){\\n            tmp.clear();\\n            n = q.size();\\n            // cout<<n<<\" \";\\n            while(n--){\\n                node = q.front();q.pop();\\n                // cout<<node->val<<\" \";\\n                if(x==0){\\n                    tmp.push_back(node);\\n                }\\n                if(node->left)\\n                    q.push(node->left);\\n                if(node->right){\\n                    q.push(node->right);\\n                }\\n            }\\n            n = tmp.size();\\n            for(i = 0; i < n/2; i++){\\n                z = tmp[i]->val;\\n                tmp[i]->val = tmp[n-1-i]->val;\\n                tmp[n-1-i]->val = z;\\n            }\\n            x ^= 1;\\n            n = 0;\\n        }\\n        return root;\\n    }\\n};\\n```",
+        "buggy_code": "class Solution {\npublic:\n    TreeNode* reverseOddLevels(TreeNode* root) {\n        queue<TreeNode*> q;\n        q.push(root);\n        int x = 1,n,i,z;\n        vector<TreeNode*> tmp;\n        TreeNode* node;\n        TreeNode* undefinedNode;\n        while(!q.empty()){\n            tmp.clear();\n            n = q.size();\n            while(n--){\n                node = q.front();q.pop();\n                if(x==0){\n                    tmp.push_back(undefinedNode);\n                }\n                if(node->left)\n                    q.push(node->left);\n                if(node->right){\n                    q.push(node->right);\n                }\n            }\n            n = tmp.size();\n            for(i = 0; i <= n/2; i++){\n                z = tmp[i]->val;\n                tmp[i]->val = tmp[n-1-i]->val;\n                tmp[n-1-i]->val = z;\n            }\n            x ^= 1;\n            n = 0;\n        }\n        return root;\n    }\n};",
+        "bug_explanation": [
+            "a mixture of indexing error, wrong comment mark, undefined objects"
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [
+                9
+            ],
+            "modified": [
+                15,
+                24
+            ],
+            "deleted_marker": [
+                9
+            ]
+        },
+        "reverse_labels": [
+            9,
+            15,
+            24
+        ],
+        "label_details": {
+            "added": [
+                9
+            ],
+            "modified": [
+                16,
+                25
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            9,
+            16,
+            25
+        ]
+    },
+    {
+        "instance_id": 3360,
+        "slug_id": 26,
+        "solution_id": 2,
+        "buggy_code_id": 9,
+        "slug": "length-of-the-longest-valid-substring",
+        "language": "python3",
+        "category": [
+            "multiple error"
+        ],
+        "subtype": [
+            "triple"
+        ],
+        "question": "You are given a string word and an array of strings forbidden.\nA string is called valid if none of its substrings are present in forbidden.\nReturn the length of the longest valid substring of the string word.\nA substring is a contiguous sequence of characters in a string, possibly empty.",
+        "examples": [
+            "Input: word = \"cbaaaabc\", forbidden = [\"aaa\",\"cb\"]\nOutput: 4\nExplanation: There are 11 valid substrings in word: \"c\", \"b\", \"a\", \"ba\", \"aa\", \"bc\", \"baa\", \"aab\", \"ab\", \"abc\"and \"aabc\". The length of the longest valid substring is 4. \nIt can be shown that all other substrings contain either \"aaa\" or \"cb\" as a substring.",
+            "Input: word = \"leetcode\", forbidden = [\"de\",\"le\",\"e\"]\nOutput: 4\nExplanation: There are 11 valid substrings in word: \"l\", \"t\", \"c\", \"o\", \"d\", \"tc\", \"co\", \"od\", \"tco\", \"cod\", and \"tcod\". The length of the longest valid substring is 4.\nIt can be shown that all other substrings contain either \"de\", \"le\", or \"e\" as a substring."
+        ],
+        "constraints": "1 <= word.length <= 105\nword consists only of lowercase English letters.\n1 <= forbidden.length <= 105\n1 <= forbidden[i].length <= 10\nforbidden[i] consists only of lowercase English letters.",
+        "release_time": 1689480141,
+        "level": "hard",
+        "correct_code": "class Solution:\n    def longestValidSubstring(self, word: str, forbidden: List[str]) -> int:\n        trie = {}\n        for f in forbidden:\n            t = trie\n            for c in f:\n                if c not in t:\n                    t[c] = {}\n                t = t[c]\n            t[\"end\"] = True\n        def isForbidden(s):\n            t = trie\n            counter = 0\n            for c in s:\n                if c not in t:\n                    return False\n                t = t[c]\n                counter += 1\n                if \"end\" in t:\n                    return counter\n            return False\n        res = 0\n        j = len(word)\n        for i in range(len(word) - 1, -1, -1):\n            truc = isForbidden(word[i:j])\n            if truc:\n                j = i + truc - 1\n            res = max(res, j - i)\n        return res",
+        "solution_explanation": "Put all the forbidden strings into a trie, so that for each string `s`, we can check every substring starts from the beginning (i.e. `s[:1]`,  `s[:2]` ...  `s[:len(s)]`) in one travesal.\\n\\nUse a sliding window to iterate from back to front, each time, we only need to check whether the substrings starting from the new character is forbidden. If the substring is forbidden, then we truncate the string and continue to search.\\n\\nUsing a trie can make the foibidden check fails faster and can deal with longer foibidden strings.\\n\\n# Code\\n```\\nclass Solution:\\n    def longestValidSubstring(self, word: str, forbidden: List[str]) -> int:\\n        trie = {}\\n        for f in forbidden:\\n            t = trie\\n            for c in f:\\n                if c not in t:\\n                    t[c] = {}\\n                t = t[c]\\n            t[\"end\"] = True\\n        \\n        def isForbidden(s):\\n            t = trie\\n            counter = 0\\n            for c in s:\\n                if c not in t:\\n                    return False\\n                t = t[c]\\n                counter += 1\\n                if \"end\" in t:\\n                    return counter\\n            return False\\n        \\n        res = 0\\n        j = len(word)\\n        for i in range(len(word) - 1, -1, -1):\\n            truc = isForbidden(word[i:j])\\n            if truc:\\n                j = i + truc - 1\\n            res = max(res, j - i)\\n        return res\\n```",
+        "buggy_code": "class Solution:\n    def longestValidSubstring(self, word: str, forbidden: List[str]) -> int:\n        trie = {}\n        for f in forbidden:\n            t = trie\n            for c in f:\n                if c not in t:\n                    t[c] = {}\n                t = t[c]\n            t[\"end\"] = True\n        def isForbidden(s):\n            t = trie\n            counter = 0\n            for c in s:\n                if c not in t:\n                    return False\n                t = t[c]\n                counter += 1\n                if \"end\" in t:\n                    return counter\n            return False\n        res = 0\n        j = len(word) + 1\n        for i in range(len(word) - 1, -1, -1):\n            truc = isForbidden(word[i:j])\n            if truc:\n                j = i - truc - 1\n                undefinedFunction(word)\n            res = max(res, j - i)\n        return res",
+        "bug_explanation": [
+            "a mixture of undefined methods, operation error, indexing error"
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                23,
+                27
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            23,
+            27
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                23,
+                27,
+                28
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            23,
+            27,
+            28
+        ]
+    },
+    {
+        "instance_id": 3790,
+        "slug_id": 44,
+        "solution_id": 2,
+        "buggy_code_id": 7,
+        "slug": "lexicographically-smallest-string-after-substring-operation",
+        "language": "python3",
+        "category": [
+            "multiple error"
+        ],
+        "subtype": [
+            "double"
+        ],
+        "question": "You are given a string s consisting of only lowercase English letters. In one operation, you can do the following:\n\nSelect any non-empty substring of s, possibly the entire string, then replace each one of its characters with the previous character of the English alphabet. For example, 'b' is converted to 'a', and 'a' is converted to 'z'.\n\nReturn the lexicographically smallest string you can obtain after performing the above operation exactly once.\nA substring is a contiguous sequence of characters in a string.\nA string x is lexicographically smaller than a string y of the same length if x[i] comes before y[i] in alphabetic order for the first position i such that x[i] != y[i].",
+        "examples": [
+            "Input: s = \"cbabc\"\nOutput: \"baabc\"\nExplanation: We apply the operation on the substring starting at index 0, and ending at index 1 inclusive. \nIt can be proven that the resulting string is the lexicographically smallest.",
+            "Input: s = \"acbbc\"\nOutput: \"abaab\"\nExplanation: We apply the operation on the substring starting at index 1, and ending at index 4 inclusive. \nIt can be proven that the resulting string is the lexicographically smallest.",
+            "Input: s = \"leetcode\"\nOutput: \"kddsbncd\"\nExplanation: We apply the operation on the entire string. \nIt can be proven that the resulting string is the lexicographically smallest."
+        ],
+        "constraints": "1 <= s.length <= 3 * 105\ns consists of lowercase English letters",
+        "release_time": 1687376944,
+        "level": "medium",
+        "correct_code": "class Solution:\n    def smallestString(self, s: str) -> str:\n        if len(check:=set(s))==1 and check != {'a'}:\n            return chr(ord(s[0])-1)*(len(s))\n        contiguous,change,ct1,ct2 = True,False,0,0\n        for i in s:\n            if i == 'a':ct1+=1\n            else:break\n        ans='' + 'a' * ct1\n        s = s[ct1:]\n        for cha in s:\n            ct2+=1\n            if cha != 'a':\n                ans+=chr(ord(cha)-1)\n                change=True\n                continue\n            else:\n                ans+=cha\n                if change:\n                    contiguous = False\n            if not contiguous:\n                break\n        return ans+s[ct2:] if change else ans[:-1]+'z'",
+        "solution_explanation": "![image.png](https://assets.leetcode.com/users/images/87e1aa4c-6441-4d67-b2fb-846fc3897b29_1687376176.900977.png)\\n\\n\\n\\n# Complexity\\n- Time complexity:O(n)\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- Space complexity:O(n)\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\nclass Solution:\\n    def smallestString(self, s: str) -> str:\\n        \\n        if len(check:=set(s))==1 and check != {\\'a\\'}: \\n            return chr(ord(s[0])-1)*(len(s))              # zzzz > yyyy , aaaa -X-> zzzz\\n        contiguous,change,ct1,ct2 = True,False,0,0\\n\\n        for i in s:                                       # deal with begin string = \\'aaaa....\\', speed up the traversal speed.\\n            if i == \\'a\\':ct1+=1                                                  \\n            else:break\\n        ans=\\'\\' + \\'a\\' * ct1\\n        s = s[ct1:]\\n     \\n        for cha in s:\\n            ct2+=1\\n            if cha != \\'a\\':\\n                ans+=chr(ord(cha)-1)\\n                change=True                               # record operation at least once.\\n                continue\\n            else:\\n                ans+=cha                                  # because \\'a\\' can\\'t converted to \\'z\\'\\n                if change:                                # once the change has been made, you can stop when you encounter \\'a\\'\\n                    contiguous = False\\n            if not contiguous:                            # then break , add the remaining string to the end of the ans.\\n                break\\n        return ans+s[ct2:] if change else ans[:-1]+\\'z\\'    # check if it consists entirely of the letter \"a.\"  \\'aaaa\\' > \\'aaaz\\'\\n```\\n\\nMy English may not be very good, but I hope I can still assist you. :>\\n\\n\\n\\n\\n",
+        "buggy_code": "class Solution:\n    def smallestString(self, s: str) -> str:\n        if len(check:=set(s))==1 and check != {'a'}:\n            return chr(ord(s[0])-1)*(len(s))\n        contiguous,change,ct1,ct2 = True,False,0,0\n        for i in s:\n            if i == 'a':ct1+=1\n            else:break\n        ans='' + 'a' * ct1\n        s = s[ct1:]\n        for cha in s:\n            ct2+=1\n            if cha != 'a':\n                ans+=chr(ord(cha)-2)\n                change=True\n                continue\n            else:\n                ans+=cha\n                if change:\n                    contiguous = False\n            if not contiguous:\n                break\n        return ans+s[ct2:] if change else UndefinedFunc(ans[:-1]+'z')",
+        "bug_explanation": [
+            "a mixture of undefined methods, operation error"
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                14,
+                23
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            14,
+            23
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                14,
+                23
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            14,
+            23
+        ]
+    },
+    {
+        "instance_id": 524,
+        "slug_id": 52,
+        "solution_id": 1,
+        "buggy_code_id": 3,
+        "slug": "buddy-strings",
+        "language": "cpp",
+        "category": [
+            "multiple error"
+        ],
+        "subtype": [
+            "triple"
+        ],
+        "question": "Given two strings s and goal, return true if you can swap two letters in s so the result is equal to goal, otherwise, return false.\nSwapping letters is defined as taking two indices i and j (0-indexed) such that i != j and swapping the characters at s[i] and s[j].\n\nFor example, swapping at indices 0 and 2 in \"abcd\" results in \"cbad\".",
+        "examples": [
+            "Input: s = \"ab\", goal = \"ba\"\nOutput: true\nExplanation: You can swap s[0] = 'a' and s[1] = 'b' to get \"ba\", which is equal to goal.",
+            "Input: s = \"ab\", goal = \"ab\"\nOutput: false\nExplanation: The only letters you can swap are s[0] = 'a' and s[1] = 'b', which results in \"ba\" != goal.",
+            "Input: s = \"aa\", goal = \"aa\"\nOutput: true\nExplanation: You can swap s[0] = 'a' and s[1] = 'a' to get \"aa\", which is equal to goal."
+        ],
+        "constraints": "1 <= s.length, goal.length <= 2 * 104\ns and goal consist of lowercase letters.",
+        "release_time": 1688356386,
+        "level": "easy",
+        "correct_code": "class Solution {\npublic:\n    bool buddyStrings(string s, string p) {\n        int n=s.length(), m=p.length();\n        if(n!=m) return false;\n        vector<int> freq(26,0);\n        int first=-1, second=-1;\n        for(int i=0;i<n;i++){\n            if(s[i] != p[i]){\n                if(first==-1){\n                    first=i;\n                }else if(second==-1){\n                    second=i;\n                }else{\n                    return false;\n                }\n            }\n            freq[s[i]-'a']++;\n        }\n        if(first == -1 && second == -1){\n            for(int i=0;i<26;i++) if(freq[i] > 1) return true;\n            return false;\n        }else if(second == -1){\n            return false;\n        }\n        return (s[first]==p[second] && s[second]==p[first]);\n    }\n};",
+        "solution_explanation": "**Connect with me on LinkedIn**: https://www.linkedin.com/in/abhay5349singh/\\n\\n```\\nclass Solution {\\npublic:\\n    bool buddyStrings(string s, string p) {\\n        int n=s.length(), m=p.length();\\n        if(n!=m) return false;\\n        \\n        vector<int> freq(26,0);\\n        \\n        int first=-1, second=-1;\\n        for(int i=0;i<n;i++){\\n            if(s[i] != p[i]){\\n                if(first==-1){\\n                    first=i;\\n                }else if(second==-1){\\n                    second=i;\\n                }else{\\n                    return false; // more than 2 mismatching characters\\n                }\\n            }\\n            freq[s[i]-\\'a\\']++;\\n        }\\n        \\n\\t\\t// similar strings\\n        if(first == -1 && second == -1){\\n            for(int i=0;i<26;i++) if(freq[i] > 1) return true; // can swap similar characters\\n            return false; // all characters occur only once\\n        }else if(second == -1){\\n            return false; // exactly 1 mismatch\\n        }\\n        \\n        return (s[first]==p[second] && s[second]==p[first]); // check similarity on 2 mismatched indexes\\n    }\\n};\\n```",
+        "buggy_code": "class Solution {\npublic:\n    bool buddyStrings(string s, string p) {\n        int n=s.length(), m=p.length();\n        if(n!=m) return false;\n        vector<int> freq(26,0);\n        int first=-1, second=-1;\n        char *undefinedObject;\n        for(int i=0;i<n;i++){\n            if(s[i] != p[i]){\n                if(first==-1){\n                    first=i;\n                }else if(second==-1){\n                    second=i;\n                }else{\n                    return false;\n                }\n            }\n            freq[undefinedObject[i]-'z']++;\n        }\n        if(first == -1 && second == -1){\n            for(int i=0;i<26;i++) if(freq[i] > 1) return true;\n            return \"false\";\n        }else if(second == -1){\n            return false;\n        }\n        return (s[first]==p[second] && s[second]==p[first]);\n    }\n};",
+        "bug_explanation": [
+            "a mixture of operation error, unclosed string, undefined objects"
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [
+                8
+            ],
+            "modified": [
+                18,
+                22
+            ],
+            "deleted_marker": [
+                8
+            ]
+        },
+        "reverse_labels": [
+            8,
+            18,
+            22
+        ],
+        "label_details": {
+            "added": [
+                8
+            ],
+            "modified": [
+                19,
+                23
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            8,
+            19,
+            23
+        ]
+    },
+    {
+        "instance_id": 584,
+        "slug_id": 52,
+        "solution_id": 1,
+        "buggy_code_id": 6,
+        "slug": "buddy-strings",
+        "language": "cpp",
+        "category": [
+            "multiple error"
+        ],
+        "subtype": [
+            "triple"
+        ],
+        "question": "Given two strings s and goal, return true if you can swap two letters in s so the result is equal to goal, otherwise, return false.\nSwapping letters is defined as taking two indices i and j (0-indexed) such that i != j and swapping the characters at s[i] and s[j].\n\nFor example, swapping at indices 0 and 2 in \"abcd\" results in \"cbad\".",
+        "examples": [
+            "Input: s = \"ab\", goal = \"ba\"\nOutput: true\nExplanation: You can swap s[0] = 'a' and s[1] = 'b' to get \"ba\", which is equal to goal.",
+            "Input: s = \"ab\", goal = \"ab\"\nOutput: false\nExplanation: The only letters you can swap are s[0] = 'a' and s[1] = 'b', which results in \"ba\" != goal.",
+            "Input: s = \"aa\", goal = \"aa\"\nOutput: true\nExplanation: You can swap s[0] = 'a' and s[1] = 'a' to get \"aa\", which is equal to goal."
+        ],
+        "constraints": "1 <= s.length, goal.length <= 2 * 104\ns and goal consist of lowercase letters.",
+        "release_time": 1688356386,
+        "level": "easy",
+        "correct_code": "class Solution {\npublic:\n    bool buddyStrings(string s, string p) {\n        int n=s.length(), m=p.length();\n        if(n!=m) return false;\n        vector<int> freq(26,0);\n        int first=-1, second=-1;\n        for(int i=0;i<n;i++){\n            if(s[i] != p[i]){\n                if(first==-1){\n                    first=i;\n                }else if(second==-1){\n                    second=i;\n                }else{\n                    return false;\n                }\n            }\n            freq[s[i]-'a']++;\n        }\n        if(first == -1 && second == -1){\n            for(int i=0;i<26;i++) if(freq[i] > 1) return true;\n            return false;\n        }else if(second == -1){\n            return false;\n        }\n        return (s[first]==p[second] && s[second]==p[first]);\n    }\n};",
+        "solution_explanation": "**Connect with me on LinkedIn**: https://www.linkedin.com/in/abhay5349singh/\\n\\n```\\nclass Solution {\\npublic:\\n    bool buddyStrings(string s, string p) {\\n        int n=s.length(), m=p.length();\\n        if(n!=m) return false;\\n        \\n        vector<int> freq(26,0);\\n        \\n        int first=-1, second=-1;\\n        for(int i=0;i<n;i++){\\n            if(s[i] != p[i]){\\n                if(first==-1){\\n                    first=i;\\n                }else if(second==-1){\\n                    second=i;\\n                }else{\\n                    return false; // more than 2 mismatching characters\\n                }\\n            }\\n            freq[s[i]-\\'a\\']++;\\n        }\\n        \\n\\t\\t// similar strings\\n        if(first == -1 && second == -1){\\n            for(int i=0;i<26;i++) if(freq[i] > 1) return true; // can swap similar characters\\n            return false; // all characters occur only once\\n        }else if(second == -1){\\n            return false; // exactly 1 mismatch\\n        }\\n        \\n        return (s[first]==p[second] && s[second]==p[first]); // check similarity on 2 mismatched indexes\\n    }\\n};\\n```",
+        "buggy_code": "class Solution {\npublic:\n    bool buddyStrings(string s, string p) {\n        int n=s.length(), m=p.length();\n        if(n!=m) return false;\n        vector<int> freq(26,0);\n        int first=-1, second=-1;\n        char *undefinedObject;\n        for(int i=0;i<n;i++){\n            if(s[i] = p[i]){\n                if(first==-1){\n                    first=i;\n                }else if(second==-1){\n                    second=i;\n                }else{\n                    return false;\n                }\n            }\n            freq[undefinedObject[i]-'z']++;\n        }\n        if(first == -1 && second == -1){\n            for(int i=0;i<26;i++) if(freq[i] > 1) return true;\n            return false;\n        }else if(second == -1){\n            return false;\n        }\n        return (s[first]==p[second] && s[second]==p[first]);\n    }\n};",
+        "bug_explanation": [
+            "a mixture of == and = confusion, operation error, undefined objects"
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [
+                8
+            ],
+            "modified": [
+                9,
+                18
+            ],
+            "deleted_marker": [
+                8
+            ]
+        },
+        "reverse_labels": [
+            8,
+            9,
+            18
+        ],
+        "label_details": {
+            "added": [
+                8
+            ],
+            "modified": [
+                10,
+                19
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            8,
+            10,
+            19
+        ]
+    },
+    {
+        "instance_id": 1381,
+        "slug_id": 52,
+        "solution_id": 1,
+        "buggy_code_id": 14,
+        "slug": "buddy-strings",
+        "language": "cpp",
+        "category": [
+            "reference error"
+        ],
+        "subtype": [
+            "undefined objects"
+        ],
+        "question": "Given two strings s and goal, return true if you can swap two letters in s so the result is equal to goal, otherwise, return false.\nSwapping letters is defined as taking two indices i and j (0-indexed) such that i != j and swapping the characters at s[i] and s[j].\n\nFor example, swapping at indices 0 and 2 in \"abcd\" results in \"cbad\".",
+        "examples": [
+            "Input: s = \"ab\", goal = \"ba\"\nOutput: true\nExplanation: You can swap s[0] = 'a' and s[1] = 'b' to get \"ba\", which is equal to goal.",
+            "Input: s = \"ab\", goal = \"ab\"\nOutput: false\nExplanation: The only letters you can swap are s[0] = 'a' and s[1] = 'b', which results in \"ba\" != goal.",
+            "Input: s = \"aa\", goal = \"aa\"\nOutput: true\nExplanation: You can swap s[0] = 'a' and s[1] = 'a' to get \"aa\", which is equal to goal."
+        ],
+        "constraints": "1 <= s.length, goal.length <= 2 * 104\ns and goal consist of lowercase letters.",
+        "release_time": 1688356386,
+        "level": "easy",
+        "correct_code": "class Solution {\npublic:\n    bool buddyStrings(string s, string p) {\n        int n=s.length(), m=p.length();\n        if(n!=m) return false;\n        vector<int> freq(26,0);\n        int first=-1, second=-1;\n        for(int i=0;i<n;i++){\n            if(s[i] != p[i]){\n                if(first==-1){\n                    first=i;\n                }else if(second==-1){\n                    second=i;\n                }else{\n                    return false;\n                }\n            }\n            freq[s[i]-'a']++;\n        }\n        if(first == -1 && second == -1){\n            for(int i=0;i<26;i++) if(freq[i] > 1) return true;\n            return false;\n        }else if(second == -1){\n            return false;\n        }\n        return (s[first]==p[second] && s[second]==p[first]);\n    }\n};",
+        "solution_explanation": "**Connect with me on LinkedIn**: https://www.linkedin.com/in/abhay5349singh/\\n\\n```\\nclass Solution {\\npublic:\\n    bool buddyStrings(string s, string p) {\\n        int n=s.length(), m=p.length();\\n        if(n!=m) return false;\\n        \\n        vector<int> freq(26,0);\\n        \\n        int first=-1, second=-1;\\n        for(int i=0;i<n;i++){\\n            if(s[i] != p[i]){\\n                if(first==-1){\\n                    first=i;\\n                }else if(second==-1){\\n                    second=i;\\n                }else{\\n                    return false; // more than 2 mismatching characters\\n                }\\n            }\\n            freq[s[i]-\\'a\\']++;\\n        }\\n        \\n\\t\\t// similar strings\\n        if(first == -1 && second == -1){\\n            for(int i=0;i<26;i++) if(freq[i] > 1) return true; // can swap similar characters\\n            return false; // all characters occur only once\\n        }else if(second == -1){\\n            return false; // exactly 1 mismatch\\n        }\\n        \\n        return (s[first]==p[second] && s[second]==p[first]); // check similarity on 2 mismatched indexes\\n    }\\n};\\n```",
+        "buggy_code": "class Solution {\npublic:\n    bool buddyStrings(string s, string p) {\n        int n=s.length(), m=p.length();\n        if(n!=m) return false;\n        vector<int> freq(26,0);\n        int first=-1, second=-1;\n        char *undefinedObject;\n        for(int i=0;i<n;i++){\n            if(s[i] != p[i]){\n                if(first==-1){\n                    first=i;\n                }else if(second==-1){\n                    second=i;\n                }else{\n                    return false;\n                }\n            }\n            freq[undefinedObject[i]-'a']++;\n        }\n        if(first == -1 && second == -1){\n            for(int i=0;i<26;i++) if(freq[i] > 1) return true;\n            return false;\n        }else if(second == -1){\n            return false;\n        }\n        return (s[first]==p[second] && s[second]==p[first]);\n    }\n};",
+        "bug_explanation": [
+            "Adding values to non-existent object \"undefinedObject\" causes the program to go haywire."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [
+                8
+            ],
+            "modified": [
+                18
+            ],
+            "deleted_marker": [
+                8
+            ]
+        },
+        "reverse_labels": [
+            8,
+            18
+        ],
+        "label_details": {
+            "added": [
+                8
+            ],
+            "modified": [
+                19
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            8,
+            19
+        ]
+    },
+    {
+        "instance_id": 3469,
+        "slug_id": 71,
+        "solution_id": 2,
+        "buggy_code_id": 2,
+        "slug": "smallest-string-starting-from-leaf",
+        "language": "python3",
+        "category": [
+            "reference error"
+        ],
+        "subtype": [
+            "undefined objects"
+        ],
+        "question": "You are given the root of a binary tree where each node has a value in the range [0, 25] representing the letters 'a' to 'z'.\nReturn the lexicographically smallest string that starts at a leaf of this tree and ends at the root.\nAs a reminder, any shorter prefix of a string is lexicographically smaller.\n\nFor example, \"ab\" is lexicographically smaller than \"aba\".\n\nA leaf of a node is a node that has no children.",
+        "examples": [
+            "Input: root = [0,1,2,3,4,3,4]\nOutput: \"dba\"",
+            "Input: root = [25,1,3,1,3,0,2]\nOutput: \"adz\"",
+            "Input: root = [2,2,1,null,1,0,null,0]\nOutput: \"abc\""
+        ],
+        "constraints": "The number of nodes in the tree is in the range [1, 8500].\n0 <= Node.val <= 25",
+        "release_time": 1672085022,
+        "level": "medium",
+        "correct_code": "class Solution:\n    def smallestFromLeaf(self, root: Optional[TreeNode]) -> str:\n        self.result=\"\\u017DZZZZZZZZZZZZZZZ\"\n        def isLeaf(node):\n            if(node):\n                return ((not node.left) and (not node.right))\n            return False\n        def traversar(path,node):\n            if (not node): return\n            path+=chr(ord('a')+node.val)\n            if(isLeaf(node) and path[::-1]<self.result):\n                self.result=path[::-1]\n                return\n            traversar(path,node.left)\n            traversar(path,node.right)\n        traversar(\"\",root)\n        return self.result",
+        "solution_explanation": "\\n# Approach\\n- We traverse the the tree and pass path to the node till now as parameter of recursive function\\n- When we encounter a leaf node - compare it with lowestPath\\n- if we encounter null we end recursive branch\\n- for normal node we add value to path and pass on/ call recursive function for it\\'s left and right child\\n\\n# Complexity\\n- Time complexity:\\n$$O(n)$$ - time to traverse each node\\n(assuming path to compare paths in negligible othervise)\\n\\n- Space complexity:\\n$$O(1)$$  - not saving anything other one string\\n\\n# Code\\n```\\n\\nclass Solution:\\n    def smallestFromLeaf(self, root: Optional[TreeNode]) -> str:\\n        self.result=\"\\u017DZZZZZZZZZZZZZZZ\"\\n\\n        #to check if a node is leaf node, return true if it is\\n        def isLeaf(node):\\n            if(node):\\n                return ((not node.left) and (not node.right))\\n            return False\\n        \\n        # recursive function to traverse\\n        def traversar(path,node):\\n            if (not node): return\\n            \\n            #convert value to char and append to current path\\n            path+=chr(ord(\\'a\\')+node.val)\\n\\n            #if it\\'s lexicographically smaller than current path,   \\n            # then replace result with current path.reverse\\n            if(isLeaf(node) and path[::-1]<self.result):\\n                self.result=path[::-1]\\n                return\\n            \\n            traversar(path,node.left)\\n            traversar(path,node.right)\\n\\n        traversar(\"\",root)\\n\\n        return self.result\\n            \\n\\n\\n\\n```",
+        "buggy_code": "class Solution:\n    def smallestFromLeaf(self, root: Optional[TreeNode]) -> str:\n        self.result=\"\\u017DZZZZZZZZZZZZZZZ\"\n        def isLeaf(node):\n            if(node):\n                return ((not node.left) and (not node.right))\n            return False\n        def traversar(path,node):\n            if (not node): return\n            path+=chr(ord('a')+undefinedObject.val)\n            if(isLeaf(node) and path[::-1]<self.result):\n                self.result=path[::-1]\n                return\n            traversar(path,node.left)\n            traversar(path,node.right)\n        traversar(\"\",root)\n        return self.result",
+        "bug_explanation": [
+            "\"undefinedObject\" is not defined anywhere in the code which leads to a NameError."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                10
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            10
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                10
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            10
+        ]
+    },
+    {
+        "instance_id": 1404,
+        "slug_id": 79,
+        "solution_id": 1,
+        "buggy_code_id": 4,
+        "slug": "minimum-operations-to-make-the-array-increasing",
+        "language": "cpp",
+        "category": [
+            "reference error"
+        ],
+        "subtype": [
+            "undefined objects"
+        ],
+        "question": "You are given an integer array nums (0-indexed). In one operation, you can choose an element of the array and increment it by 1.\n\nFor example, if nums = [1,2,3], you can choose to increment nums[1] to make nums = [1,3,3].\n\nReturn the minimum number of operations needed to make nums strictly increasing.\nAn array nums is strictly increasing if nums[i] < nums[i+1] for all 0 <= i < nums.length - 1. An array of length 1 is trivially strictly increasing.",
+        "examples": [
+            "Input: nums = [1,1,1]\r\nOutput: 3\r\nExplanation: You can do the following operations:\r\n1) Increment nums[2], so nums becomes [1,1,2].\r\n2) Increment nums[1], so nums becomes [1,2,2].\r\n3) Increment nums[2], so nums becomes [1,2,3].",
+            "Input: nums = [1,5,2,4,1]\r\nOutput: 14",
+            "Input: nums = [8]\r\nOutput: 0"
+        ],
+        "constraints": "1 <= nums.length <= 5000\n1 <= nums[i] <= 104",
+        "release_time": 1687530268,
+        "level": "easy",
+        "correct_code": "class Solution {\npublic:\n    int minOperations(vector<int>& nums) {\n       int count = 0;\n       for(int i=1; i<nums.size(); i++) if(nums[i] <= nums[i-1]) { count += nums[i-1]+1-nums[i]; nums[i] = nums[i-1]+1; }\n       return count;\n    }\n};",
+        "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\n\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\n\\n# Complexity\\n- Time complexity: O(N)\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- Space complexity:O(1)\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\nPlease upvote if you find it helpful \\n\\n# Code\\n```\\nclass Solution {\\npublic:\\n    int minOperations(vector<int>& nums) {\\n       int count = 0; \\n       for(int i=1; i<nums.size(); i++) if(nums[i] <= nums[i-1]) { count += nums[i-1]+1-nums[i]; nums[i] = nums[i-1]+1; }\\n\\n       return count; \\n    }\\n};\\n```",
+        "buggy_code": "class Solution {\npublic:\n    int minOperations(vector<int>& nums) {\n       int count = 0;\n       vector<int> undefinedNumbers;\n       for(int i=1; i<undefinedNumbers.size(); i++) if(undefinedNumbers[i] <= undefinedNumbers[i-1]) { count += undefinedNumbers[i-1]+1-undefinedNumbers[i]; undefinedNumbers[i] = undefinedNumbers[i-1]+1; }\n       return count;\n    }\n};",
+        "bug_explanation": [
+            "The undefinedNumbers vector is never defined with values, it's empty causing unexpected behavior."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                5
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            5
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                5,
+                6
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            5,
+            6
+        ]
+    },
+    {
+        "instance_id": 3506,
+        "slug_id": 89,
+        "solution_id": 2,
+        "buggy_code_id": 4,
+        "slug": "maximum-gap",
+        "language": "python3",
+        "category": [
+            "reference error"
+        ],
+        "subtype": [
+            "undefined objects"
+        ],
+        "question": "Given an integer array nums, return the maximum difference between two successive elements in its sorted form. If the array contains less than two elements, return 0.\nYou must write an algorithm that runs in linear time and uses linear extra space.",
+        "examples": [
+            "Input: nums = [3,6,9,1]\nOutput: 3\nExplanation: The sorted form of the array is [1,3,6,9], either (3,6) or (6,9) has the maximum difference 3.",
+            "Input: nums = [10]\nOutput: 0\nExplanation: The array contains less than 2 elements, therefore return 0."
+        ],
+        "constraints": "1 <= nums.length <= 105\n0 <= nums[i] <= 109",
+        "release_time": 1686286240,
+        "level": "medium",
+        "correct_code": "class Solution:\n    def maximumGap(self, nums: List[int]) -> int:\n        nums=sorted(nums)\n        min=float(\"-inf\")\n        if len(nums)<2:\n            return 0\n        for i in range(len(nums)-1):\n            x=abs(nums[i]-nums[i+1])\n            if min<x:\n                min=x\n        return min",
+        "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\n\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\n\\n# Complexity\\n- Time complexity:\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- Space complexity:\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\nclass Solution:\\n    def maximumGap(self, nums: List[int]) -> int:\\n        nums=sorted(nums)\\n        min=float(\"-inf\")\\n        if len(nums)<2:\\n            return 0\\n        for i in range(len(nums)-1):\\n            x=abs(nums[i]-nums[i+1])\\n            if min<x:\\n                min=x\\n        return min\\n```",
+        "buggy_code": "class Solution:\n    def maximumGap(self, nums: list) -> int:\n        nums=sorted(nums)\n        min=float(\"-inf\")\n        if len(nums)<2:\n            return 0\n        for i in range(len(nums)-1):\n            x=abs(nums[i]-undefined_variable)\n            if min<x:\n                min=x\n        return min",
+        "bug_explanation": [
+            "In this code, 'undefined_variable' hasn't been defined before being used, which would throw an error."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                2,
+                8
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            2,
+            8
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                2,
+                8
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            2,
+            8
+        ]
+    },
+    {
+        "instance_id": 1431,
+        "slug_id": 117,
+        "solution_id": 2,
+        "buggy_code_id": 2,
+        "slug": "divide-array-in-sets-of-k-consecutive-numbers",
+        "language": "cpp",
+        "category": [
+            "reference error"
+        ],
+        "subtype": [
+            "undefined objects"
+        ],
+        "question": "Given an array of integers nums and a positive integer k, check whether it is possible to divide this array into sets of k consecutive numbers.\nReturn true if it is possible. Otherwise, return false.",
+        "examples": [
+            "Input: nums = [1,2,3,3,4,4,5,6], k = 4\nOutput: true\nExplanation: Array can be divided into [1,2,3,4] and [3,4,5,6].",
+            "Input: nums = [3,2,1,2,3,4,3,4,5,9,10,11], k = 3\nOutput: true\nExplanation: Array can be divided into [1,2,3] , [2,3,4] , [3,4,5] and [9,10,11].",
+            "Input: nums = [1,2,3,4], k = 3\nOutput: false\nExplanation: Each array should be divided in subarrays of size 3."
+        ],
+        "constraints": "1 <= k <= nums.length <= 105\n1 <= nums[i] <= 109\n\n \nNote: This question is the same as 846: https://leetcode.com/problems/hand-of-straights/",
+        "release_time": 1678827516,
+        "level": "medium",
+        "correct_code": "class Solution {\npublic:\n    bool isPossibleDivide(vector<int>& nums, int k) {\n        unordered_map<int,int> mpp;\n        sort(nums.begin(), nums.end());\n        if(nums.size()%k!=0){\n            return false;\n        }\n        for(int i=0; i<nums.size(); i++){\n            mpp[nums[i]]++;\n        }\n        for(int i=0; i<nums.size(); i++){\n            if(mpp[nums[i]]<=0){\n                continue;\n            }\n            for(int j=nums[i] ; j<nums[i]+ k; j++){\n                if(mpp[j]<=0){\n                    return false;\n                }\n                    mpp[j]--;\n            }\n        }\n        return true;\n    }\n};",
+        "solution_explanation": "# Code\\n```\\nclass Solution {\\npublic:\\n    bool isPossibleDivide(vector<int>& nums, int k) {\\n        unordered_map<int,int> mpp;\\n        sort(nums.begin(), nums.end());\\n        if(nums.size()%k!=0){\\n            return false;\\n        }\\n\\n\\n        for(int i=0; i<nums.size(); i++){\\n            mpp[nums[i]]++;\\n        }\\n        for(int i=0; i<nums.size(); i++){\\n            if(mpp[nums[i]]<=0){\\n                continue;\\n            }\\n            for(int j=nums[i] ; j<nums[i]+ k; j++){\\n                if(mpp[j]<=0){\\n                    return false;\\n                }\\n                \\n                    mpp[j]--;\\n                \\n            }\\n        }\\n        return true;\\n    }\\n};\\n```",
+        "buggy_code": "class Solution {\npublic:\n    bool isPossibleDivide(vector<int>& nums, int k) {\n        unordered_map<int,int> mpp;\n        sort(nums.begin(), nums.end());\n        if(nums.size()%k!=0){\n            return false;\n        }\n        for(int i=0; i<nums.size(); i++){\n            mpp[nums[i]]++;\n        }\n        for(int i=0; i<nums.size(); i++){\n            if(mpp[nums[i]]<=0){\n                continue;\n            }\n            for(int j=nums[i] ; j<nums[i]+ k; j++){\n                if(mpp[j]<=0){\n                    return false;\n                }\n                mpp[j]--;\n            }\n        }\n        vector<int> undefinedObject;\n        int n = undefinedObject[0];\n        return true;\n    }\n};",
+        "bug_explanation": [
+            "The code tries to access an element of an undefined object which is not declared."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [
+                23,
+                24
+            ],
+            "modified": [
+                20
+            ],
+            "deleted_marker": [
+                23
+            ]
+        },
+        "reverse_labels": [
+            20,
+            23
+        ],
+        "label_details": {
+            "added": [
+                23,
+                24
+            ],
+            "modified": [
+                20
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            20,
+            23,
+            24
+        ]
+    },
+    {
+        "instance_id": 1420,
+        "slug_id": 138,
+        "solution_id": 1,
+        "buggy_code_id": 8,
+        "slug": "find-all-numbers-disappeared-in-an-array",
+        "language": "cpp",
+        "category": [
+            "reference error"
+        ],
+        "subtype": [
+            "undefined objects"
+        ],
+        "question": "Given an array nums of n integers where nums[i] is in the range [1, n], return an array of all the integers in the range [1, n] that do not appear in nums.",
+        "examples": [
+            "Input: nums = [4,3,2,7,8,2,3,1]\nOutput: [5,6]",
+            "Input: nums = [1,1]\nOutput: [2]"
+        ],
+        "constraints": "n == nums.length\n1 <= n <= 105\n1 <= nums[i] <= n",
+        "release_time": 1687767620,
+        "level": "easy",
+        "correct_code": "class Solution {\npublic:\n    vector<int> findDisappearedNumbers(vector<int>& nums) {\n        int n = nums.size();\n        int i = 0;\n        while (i<n) {\n            if (nums[i] != nums[nums[i]-1] && i != nums[i]-1)\n                swap(nums[i], nums[nums[i]-1]);\n            else i++;\n        }\n        vector<int> res;\n        for (int i=0; i<n; i++) {\n            if (nums[i] != i+1) res.push_back(i+1);\n        }\n        return res;\n    }\n};",
+        "solution_explanation": "**Swap Sort** can be used in various problems where we have to find the **missing or duplicates values** in array and the array must contain **values in range [1..n]**.\\n```\\nclass Solution {\\npublic:\\n    vector<int> findDisappearedNumbers(vector<int>& nums) {\\n        int n = nums.size();\\n        int i = 0;\\n        while (i<n) {\\n            if (nums[i] != nums[nums[i]-1] && i != nums[i]-1)\\n                swap(nums[i], nums[nums[i]-1]);\\n            else i++;\\n        }\\n        \\n        vector<int> res;\\n        for (int i=0; i<n; i++) {\\n            if (nums[i] != i+1) res.push_back(i+1);\\n        }\\n\\n        return res;\\n    }\\n};\\n```",
+        "buggy_code": "class Solution {\npublic:\n    vector<int> findDisappearedNumbers(vector<int>& nums) {\n        int n = nums.size();\n        int i = 0;\n        while (i<n) {\n            if (nums[i] != nums[nums[i]-1] && i != nums[i]-1)\n                swap(nums[i], nums[nums[i]-1]);\n            else i++;\n        }\n        vector<int> res;\n        for (int i=0; i<n; i++) {\n            if (nums[i] != i+1) res.push_back(i+1);\n        }\n        vector<int> undefinedVector;\n        res = undefinedVector;\n        return res;\n    }\n};",
+        "bug_explanation": [
+            "The returned vector is overridden by an undefined vector leading to incorrect results."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [
+                15,
+                16
+            ],
+            "modified": [],
+            "deleted_marker": [
+                15
+            ]
+        },
+        "reverse_labels": [
+            15
+        ],
+        "label_details": {
+            "added": [
+                15,
+                16
+            ],
+            "modified": [],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            15,
+            16
+        ]
+    },
+    {
+        "instance_id": 1393,
+        "slug_id": 154,
+        "solution_id": 1,
+        "buggy_code_id": 2,
+        "slug": "determine-color-of-a-chessboard-square",
+        "language": "cpp",
+        "category": [
+            "reference error"
+        ],
+        "subtype": [
+            "undefined objects"
+        ],
+        "question": "You are given coordinates, a string that represents the coordinates of a square of the chessboard. Below is a chessboard for your reference.\n\nReturn true if the square is white, and false if the square is black.\nThe coordinate will always represent a valid chessboard square. The coordinate will always have the letter first, and the number second.",
+        "examples": [
+            "Input: coordinates = \"a1\"\nOutput: false\nExplanation: From the chessboard above, the square with coordinates \"a1\" is black, so return false.",
+            "Input: coordinates = \"h3\"\nOutput: true\nExplanation: From the chessboard above, the square with coordinates \"h3\" is white, so return true.",
+            "Input: coordinates = \"c7\"\nOutput: false"
+        ],
+        "constraints": "coordinates.length == 2\n'a' <= coordinates[0] <= 'h'\n'1' <= coordinates[1] <= '8'",
+        "release_time": 1687862385,
+        "level": "easy",
+        "correct_code": "class Solution {\npublic:\n    bool squareIsWhite(string coordinates) {\n        if(coordinates[0]%2==0 && coordinates[1]%2!=0) return true;\n        else if(coordinates[0]%2!=0 && coordinates[1]%2==0) return true;\n        else return false;\n    }\n};",
+        "solution_explanation": "\\n# Code\\n```\\nclass Solution {\\npublic:\\n    bool squareIsWhite(string coordinates) {\\n        if(coordinates[0]%2==0 && coordinates[1]%2!=0) return true;\\n        else if(coordinates[0]%2!=0 && coordinates[1]%2==0) return true;\\n        else return false;\\n    }\\n};\\n```",
+        "buggy_code": "class Solution {\npublic:\n    bool squareIsWhite(string coordinates) {\n        string undefinedObject;\n        if(undefinedObject[0]%2==0 && coordinates[1]%2!=0) return true;\n        else if(coordinates[0]%2!=0 && coordinates[1]%2==0) return true;\n        else return false;\n    }\n};",
+        "bug_explanation": [
+            "Accessing an index of an undefined string object can cause unexpected behaviors or crashes."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                4
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            4
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                4,
+                5
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            4,
+            5
+        ]
+    },
+    {
+        "instance_id": 1436,
+        "slug_id": 203,
+        "solution_id": 1,
+        "buggy_code_id": 2,
+        "slug": "palindrome-linked-list",
+        "language": "cpp",
+        "category": [
+            "reference error"
+        ],
+        "subtype": [
+            "undefined objects"
+        ],
+        "question": "Given the head of a singly linked list, return true if it is a palindrome or false otherwise.",
+        "examples": [
+            "Input: head = [1,2,2,1]\nOutput: true",
+            "Input: head = [1,2]\nOutput: false"
+        ],
+        "constraints": "The number of nodes in the list is in the range [1, 105].\n0 <= Node.val <= 9",
+        "release_time": 1684173184,
+        "level": "easy",
+        "correct_code": "class Solution {\npublic:\n    bool flag;\n    ListNode*Head;\n    void checkpalindrome(ListNode* Revhead){\n        if(Revhead==NULL){\n            return;\n        }\n         checkpalindrome(Revhead->next);\n         if(Revhead!=NULL){\n             if(Revhead->val!=Head->val){\n                 flag=false;\n             }\n             Head=Head->next;\n         }\n    }\n    bool isPalindrome(ListNode* head) {\n        flag=true;\n        Head=head;\n        checkpalindrome(head);\n        return flag;\n    }\n};",
+        "solution_explanation": "\\n# Complexity\\n- Time complexity:\\no(n)\\n\\n- Space complexity:\\no(n)\\n\\n# Code\\n```\\n/**\\n * Definition for singly-linked list.\\n * struct ListNode {\\n *     int val;\\n *     ListNode *next;\\n *     ListNode() : val(0), next(nullptr) {}\\n *     ListNode(int x) : val(x), next(nullptr) {}\\n *     ListNode(int x, ListNode *next) : val(x), next(next) {}\\n * };\\n */\\nclass Solution {\\npublic:\\n    bool flag;\\n    ListNode*Head;\\n    void checkpalindrome(ListNode* Revhead){\\n        if(Revhead==NULL){\\n            return;\\n        }\\n         checkpalindrome(Revhead->next);\\n         if(Revhead!=NULL){\\n             if(Revhead->val!=Head->val){\\n                 flag=false;\\n             }\\n             Head=Head->next;\\n         }\\n    }\\n    bool isPalindrome(ListNode* head) {\\n        flag=true;\\n        Head=head;\\n        checkpalindrome(head);\\n        return flag;\\n    }\\n};\\n```",
+        "buggy_code": "class Solution {\npublic:\n    bool flag;\n    ListNode*Head;\n    ListNode* undefinedObject;\n    void checkpalindrome(ListNode* Revhead){\n        if(Revhead==NULL){\n            return;\n        }\n         checkpalindrome(Revhead->next);\n         if(Revhead!=NULL){\n             if(Revhead->val!=undefinedObject->val){\n                 flag=false;\n             }\n             Head=Head->next;\n         }\n    }\n    bool isPalindrome(ListNode* head) {\n        flag=true;\n        Head=head;\n        checkpalindrome(head);\n        return flag;\n    }\n};",
+        "bug_explanation": [
+            "The variable 'undefinedObject' is declared but not defined, which leads to undefined behavior."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [
+                5
+            ],
+            "modified": [
+                11
+            ],
+            "deleted_marker": [
+                5
+            ]
+        },
+        "reverse_labels": [
+            5,
+            11
+        ],
+        "label_details": {
+            "added": [
+                5
+            ],
+            "modified": [
+                12
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            5,
+            12
+        ]
+    },
+    {
+        "instance_id": 3163,
+        "slug_id": 218,
+        "solution_id": 2,
+        "buggy_code_id": 2,
+        "slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
+        "language": "python3",
+        "category": [
+            "multiple error"
+        ],
+        "subtype": [
+            "triple",
+            "double"
+        ],
+        "question": "Given two integer arrays preorder and inorder where preorder is the preorder traversal of a binary tree and inorder is the inorder traversal of the same tree, construct and return the binary tree.",
+        "examples": [
+            "Input: preorder = [3,9,20,15,7], inorder = [9,3,15,20,7]\nOutput: [3,9,20,null,null,15,7]",
+            "Input: preorder = [-1], inorder = [-1]\nOutput: [-1]"
+        ],
+        "constraints": "1 <= preorder.length <= 3000\ninorder.length == preorder.length\n-3000 <= preorder[i], inorder[i] <= 3000\npreorder and inorder consist of unique values.\nEach value of inorder also appears in preorder.\npreorder is guaranteed to be the preorder traversal of the tree.\ninorder is guaranteed to be the inorder traversal of the tree.",
+        "release_time": 1692254547,
+        "level": "medium",
+        "correct_code": "class Solution:\n    def buildTree(self, preorder: List[int], inorder: List[int]) -> Optional[TreeNode]:\n        inorder_map={val:idx for idx, val in enumerate(inorder)}\n        preorder_idx=0\n        def treeHelper(left, right):\n            nonlocal preorder_idx\n            if left>right:\n                return None\n            node_val = preorder[preorder_idx]\n            root=TreeNode(node_val)\n            preorder_idx+=1\n            inorder_index=inorder_map[node_val]\n            root.left = treeHelper(left, inorder_index-1 )\n            root.right = treeHelper(inorder_index+1, right)\n            return root\n        return treeHelper(0, len(inorder)-1)",
+        "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\n\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\n\\n# Complexity\\n- Time complexity:. $$O(n)$$\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- Space complexity:. $$O(n)$$\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\n# Definition for a binary tree node.\\n# class TreeNode:\\n#     def __init__(self, val=0, left=None, right=None):\\n#         self.val = val\\n#         self.left = left\\n#         self.right = right\\nclass Solution:\\n    def buildTree(self, preorder: List[int], inorder: List[int]) -> Optional[TreeNode]:\\n        inorder_map={val:idx for idx, val in enumerate(inorder)}\\n        preorder_idx=0\\n\\n        def treeHelper(left, right):\\n            nonlocal preorder_idx\\n            if left>right:\\n                return None\\n\\n            node_val = preorder[preorder_idx]\\n            root=TreeNode(node_val)\\n            preorder_idx+=1\\n\\n            inorder_index=inorder_map[node_val]\\n\\n            root.left = treeHelper(left, inorder_index-1 )\\n            root.right = treeHelper(inorder_index+1, right)\\n\\n            return root\\n\\n        return treeHelper(0, len(inorder)-1)\\n```",
+        "buggy_code": "class Solution:\n    def buildTree(self, preorder: List[int], inorder: List[int]) -> Optional[TreeNode]:\n        inorder_map={val:idx for idx, val in enumerate(inorder)}\n        preorder_idx=0\n        def treeHelper(left, right):\n            nonlocal preorder_idx\n            if left>right:\n                return None\n            node_val = X_noexisted_list[preorder_idx]\n            root=TreeNode(node_val)\n            preorder_idx+=1\n            inorder_index=inorder_map[node_val]\n            root.left = treeHelper(inorder_index+1, right)\n            root.right = treeHelper(left, inorder_index-1 )\n            return root\n        return treeHelper(0, len(inorder)-1)",
+        "bug_explanation": [
+            "a mixture of other error, undefined objects, parentheses mismatch",
+            "a mixture of other error, undefined objects"
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                9,
+                13,
+                14
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            9,
+            13,
+            14
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                9,
+                13,
+                14
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            9,
+            13,
+            14
+        ]
+    },
+    {
+        "instance_id": 3488,
+        "slug_id": 233,
+        "solution_id": 2,
+        "buggy_code_id": 2,
+        "slug": "maximum-product-of-splitted-binary-tree",
+        "language": "python3",
+        "category": [
+            "reference error"
+        ],
+        "subtype": [
+            "undefined objects"
+        ],
+        "question": "Given the root of a binary tree, split the binary tree into two subtrees by removing one edge such that the product of the sums of the subtrees is maximized.\nReturn the maximum product of the sums of the two subtrees. Since the answer may be too large, return it modulo 109 + 7.\nNote that you need to maximize the answer before taking the mod and not after taking it.",
+        "examples": [
+            "Input: root = [1,2,3,4,5,6]\nOutput: 110\nExplanation: Remove the red edge and get 2 binary trees with sum 11 and 10. Their product is 110 (11*10)",
+            "Input: root = [1,null,2,3,4,null,null,5,6]\nOutput: 90\nExplanation: Remove the red edge and get 2 binary trees with sum 15 and 6.Their product is 90 (15*6)"
+        ],
+        "constraints": "The number of nodes in the tree is in the range [2, 5 * 104].\n1 <= Node.val <= 104",
+        "release_time": 1670642810,
+        "level": "medium",
+        "correct_code": "def tsum(root):\n    if(root==None):\n        return 0\n    x= root.val+tsum(root.left)+tsum(root.right)\n    return x\ndef fun(root,sm,mx):\n    if(root==None):\n        return 0\n    a=fun(root.left,sm,mx)\n    b=fun(root.right,sm,mx)\n    mx[0]=max(mx[0],a*(sm-a),b*(sm-b))\n    return a+b+root.val\nclass Solution:\n    def maxProduct(self, root: Optional[TreeNode]) -> int:\n        mx=[0]\n        sm=tsum(root)\n        memo={}\n        fun(root,sm,mx)\n        return mx[0]%(10**9+7)",
+        "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\n\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\n\\n# Complexity\\n- Time complexity:\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- Space complexity:\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\n# Definition for a binary tree node.\\n# class TreeNode:\\n#     def __init__(self, val=0, left=None, right=None):\\n#         self.val = val\\n#         self.left = left\\n#         self.right = right\\ndef tsum(root):\\n    if(root==None):\\n        return 0\\n    x= root.val+tsum(root.left)+tsum(root.right)\\n    return x\\ndef fun(root,sm,mx):\\n    if(root==None):\\n        return 0\\n    a=fun(root.left,sm,mx)\\n    b=fun(root.right,sm,mx)\\n    mx[0]=max(mx[0],a*(sm-a),b*(sm-b))\\n    return a+b+root.val\\n    \\nclass Solution:\\n    def maxProduct(self, root: Optional[TreeNode]) -> int:\\n        mx=[0]\\n        sm=tsum(root)\\n        memo={}\\n        fun(root,sm,mx)\\n        return mx[0]%(10**9+7)\\n```",
+        "buggy_code": "def tsum(root):\n    if(root==None):\n        return 0\n    x= root.val+tsum(root.left)+tsum(root.right)\n    return x\ndef fun(root,sm,mx):\n    if(root==None):\n        return 0\n    a=fun(root.left,sm,mx)\n    b=fun(root.right,sm,undefined_value)\n    mx[0]=max(mx[0],a*(sm-a),b*(sm-b))\n    return a+b+root.val\nclass Solution:\n    def maxProduct(self, root: Optional[TreeNode]) -> int:\n        mx=[0]\n        sm=tsum(root)\n        memo={}\n        fun(root,sm,mx)\n        return mx[0]%(10**9+7)",
+        "bug_explanation": [
+            "The variable \"undefined_value\" in function \"fun\" was never defined before its usage."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                10
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            10
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                10
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            10
+        ]
+    },
+    {
+        "instance_id": 2990,
+        "slug_id": 244,
+        "solution_id": 2,
+        "buggy_code_id": 2,
+        "slug": "increasing-decreasing-string",
+        "language": "python3",
+        "category": [
+            "reference error"
+        ],
+        "subtype": [
+            "undefined methods"
+        ],
+        "question": "You are given a string s. Reorder the string using the following algorithm:\n\nPick the smallest character from s and append it to the result.\nPick the smallest character from s which is greater than the last appended character to the result and append it.\nRepeat step 2 until you cannot pick more characters.\nPick the largest character from s and append it to the result.\nPick the largest character from s which is smaller than the last appended character to the result and append it.\nRepeat step 5 until you cannot pick more characters.\nRepeat the steps from 1 to 6 until you pick all characters from s.\n\nIn each step, If the smallest or the largest character appears more than once you can choose any occurrence and append it to the result.\nReturn the result string after sorting s with this algorithm.",
+        "examples": [
+            "Input: s = \"aaaabbbbcccc\"\nOutput: \"abccbaabccba\"\nExplanation: After steps 1, 2 and 3 of the first iteration, result = \"abc\"\nAfter steps 4, 5 and 6 of the first iteration, result = \"abccba\"\nFirst iteration is done. Now s = \"aabbcc\" and we go back to step 1\nAfter steps 1, 2 and 3 of the second iteration, result = \"abccbaabc\"\nAfter steps 4, 5 and 6 of the second iteration, result = \"abccbaabccba\"",
+            "Input: s = \"rat\"\nOutput: \"art\"\nExplanation: The word \"rat\" becomes \"art\" after re-ordering it with the mentioned algorithm."
+        ],
+        "constraints": "1 <= s.length <= 500\ns consists of only lowercase English letters.",
+        "release_time": 1675543738,
+        "level": "easy",
+        "correct_code": "class Solution:\n    def sortString(self, s: str) -> str:\n        freq = {}\n        letters = sorted(set(s))\n        res = \"\"\n        for i in s:\n            if i in freq:\n                freq[i]+=1\n            else:\n                freq[i] = 1\n        while freq:\n            for i in letters:\n                if  i in freq:\n                    if freq[i]>0:\n                        res+=i\n                        freq[i]-=1\n                    else:\n                        del freq[i]\n            for i in letters[::-1]:\n                if  i in freq:\n                    if freq[i]>0:\n                        res+=i\n                        freq[i]-=1\n                    else:\n                        del freq[i]\n        return res",
+        "solution_explanation": "\\n\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\nCreate a frequency map of s.\\n\\nIterate over all the letters of s in sorted manner and add that character to result .\\n\\nRepeat above step but for reversed string.\\n \\nIf the frequency becomes 0 then we delete the key from dict.\\n\\n# Code\\n```\\nclass Solution:\\n    def sortString(self, s: str) -> str:\\n        freq = {}\\n        letters = sorted(set(s))\\n        res = \"\"\\n        for i in s:\\n            if i in freq:\\n                freq[i]+=1\\n            else:\\n                freq[i] = 1\\n        while freq:\\n            for i in letters:\\n                if  i in freq:\\n                    if freq[i]>0:\\n                        res+=i\\n                        freq[i]-=1\\n                    else:\\n                        del freq[i]\\n\\n            for i in letters[::-1]:\\n                if  i in freq:\\n                    if freq[i]>0:\\n                        res+=i\\n                        freq[i]-=1\\n                    else:\\n                        del freq[i]\\n\\n\\n        return res\\n\\n```",
+        "buggy_code": "class Solution:\n    def sortString(self, s: str) -> str:\n        freq = {}\n        letters = sorted(set(s))\n        res = \"\"\n        for i in s:\n            if i in freq:\n                freq[i]+=1\n            else:\n                freq[i] = 1\n        while freq:\n            for i in letters:\n                if  i in freq:\n                    if freq[i]>0:\n                        res+=i\n                        freq[i]-=1\n                    else:\n                        del freq[i]\n                        self.undefinedMethod()\n            for i in letters[::-1]:\n                if  i in freq:\n                    if freq[i]>0:\n                        res+=i\n                        freq[i]-=1\n                    else:\n                        del freq[i]\n                        self.undefinedMethod()\n        return res",
+        "bug_explanation": [
+            "The program tries to call a non-existent method called 'undefinedMethod' causing an error."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [
+                19,
+                27
+            ],
+            "modified": [],
+            "deleted_marker": [
+                19,
+                26
+            ]
+        },
+        "reverse_labels": [
+            19,
+            26
+        ],
+        "label_details": {
+            "added": [
+                19,
+                27
+            ],
+            "modified": [],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            19,
+            27
+        ]
+    },
+    {
+        "instance_id": 3914,
+        "slug_id": 269,
+        "solution_id": 3,
+        "buggy_code_id": 6,
+        "slug": "arithmetic-slices-ii-subsequence",
+        "language": "python3",
+        "category": [
+            "multiple error"
+        ],
+        "subtype": [
+            "double"
+        ],
+        "question": "Given an integer array nums, return the number of all the arithmetic subsequences of nums.\nA sequence of numbers is called arithmetic if it consists of at least three elements and if the difference between any two consecutive elements is the same.\n\nFor example, [1, 3, 5, 7, 9], [7, 7, 7, 7], and [3, -1, -5, -9] are arithmetic sequences.\nFor example, [1, 1, 2, 5, 7] is not an arithmetic sequence.\n\nA subsequence of an array is a sequence that can be formed by removing some elements (possibly none) of the array.\n\nFor example, [2,5,10] is a subsequence of [1,2,1,2,4,1,5,10].\n\nThe test cases are generated so that the answer fits in 32-bit integer.",
+        "examples": [
+            "Input: nums = [2,4,6,8,10]\nOutput: 7\nExplanation: All arithmetic subsequence slices are:\n[2,4,6]\n[4,6,8]\n[6,8,10]\n[2,4,6,8]\n[4,6,8,10]\n[2,4,6,8,10]\n[2,6,10]",
+            "Input: nums = [7,7,7,7,7]\nOutput: 16\nExplanation: Any subsequence of this array is arithmetic."
+        ],
+        "constraints": "1  <= nums.length <= 1000\n-231 <= nums[i] <= 231 - 1",
+        "release_time": 1669526242,
+        "level": "hard",
+        "correct_code": "class Solution:\n    def numberOfArithmeticSlices(self, nums: List[int]) -> int:\n        total, n = 0, len(nums)\n        dp = [defaultdict(int) for _ in nums]\n        for i in range(1, n):\n            for j in range(i):\n                diff = nums[j] - nums[i]\n                dp[i][diff] += dp[j][diff] + 1\n                total += dp[j][diff]\n        return total",
+        "solution_explanation": "**Python**\\n```\\nclass Solution:\\n    def numberOfArithmeticSlices(self, nums: List[int]) -> int:\\n        total, n = 0, len(nums)\\n        dp = [defaultdict(int) for _ in nums]\\n        for i in range(1, n):\\n            for j in range(i):\\n                diff = nums[j] - nums[i]\\n                dp[i][diff] += dp[j][diff] + 1\\n                total += dp[j][diff]\\n        return total\\n```\\n\\n**Swift**\\n```\\nclass Solution {\\n    func numberOfArithmeticSlices(_ nums: [Int]) -> Int {\\n        var total = 0\\n        let n = nums.count\\n        var dp = Array(repeating: [Int: Int](), count: n)\\n        for i in 1..<n {\\n            for j in 0..<i {\\n                let diff = nums[j] - nums[i]\\n                dp[i][diff, default: 0] += dp[j][diff, default: 0] + 1\\n                total += dp[j][diff, default: 0]\\n            }\\n        }\\n        return total\\n    }\\n}\\n```",
+        "buggy_code": "class Solution:\n    def numberOfArithmeticSlices(self, nums: List[int]) -> int:\n        total, n = 0, len(nums)\n        dp = [defaultdict(int) for _ in nums]\n        for i in range(1, n):\n            for j in range(i):\n                diff = nums[j] - nums[i]\n                dp[i+1][diff] += dp[j][diff] + 1\n                total += self.undifned_method(dp[j][diff])\n        return total",
+        "bug_explanation": [
+            "a mixture of undefined methods, indexing error"
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                8,
+                9
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            8,
+            9
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                8,
+                9
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            8,
+            9
+        ]
+    },
+    {
+        "instance_id": 2541,
+        "slug_id": 276,
+        "solution_id": 1,
+        "buggy_code_id": 4,
+        "slug": "longest-valid-parentheses",
+        "language": "java",
+        "category": [
+            "reference error"
+        ],
+        "subtype": [
+            "undefined objects"
+        ],
+        "question": "Given a string containing just the characters '(' and ')', return the length of the longest valid (well-formed) parentheses substring.",
+        "examples": [
+            "Input: s = \"(()\"\nOutput: 2\nExplanation: The longest valid parentheses substring is \"()\".",
+            "Input: s = \")()())\"\nOutput: 4\nExplanation: The longest valid parentheses substring is \"()()\".",
+            "Input: s = \"\"\nOutput: 0"
+        ],
+        "constraints": "0 <= s.length <= 3 * 104\ns[i] is '(', or ')'.",
+        "release_time": 1688495250,
+        "level": "hard",
+        "correct_code": "class Solution {\n    public int longestValidParentheses(String s) {\n        Stack<Integer> st = new Stack<>();\n        st.push(-1);\n        int n = 0;\n        for(int i = 0; i < s.length(); i++) {\n            if(s.charAt(i) == '(')\n                st.push(i);\n            else if(s.charAt(i) == ')') {\n                st.pop();\n                if(st.empty())\n                    st.push(i);\n                else\n                    n = Math.max(n, i - st.peek());\n            }\n        }\n        return n;\n    }\n}",
+        "solution_explanation": "\\n# Code\\n```\\nclass Solution {\\n    public int longestValidParentheses(String s) {\\n        Stack<Integer> st = new Stack<>();\\n        st.push(-1);\\n        int n = 0;\\n        for(int i = 0; i < s.length(); i++)\\n        {\\n            if(s.charAt(i) == \\'(\\')\\n                st.push(i);\\n            else if(s.charAt(i) == \\')\\')\\n            {\\n                st.pop();\\n                if(st.empty())\\n                    st.push(i);\\n                else\\n                    n = Math.max(n, i - st.peek());\\n            }\\n        }\\n        return n;\\n    }\\n}\\n```",
+        "buggy_code": "class Solution {\n    public int longestValidParentheses(String s) {\n        Stack<Integer> st = new Stack<>();\n        st.push(-1);\n        int n = 0;\n        String nonExistString = null;\n        for(int i = 0; i < nonExistString.length(); i++) {\n            if(s.charAt(i) == '(')\n                st.push(i);\n            else if(s.charAt(i) == ')') {\n                st.pop();\n                if(st.empty())\n                    st.push(i);\n                else\n                    n = Math.max(n, i - st.peek());\n            }\n        }\n        return n;\n    }\n}",
+        "bug_explanation": [
+            "The bug is that a null string nonExistString is used for the loop, which will throw a NullPointerException at runtime."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                6
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            6
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                6,
+                7
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            6,
+            7
+        ]
+    },
+    {
+        "instance_id": 2567,
+        "slug_id": 278,
+        "solution_id": 1,
+        "buggy_code_id": 17,
+        "slug": "jewels-and-stones",
+        "language": "java",
+        "category": [
+            "reference error"
+        ],
+        "subtype": [
+            "undefined objects"
+        ],
+        "question": "You're given strings jewels representing the types of stones that are jewels, and stones representing the stones you have. Each character in stones is a type of stone you have. You want to know how many of the stones you have are also jewels.\nLetters are case sensitive, so \"a\" is considered a different type of stone from \"A\".",
+        "examples": [
+            "Input: jewels = \"aA\", stones = \"aAAbbbb\"\nOutput: 3",
+            "Input: jewels = \"z\", stones = \"ZZ\"\nOutput: 0"
+        ],
+        "constraints": "1 <= jewels.length, stones.length <= 50\njewels and stones consist of only English letters.\nAll the characters of jewels are unique.",
+        "release_time": 1689949381,
+        "level": "easy",
+        "correct_code": "class Solution {\n    public int numJewelsInStones(String jewels, String stones) {\n        int count = 0;\n        for(int i=0; i<stones.length(); i++){\n            char c = stones.charAt(i);\n            if(jewels.contains(String.valueOf(c))){\n                count++;\n            }\n        }\n        return count;\n    }\n}",
+        "solution_explanation": "# Code\\n```\\nclass Solution {\\n    public int numJewelsInStones(String jewels, String stones) {\\n        int count = 0;\\n\\n        for(int i=0; i<stones.length(); i++){\\n            char c = stones.charAt(i);\\n            if(jewels.contains(String.valueOf(c))){\\n                count++;\\n            }\\n        }\\n        return count;\\n    }\\n}\\n```",
+        "buggy_code": "class Solution {\n    public int numJewelsInStones(String jewels, String stones) {\n        int count = 0;\n        for(int i=0; i<stones.length(); i++){\n            char c = stones.charAt(i);\n            String undefinedObject = null;\n            if(undefinedObject.contains(String.valueOf(c))){\n                count++;\n            }\n        }\n        return count;\n    }\n}",
+        "bug_explanation": [
+            "The code attempts to call the 'contains' method on 'undefinedObject' which is null."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                6
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            6
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                6,
+                7
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            6,
+            7
+        ]
+    },
+    {
+        "instance_id": 3494,
+        "slug_id": 289,
+        "solution_id": 2,
+        "buggy_code_id": 2,
+        "slug": "make-costs-of-paths-equal-in-a-binary-tree",
+        "language": "python3",
+        "category": [
+            "reference error"
+        ],
+        "subtype": [
+            "undefined objects"
+        ],
+        "question": "You are given an integer n representing the number of nodes in a perfect binary tree consisting of nodes numbered from 1 to n. The root of the tree is node 1 and each node i in the tree has two children where the left child is the node 2 * i and the right child is 2 * i + 1.\nEach node in the tree also has a cost represented by a given 0-indexed integer array cost of size n where cost[i] is the cost of node i + 1. You are allowed to increment the cost of any node by 1 any number of times.\nReturn the minimum number of increments you need to make the cost of paths from the root to each leaf node equal.\nNote:\n\nA perfect binary tree is a tree where each node, except the leaf nodes, has exactly 2 children.\nThe cost of a path is the sum of costs of nodes in the path.",
+        "examples": [
+            "Input: n = 7, cost = [1,5,2,2,3,3,1]\nOutput: 6\nExplanation: We can do the following increments:\n- Increase the cost of node 4 one time.\n- Increase the cost of node 3 three times.\n- Increase the cost of node 7 two times.\nEach path from the root to a leaf will have a total cost of 9.\nThe total increments we did is 1 + 3 + 2 = 6.\nIt can be shown that this is the minimum answer we can achieve.",
+            "Input: n = 3, cost = [5,3,3]\nOutput: 0\nExplanation: The two paths already have equal total costs, so no increments are needed."
+        ],
+        "constraints": "3 <= n <= 105\nn + 1 is a power of 2\ncost.length == n\n1 <= cost[i] <= 104",
+        "release_time": 1683566460,
+        "level": "medium",
+        "correct_code": "class Solution:\n    def minIncrements(self, n: int, cost: List[int]) -> int:\n        ans = 0\n        n//=2\n        for i in reversed(range(n)):\n            mn, mx = sorted((cost[2*i+1], cost[2*i+2]))\n            ans+= mx - mn\n            cost[i]+= mx\n        return ans",
+        "solution_explanation": "A couple of notes:\\n1. The iteration covers only the parents, so we can prune the leaves from the iteration.\\n2. We add `1` each to `2i` and `2i+1` because `cost` is zero-indexed and the tree is one-indexed.\\n\\n\\n```\\nclass Solution:\\n    def minIncrements(self, n: int, cost: List[int]) -> int:\\n\\n        ans = 0\\n        n//=2                                               # <-- 1)\\n\\n        for i in reversed(range(n)):\\n        \\n            mn, mx = sorted((cost[2*i+1], cost[2*i+2]))     # <-- 2)\\n\\n            ans+= mx - mn\\n            cost[i]+= mx\\n\\n        return ans\\n```\\n[https://leetcode.com/problems/make-costs-of-paths-equal-in-a-binary-tree/submissions/946746736/](http://)\\n\\n\\nI could be wrong, but I think that time complexity is *O*(*N*) and space complexity is *O*(1).\\n",
+        "buggy_code": "class Solution:\n    def minIncrements(self, n: int, cost: List[int]) -> int:\n        ans = 0\n        undefined_variable//=2\n        for i in reversed(range(n)):\n            mn, mx = sorted((cost[2*i+1], cost[2*i+2]))\n            ans+= mx - mn\n            cost[i]+= mx\n        return ans",
+        "bug_explanation": [
+            "The variable 'undefined_variable' has not been defined before being used in the code."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                4
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            4
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                4
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            4
+        ]
+    },
+    {
+        "instance_id": 3483,
+        "slug_id": 388,
+        "solution_id": 2,
+        "buggy_code_id": 2,
+        "slug": "minimum-distance-to-the-target-element",
+        "language": "python3",
+        "category": [
+            "reference error"
+        ],
+        "subtype": [
+            "undefined objects"
+        ],
+        "question": "Given an integer array nums (0-indexed) and two integers target and start, find an index i such that nums[i] == target and abs(i - start) is minimized. Note that abs(x) is the absolute value of x.\nReturn abs(i - start).\nIt is guaranteed that target exists in nums.",
+        "examples": [
+            "Input: nums = [1,2,3,4,5], target = 5, start = 3\nOutput: 1\nExplanation: nums[4] = 5 is the only value equal to target, so the answer is abs(4 - 3) = 1.",
+            "Input: nums = [1], target = 1, start = 0\nOutput: 0\nExplanation: nums[0] = 1 is the only value equal to target, so the answer is abs(0 - 0) = 0.",
+            "Input: nums = [1,1,1,1,1,1,1,1,1,1], target = 1, start = 0\nOutput: 0\nExplanation: Every value of nums is 1, but nums[0] minimizes abs(i - start), which is abs(0 - 0) = 0."
+        ],
+        "constraints": "1 <= nums.length <= 1000\n1 <= nums[i] <= 104\n0 <= start < nums.length\ntarget is in nums.",
+        "release_time": 1685865735,
+        "level": "easy",
+        "correct_code": "class Solution:\n    def getMinDistance(self, nums: List[int], target: int, start: int) -> int:\n        curVal=len(nums)\n        for i in range(start,len(nums)):\n            if nums[i]==target:\n                curVal=min(curVal,abs(i-start))\n                break\n        j=start\n        while(j>=0):\n            if nums[j]==target:\n                curVal=min(curVal,abs(j-start))\n                break\n            j-=1\n        return curVal",
+        "solution_explanation": "# Code\\n```\\nclass Solution:\\n    def getMinDistance(self, nums: List[int], target: int, start: int) -> int:\\n        curVal=len(nums)\\n        for i in range(start,len(nums)):\\n            if nums[i]==target:\\n                curVal=min(curVal,abs(i-start))\\n                break\\n        j=start\\n        while(j>=0):\\n            if nums[j]==target:\\n                curVal=min(curVal,abs(j-start))\\n                break\\n            j-=1\\n        return curVal\\n            \\n        \\n```",
+        "buggy_code": "class Solution:\n    def getMinDistance(self, nums: undefinedList[int], target: int, start: int) -> int:\n        curVal=len(nums)\n        for i in range(start,len(nums)):\n            if nums[i]==target:\n                curVal=min(curVal,abs(i-start))\n                break\n        j=start\n        while(j>=0):\n            if nums[j]==target:\n                curVal=min(curVal,abs(j-start))\n                break\n            j-=1\n        return curVal",
+        "bug_explanation": [
+            "The 'undefinedList' in the function argument is not a valid python object."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                2
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            2
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                2
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            2
+        ]
+    },
+    {
+        "instance_id": 3868,
+        "slug_id": 420,
+        "solution_id": 1,
+        "buggy_code_id": 5,
+        "slug": "largest-number-after-mutating-substring",
+        "language": "python3",
+        "category": [
+            "multiple error"
+        ],
+        "subtype": [
+            "double"
+        ],
+        "question": "You are given a string num, which represents a large integer. You are also given a 0-indexed integer array change of length 10 that maps each digit 0-9 to another digit. More formally, digit d maps to digit change[d].\nYou may choose to mutate a single substring of num. To mutate a substring, replace each digit num[i] with the digit it maps to in change (i.e. replace num[i] with change[num[i]]).\nReturn a string representing the largest possible integer after mutating (or choosing not to) a single substring of num.\nA substring is a contiguous sequence of characters within the string.",
+        "examples": [
+            "Input: num = \"132\", change = [9,8,5,0,3,6,4,2,6,8]\nOutput: \"832\"\nExplanation: Replace the substring \"1\":\n- 1 maps to change[1] = 8.\nThus, \"132\" becomes \"832\".\n\"832\" is the largest number that can be created, so return it.",
+            "Input: num = \"021\", change = [9,4,3,5,7,2,1,9,0,6]\nOutput: \"934\"\nExplanation: Replace the substring \"021\":\n- 0 maps to change[0] = 9.\n- 2 maps to change[2] = 3.\n- 1 maps to change[1] = 4.\nThus, \"021\" becomes \"934\".\n\"934\" is the largest number that can be created, so return it.",
+            "Input: num = \"5\", change = [1,4,7,5,3,2,5,6,9,4]\nOutput: \"5\"\nExplanation: \"5\" is already the largest number that can be created, so return it."
+        ],
+        "constraints": "1 <= num.length <= 105\nnum consists of only digits 0-9.\nchange.length == 10\n0 <= change[d] <= 9",
+        "release_time": 1627185674,
+        "level": "medium",
+        "correct_code": "class Solution:\n    def maximumNumber(self, num: str, change: List[int]) -> str:\n        num = list(num)\n        on = False\n        for i, ch in enumerate(num):\n            x = int(ch)\n            if x < change[x]:\n                on = True\n                num[i] = str(change[x])\n            elif x > change[x] and on: break\n        return \"\".join(num)",
+        "solution_explanation": "\\n```\\nclass Solution:\\n    def maximumNumber(self, num: str, change: List[int]) -> str:\\n        num = list(num)\\n        on = False \\n        for i, ch in enumerate(num): \\n            x = int(ch)\\n            if x < change[x]: \\n                on = True\\n                num[i] = str(change[x])\\n            elif x > change[x] and on: break\\n        return \"\".join(num)\\n```",
+        "buggy_code": "class Solution:\n    def maximumNumber(self, num: str, change: List[int]) -> str:\n        num = list(num)\n        on = False\n        for i, ch in enumerate(num):\n            x = int(ch)\n            if x < change[x+1]:\n                on = True\n                num[i] = str(change[x])\n            elif x > change[x] and on: break\n        self.undefined_method()\n        return \"\".join(num)",
+        "bug_explanation": [
+            "a mixture of undefined methods, indexing error"
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [
+                11
+            ],
+            "modified": [
+                7
+            ],
+            "deleted_marker": [
+                11
+            ]
+        },
+        "reverse_labels": [
+            7,
+            11
+        ],
+        "label_details": {
+            "added": [
+                11
+            ],
+            "modified": [
+                7
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            7,
+            11
+        ]
+    },
+    {
+        "instance_id": 3504,
+        "slug_id": 433,
+        "solution_id": 1,
+        "buggy_code_id": 3,
+        "slug": "merge-k-sorted-lists",
+        "language": "python3",
+        "category": [
+            "reference error"
+        ],
+        "subtype": [
+            "undefined objects"
+        ],
+        "question": "You are given an array of k linked-lists lists, each linked-list is sorted in ascending order.\nMerge all the linked-lists into one sorted linked-list and return it.",
+        "examples": [
+            "Input: lists = [[1,4,5],[1,3,4],[2,6]]\nOutput: [1,1,2,3,4,4,5,6]\nExplanation: The linked-lists are:\n[\n  1->4->5,\n  1->3->4,\n  2->6\n]\nmerging them into one sorted list:\n1->1->2->3->4->4->5->6",
+            "Input: lists = []\nOutput: []",
+            "Input: lists = [[]]\nOutput: []"
+        ],
+        "constraints": "k == lists.length\n0 <= k <= 104\n0 <= lists[i].length <= 500\n-104 <= lists[i][j] <= 104\nlists[i] is sorted in ascending order.\nThe sum of lists[i].length will not exceed 104.",
+        "release_time": 1678579423,
+        "level": "hard",
+        "correct_code": "class Solution:\n    def mergeKLists(self, lists: List[Optional[ListNode]]) -> Optional[ListNode]:\n        head = temp = ListNode()\n        arr = []\n        for ls in lists:\n            while ls:\n                arr.append(ls.val)\n                ls = ls.next\n        for val in sorted(arr):\n            temp.next = ListNode()\n            temp = temp.next\n            temp.val = val\n        return head.next",
+        "solution_explanation": "\\n\\n# Code\\n```\\nclass Solution:\\n    def mergeKLists(self, lists: List[Optional[ListNode]]) -> Optional[ListNode]:\\n\\n        head = temp = ListNode()\\n        arr = []\\n\\n        for ls in lists:\\n            while ls:\\n                arr.append(ls.val)\\n                ls = ls.next\\n\\n        for val in sorted(arr):\\n            temp.next = ListNode()\\n            temp = temp.next\\n            temp.val = val\\n\\n        return head.next\\n```",
+        "buggy_code": "class Solution:\n    def mergeKLists(self, lists: List[Optional[ListNode]]) -> Optional[ListNode]:\n        head = temp = ListNode()\n        arr = []\n        for ls in undefined_variable:\n            while ls:\n                arr.append(ls.val)\n                ls = ls.next\n        for val in sorted(arr):\n            temp.next = ListNode()\n            temp = temp.next\n            temp.val = val\n        return head.next",
+        "bug_explanation": [
+            "The variable \"undefined_variable\" is not defined before being used in the for loop."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                5
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            5
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                5
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            5
+        ]
+    },
+    {
+        "instance_id": 2955,
+        "slug_id": 446,
+        "solution_id": 1,
+        "buggy_code_id": 2,
+        "slug": "partition-array-into-three-parts-with-equal-sum",
+        "language": "python3",
+        "category": [
+            "reference error"
+        ],
+        "subtype": [
+            "undefined methods"
+        ],
+        "question": "Given an array of integers arr, return true if we can partition the array into three non-empty parts with equal sums.\nFormally, we can partition the array if we can find indexes i + 1 < j with (arr[0] + arr[1] + ... + arr[i] == arr[i + 1] + arr[i + 2] + ... + arr[j - 1] == arr[j] + arr[j + 1] + ... + arr[arr.length - 1])",
+        "examples": [
+            "Input: arr = [0,2,1,-6,6,-7,9,1,2,0,1]\nOutput: true\nExplanation: 0 + 2 + 1 = -6 + 6 - 7 + 9 + 1 = 2 + 0 + 1",
+            "Input: arr = [0,2,1,-6,6,7,9,-1,2,0,1]\nOutput: false",
+            "Input: arr = [3,3,6,5,-2,2,5,1,-9,4]\nOutput: true\nExplanation: 3 + 3 = 6 = 5 - 2 + 2 + 5 + 1 - 9 + 4"
+        ],
+        "constraints": "3 <= arr.length <= 5 * 104\n-104 <= arr[i] <= 104",
+        "release_time": 1679245385,
+        "level": "easy",
+        "correct_code": "class Solution:\n    def canThreePartsEqualSum(self, arr: List[int]) -> bool:\n        total = sum(arr)\n        each_sum = total//3\n        if total % 3 != 0: return False\n        sumi = count = 0\n        for x in arr:\n            if count == 2:\n                return True\n            sumi += x\n            if sumi == each_sum:\n                sumi = 0\n                count += 1\n        return False",
+        "solution_explanation": "# Code\\n```\\nclass Solution:\\n    def canThreePartsEqualSum(self, arr: List[int]) -> bool:\\n        total = sum(arr)\\n        each_sum = total//3\\n        if total % 3 != 0: return False\\n        sumi = count = 0\\n        for x in arr:\\n            if count == 2:\\n                return True\\n            sumi += x\\n            if sumi == each_sum:\\n                sumi = 0\\n                count += 1\\n        return False\\n        \\n\\n```",
+        "buggy_code": "class Solution:\n    def canThreePartsEqualSum(self, arr: List[int]) -> bool:\n        total = sum(arr)\n        each_sum = total//3\n        if total % 3 != 0: return False\n        sumi = count = 0\n        for x in arr:\n            if count == 2:\n                return True\n            sumi += x\n            if sumi == each_sum:\n                sumi = 0\n                count += 1\n        return self.undefined_method()",
+        "bug_explanation": [
+            "The function 'undefined_method' is not defined anywhere in the class 'Solution'."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                14
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            14
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                14
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            14
+        ]
+    },
+    {
+        "instance_id": 3492,
+        "slug_id": 446,
+        "solution_id": 1,
+        "buggy_code_id": 6,
+        "slug": "partition-array-into-three-parts-with-equal-sum",
+        "language": "python3",
+        "category": [
+            "reference error"
+        ],
+        "subtype": [
+            "undefined objects"
+        ],
+        "question": "Given an array of integers arr, return true if we can partition the array into three non-empty parts with equal sums.\nFormally, we can partition the array if we can find indexes i + 1 < j with (arr[0] + arr[1] + ... + arr[i] == arr[i + 1] + arr[i + 2] + ... + arr[j - 1] == arr[j] + arr[j + 1] + ... + arr[arr.length - 1])",
+        "examples": [
+            "Input: arr = [0,2,1,-6,6,-7,9,1,2,0,1]\nOutput: true\nExplanation: 0 + 2 + 1 = -6 + 6 - 7 + 9 + 1 = 2 + 0 + 1",
+            "Input: arr = [0,2,1,-6,6,7,9,-1,2,0,1]\nOutput: false",
+            "Input: arr = [3,3,6,5,-2,2,5,1,-9,4]\nOutput: true\nExplanation: 3 + 3 = 6 = 5 - 2 + 2 + 5 + 1 - 9 + 4"
+        ],
+        "constraints": "3 <= arr.length <= 5 * 104\n-104 <= arr[i] <= 104",
+        "release_time": 1679245385,
+        "level": "easy",
+        "correct_code": "class Solution:\n    def canThreePartsEqualSum(self, arr: List[int]) -> bool:\n        total = sum(arr)\n        each_sum = total//3\n        if total % 3 != 0: return False\n        sumi = count = 0\n        for x in arr:\n            if count == 2:\n                return True\n            sumi += x\n            if sumi == each_sum:\n                sumi = 0\n                count += 1\n        return False",
+        "solution_explanation": "# Code\\n```\\nclass Solution:\\n    def canThreePartsEqualSum(self, arr: List[int]) -> bool:\\n        total = sum(arr)\\n        each_sum = total//3\\n        if total % 3 != 0: return False\\n        sumi = count = 0\\n        for x in arr:\\n            if count == 2:\\n                return True\\n            sumi += x\\n            if sumi == each_sum:\\n                sumi = 0\\n                count += 1\\n        return False\\n        \\n\\n```",
+        "buggy_code": "class Solution:\n    def canThreePartsEqualSum(self, arr: undefList[int]) -> bool:\n        total = sum(arr)\n        each_sum = total//3\n        if total % 3 != 0: return False\n        sumi = count = 0\n        for x in arr:\n            if count == 2:\n                return True\n            sumi += x\n            if sumi == each_sum:\n                sumi = 0\n                count += 1\n        return False",
+        "bug_explanation": [
+            "'undefList' is not defined which will cause a NameError when trying to run the code."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                2
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            2
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                2
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            2
+        ]
+    },
+    {
+        "instance_id": 3766,
+        "slug_id": 463,
+        "solution_id": 1,
+        "buggy_code_id": 3,
+        "slug": "generate-random-point-in-a-circle",
+        "language": "python3",
+        "category": [
+            "multiple error"
+        ],
+        "subtype": [
+            "double"
+        ],
+        "question": "Given the radius and the position of the center of a circle, implement the function randPoint which generates a uniform random point inside the circle.\nImplement the Solution class:\n\nSolution(double radius, double x_center, double y_center) initializes the object with the radius of the circle radius and the position of the center (x_center, y_center).\nrandPoint() returns a random point inside the circle. A point on the circumference of the circle is considered to be in the circle. The answer is returned as an array [x, y].",
+        "examples": [
+            "Input\n[\"Solution\", \"randPoint\", \"randPoint\", \"randPoint\"]\n[[1.0, 0.0, 0.0], [], [], []]\nOutput\n[null, [-0.02493, -0.38077], [0.82314, 0.38945], [0.36572, 0.17248]]\n\nExplanation\nSolution solution = new Solution(1.0, 0.0, 0.0);\nsolution.randPoint(); // return [-0.02493, -0.38077]\nsolution.randPoint(); // return [0.82314, 0.38945]\nsolution.randPoint(); // return [0.36572, 0.17248]"
+        ],
+        "constraints": "0 < radius <= 108\n-107 <= x_center, y_center <= 107\nAt most 3 * 104 calls will be made to randPoint.",
+        "release_time": 1673625736,
+        "level": "medium",
+        "correct_code": "class Solution:\n    def __init__(self, radius: float, x_center: float, y_center: float):\n        self.radius = radius\n        self.x_center = x_center\n        self.y_center = y_center\n        self.x = x_center\n        self.y = y_center\n        self.r = radius\n    def randPoint(self) -> List[float]:\n        while True:\n            x = random.uniform(self.x - self.r, self.x + self.r)\n            y = random.uniform(self.y - self.r, self.y + self.r)\n            if (x - self.x) ** 2 + (y - self.y) ** 2 <= self.r ** 2:\n                return [x, y]",
+        "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\nThe problem is to randomly generate points within a circle of radius radius and center point (x_center, y_center).\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\nThe approach is to use the built-in random.uniform(a, b) function which generates a random float number between a and b. We use this function to generate x and y coordinates for the point. We then check if the point is within the circle by checking if the point\\'s distance from the center of the circle is less than or equal to the radius. If it is, we return the point. If not, we continue generating new points until we find one that is within the circle.\\n# Complexity\\n- Time complexity: O(n)\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- Space complexity: O(1)\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\nclass Solution:\\n\\n    def __init__(self, radius: float, x_center: float, y_center: float):\\n        self.radius = radius\\n        self.x_center = x_center\\n        self.y_center = y_center\\n        self.x = x_center\\n        self.y = y_center\\n        self.r = radius\\n\\n    def randPoint(self) -> List[float]:\\n        while True:\\n            x = random.uniform(self.x - self.r, self.x + self.r)\\n            y = random.uniform(self.y - self.r, self.y + self.r)\\n            if (x - self.x) ** 2 + (y - self.y) ** 2 <= self.r ** 2:\\n                return [x, y]\\n# Your Solution object will be instantiated and called as such:\\n# obj = Solution(radius, x_center, y_center)\\n# param_1 = obj.randPoint()\\n```",
+        "buggy_code": "import random\nclass Solution:\n    def __init__(self, radius: float, x_center: float, y_center: float):\n        self.radius = radius\n        self.x_center = x_center\n        self.y_center = y_center\n        self.x = x_center\n        self.y = y_center\n        self.r = undefined_variable\n    def randPoint(self) -> List[float]:\n        while True:\n            x = random.uniform(self.x - self.r, self.x + self.r)\n            y = random.uniform(self.y - self.r, console.log(y + self.r))\n            if (x - self.x) ** 2 + (y - self.y) ** 2 <= self.r ** 2:\n                return [x, y]",
+        "bug_explanation": [
+            "a mixture of undefined objects, undefined keywords from other languages"
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [
+                1
+            ],
+            "modified": [
+                8,
+                12
+            ],
+            "deleted_marker": [
+                1
+            ]
+        },
+        "reverse_labels": [
+            1,
+            8,
+            12
+        ],
+        "label_details": {
+            "added": [
+                1
+            ],
+            "modified": [
+                9,
+                13
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            1,
+            9,
+            13
+        ]
+    },
+    {
+        "instance_id": 3485,
+        "slug_id": 481,
+        "solution_id": 1,
+        "buggy_code_id": 4,
+        "slug": "find-the-middle-index-in-array",
+        "language": "python3",
+        "category": [
+            "reference error"
+        ],
+        "subtype": [
+            "undefined objects"
+        ],
+        "question": "Given a 0-indexed integer array nums, find the leftmost middleIndex (i.e., the smallest amongst all the possible ones).\nA middleIndex is an index where nums[0] + nums[1] + ... + nums[middleIndex-1] == nums[middleIndex+1] + nums[middleIndex+2] + ... + nums[nums.length-1].\nIf middleIndex == 0, the left side sum is considered to be 0. Similarly, if middleIndex == nums.length - 1, the right side sum is considered to be 0.\nReturn the leftmost middleIndex that satisfies the condition, or -1 if there is no such index.",
+        "examples": [
+            "Input: nums = [2,3,-1,8,4]\nOutput: 3\nExplanation: The sum of the numbers before index 3 is: 2 + 3 + -1 = 4\nThe sum of the numbers after index 3 is: 4 = 4",
+            "Input: nums = [1,-1,4]\nOutput: 2\nExplanation: The sum of the numbers before index 2 is: 1 + -1 = 0\nThe sum of the numbers after index 2 is: 0",
+            "Input: nums = [2,5]\nOutput: -1\nExplanation: There is no valid middleIndex."
+        ],
+        "constraints": "1 <= nums.length <= 100\n-1000 <= nums[i] <= 1000\n\n \nNote: This question is the same as 724: https://leetcode.com/problems/find-pivot-index/",
+        "release_time": 1677668239,
+        "level": "easy",
+        "correct_code": "class Solution:\n    def findMiddleIndex(self, nums: List[int]) -> int:\n        def dnc(l, r, lo, hi):\n            if l == r - 1:\n                return l if lo == hi else -1\n            mid = (l + r) // 2\n            right = sum(nums[mid:r])\n            left = sum(nums[l:mid])\n            left_ind = dnc(l, mid, lo, hi + right)\n            return left_ind if left_ind != -1 else dnc(mid, r, lo + left, hi)\n        return dnc(0, len(nums), 0, 0)",
+        "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\nSo we notice that for index `i` and index `i + 1`, most of the sum on the left and right side are shared. In particular, the left side of index `i` is `sum(nums[0..i-1])` and the left side of `i + 1` is `sum(nums[0..i-1]) + nums[i]`, so they both share `sum(nums[0..i-1]`. This is similar for the right side.\\n\\nSo we can split the problem in half, calculate the sum of the left half and calculate the sum of the right half and keep that in a cumulative sum so we don\\'t have to repeat work.\\n\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\nFirst find the sum of the left and right half of some subsection of the array (originally the entire array). Then find the middle index of the left half of the array recursively, but make sure to add on the sum of the right half you have calculated so far. Similar for the left side.\\n\\n# Complexity\\n- Time complexity: $O(n \\\\log n)$\\n\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n- Space complexity: $O(n)$ (proof as an exercise to the reader)\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\nclass Solution:\\n    def findMiddleIndex(self, nums: List[int]) -> int:\\n        def dnc(l, r, lo, hi):\\n            if l == r - 1:\\n                return l if lo == hi else -1\\n            \\n            mid = (l + r) // 2\\n            right = sum(nums[mid:r])\\n            left = sum(nums[l:mid])\\n\\n            left_ind = dnc(l, mid, lo, hi + right)\\n            return left_ind if left_ind != -1 else dnc(mid, r, lo + left, hi)\\n        return dnc(0, len(nums), 0, 0)\\n```",
+        "buggy_code": "class Solution:\n    def findMiddleIndex(self, nums: List[int]) -> int:\n        def dnc(l, r, lo, hi):\n            if l == r - 1:\n                return l if lo == hi else -1\n            mid = (l + r) // 2\n            right = sum(nums[mid:r])\n            left = sum(nums[l:mid])\n            left_ind = dnc(l, mid, lo, hi + right)\n            return left_ind if left_ind != -1 else dnc(mid, r, lo + left, hi)\n        return dnc(0, len(nums), 0, undefined_variable)",
+        "bug_explanation": [
+            "\"undefined_variable\" isn't defined in the code, leading to a NameError when the code runs."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                11
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            11
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                11
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            11
+        ]
+    },
+    {
+        "instance_id": 2956,
+        "slug_id": 488,
+        "solution_id": 1,
+        "buggy_code_id": 1,
+        "slug": "kth-missing-positive-number",
+        "language": "python3",
+        "category": [
+            "reference error"
+        ],
+        "subtype": [
+            "undefined methods"
+        ],
+        "question": "Given an array arr of positive integers sorted in a strictly increasing order, and an integer k.\nReturn the kth positive integer that is missing from this array.",
+        "examples": [
+            "Input: arr = [2,3,4,7,11], k = 5\nOutput: 9\nExplanation: The missing positive integers are [1,5,6,8,9,10,12,13,...]. The 5th missing positive integer is 9.",
+            "Input: arr = [1,2,3,4], k = 2\nOutput: 6\nExplanation: The missing positive integers are [5,6,7,...]. The 2nd missing positive integer is 6."
+        ],
+        "constraints": "1 <= arr.length <= 1000\n1 <= arr[i] <= 1000\n1 <= k <= 1000\narr[i] < arr[j] for 1 <= i < j <= arr.length",
+        "release_time": 1678126197,
+        "level": "easy",
+        "correct_code": "class Solution:\n    def findKthPositive(self, arr: List[int], k: int) -> int:\n        l,h=0,len(arr)\n        while l<h:\n            mid=(h+l)//2\n            if arr[mid]-mid>k:h=mid\n            else: l=mid+1\n        return l+k",
+        "solution_explanation": "# Code\\n```\\nclass Solution:\\n    def findKthPositive(self, arr: List[int], k: int) -> int:\\n        l,h=0,len(arr)\\n        while l<h:\\n            mid=(h+l)//2\\n            if arr[mid]-mid>k:h=mid\\n            else: l=mid+1\\n        return l+k\\n```",
+        "buggy_code": "class Solution:\n    def findKthPositive(self, arr: [], k: int) -> int:\n        l,h=0,len(arr)\n        while l<h:\n            mid=(h+l)//2\n            if arr[mid]-mid>k:h=mid\n            else: l=mid+1\n        return self.undefined_method(l+k)",
+        "bug_explanation": [
+            "An undefined method \"undefined_method()\" is called in \"return self.undefined_method(l+k)\", causing an error."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                2,
+                8
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            2,
+            8
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                2,
+                8
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            2,
+            8
+        ]
+    },
+    {
+        "instance_id": 3513,
+        "slug_id": 490,
+        "solution_id": 1,
+        "buggy_code_id": 2,
+        "slug": "4sum-ii",
+        "language": "python3",
+        "category": [
+            "reference error"
+        ],
+        "subtype": [
+            "undefined objects"
+        ],
+        "question": "Given four integer arrays nums1, nums2, nums3, and nums4 all of length n, return the number of tuples (i, j, k, l) such that:\n\n0 <= i, j, k, l < n\nnums1[i] + nums2[j] + nums3[k] + nums4[l] == 0",
+        "examples": [
+            "Input: nums1 = [1,2], nums2 = [-2,-1], nums3 = [-1,2], nums4 = [0,2]\nOutput: 2\nExplanation:\nThe two tuples are:\n1. (0, 0, 0, 1) -> nums1[0] + nums2[0] + nums3[0] + nums4[1] = 1 + (-2) + (-1) + 2 = 0\n2. (1, 1, 0, 0) -> nums1[1] + nums2[1] + nums3[0] + nums4[0] = 2 + (-1) + (-1) + 0 = 0",
+            "Input: nums1 = [0], nums2 = [0], nums3 = [0], nums4 = [0]\nOutput: 1"
+        ],
+        "constraints": "n == nums1.length\nn == nums2.length\nn == nums3.length\nn == nums4.length\n1 <= n <= 200\n-228 <= nums1[i], nums2[i], nums3[i], nums4[i] <= 228",
+        "release_time": 1672741417,
+        "level": "medium",
+        "correct_code": "class Solution:\n    def fourSumCount(self, nums1: List[int], nums2: List[int], nums3: List[int], nums4: List[int]) -> int:\n        dictionary = defaultdict(int)\n        for n1 in nums1:\n            for n2 in nums2:\n                numberNeeded = -(n1 + n2)\n                dictionary[numberNeeded] += 1\n        numberOfTuples = 0\n        for n3 in nums3:\n            for n4 in nums4:\n                numberOfTuples += dictionary[n3 + n4]\n        return numberOfTuples",
+        "solution_explanation": "```\\nclass Solution:\\n    def fourSumCount(self, nums1: List[int], nums2: List[int], nums3: List[int], nums4: List[int]) -> int:\\n        dictionary = defaultdict(int)\\n        for n1 in nums1:\\n            for n2 in nums2:\\n                numberNeeded = -(n1 + n2)\\n                dictionary[numberNeeded] += 1\\n                \\n        numberOfTuples = 0\\n        for n3 in nums3:\\n            for n4 in nums4:\\n                numberOfTuples += dictionary[n3 + n4]\\n            \\n        return numberOfTuples\\n```",
+        "buggy_code": "class Solution:\n    def fourSumCount(self, undefined_list, nums1: List[int], nums2: List[int], nums3: List[int], nums4: List[int]) -> int:\n        dictionary = defaultdict(int)\n        for n1 in nums1:\n            for n2 in nums2:\n                numberNeeded = -(n1 + n2)\n                dictionary[numberNeeded] += 1\n        numberOfTuples = 0\n        for n3 in nums3:\n            for n4 in undefined_list:\n                numberOfTuples += dictionary[n3 + n4]\n        return numberOfTuples",
+        "bug_explanation": [
+            "An undefined list \"undefined_list\" is referenced in the function, causing a NameError."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                2,
+                10
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            2,
+            10
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                2,
+                10
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            2,
+            10
+        ]
+    },
+    {
+        "instance_id": 3519,
+        "slug_id": 491,
+        "solution_id": 1,
+        "buggy_code_id": 15,
+        "slug": "count-the-repetitions",
+        "language": "python3",
+        "category": [
+            "reference error"
+        ],
+        "subtype": [
+            "undefined objects"
+        ],
+        "question": "We define str = [s, n] as the string str which consists of the string s concatenated n times.\n\nFor example, str == [\"abc\", 3] ==\"abcabcabc\".\n\nWe define that string s1 can be obtained from string s2 if we can remove some characters from s2 such that it becomes s1.\n\nFor example, s1 = \"abc\" can be obtained from s2 = \"abdbec\" based on our definition by removing the bolded underlined characters.\n\nYou are given two strings s1 and s2 and two integers n1 and n2. You have the two strings str1 = [s1, n1] and str2 = [s2, n2].\nReturn the maximum integer m such that str = [str2, m] can be obtained from str1.",
+        "examples": [
+            "Input: s1 = \"acb\", n1 = 4, s2 = \"ab\", n2 = 2\nOutput: 2",
+            "Input: s1 = \"acb\", n1 = 1, s2 = \"acb\", n2 = 1\nOutput: 1"
+        ],
+        "constraints": "1 <= s1.length, s2.length <= 100\ns1 and s2 consist of lowercase English letters.\n1 <= n1, n2 <= 106",
+        "release_time": 1671908671,
+        "level": "hard",
+        "correct_code": "class Solution:\n    def getMaxRepetitions(self, s1: str, n1: int, s2: str, n2: int) -> int:\n        rec, track = [0], defaultdict(int)\n        ct = start = ptr1 = ptr2 = 0\n        if not set(s2).issubset(set(s1)): return 0\n        s1 = ''.join(char for char in s1 if char in set(s2))\n        while True:\n            for char in s2:\n                ptr = s1.find(char, start)\n                if ptr == -1:\n                    ct += 1\n                    ptr = s1.find(char)\n                start = ptr+1\n            rec.append(ct + 1)\n            if rec[-1] > n1: return (len(rec)-2)//n2\n            if ptr not in track: track[ptr] = len(rec)-1\n            else: break\n        cycleStart = rec[track[ptr]]\n        cycle1, cycle2 = ct+1 - cycleStart, len(rec)-1 - track[ptr]\n        rest = n1 - cycleStart\n        rem = cycleStart + rest%cycle1\n        while rec[ptr2] <= rem: ptr2+= 1\n        return (cycle2 * (rest//cycle1) + ptr2-1)//n2",
+        "solution_explanation": "```\\nclass Solution:\\n    def getMaxRepetitions(self, s1: str, n1: int, s2: str, n2: int) -> int:\\n\\n        rec, track = [0], defaultdict(int) \\n        ct = start = ptr1 = ptr2 = 0\\n\\n        if not set(s2).issubset(set(s1)): return 0\\n\\n        s1 = \\'\\'.join(char for char in s1 if char in set(s2))\\n        \\n        while True:\\n            for char in s2:\\n                ptr = s1.find(char, start)\\n                if ptr == -1:\\n                    ct += 1\\n                    ptr = s1.find(char)\\n                start = ptr+1\\n            rec.append(ct + 1)\\n\\n            if rec[-1] > n1: return (len(rec)-2)//n2\\n\\n            if ptr not in track: track[ptr] = len(rec)-1\\n            else: break\\n        \\n        cycleStart = rec[track[ptr]]\\n        cycle1, cycle2 = ct+1 - cycleStart, len(rec)-1 - track[ptr]\\n        rest = n1 - cycleStart\\n        \\n        rem = cycleStart + rest%cycle1\\n\\n        while rec[ptr2] <= rem: ptr2+= 1\\n\\n        return (cycle2 * (rest//cycle1) + ptr2-1)//n2\\n```\\n[https://leetcode.com/problems/count-the-repetitions/submissions/864907562/](http://)\\n\\nI could be wrong, but I think that time is *O*(*N*) and space is *O*(*N*).",
+        "buggy_code": "class Solution:\n    def getMaxRepetitions(self, s1: str, n1: int, s2: str, n2: int) -> int:\n        rec, track = [0], defaultdict(int)\n        ct = start = ptr1 = undefinedVariable = 0\n        if not set(s2).issubset(set(s1)): return 0\n        s1 = ''.join(char for char in s1 if char in set(undefinedVariable))\n        while True:\n            for char in s2:\n                ptr = s1.find(char, start)\n                if ptr == -1:\n                    ct += 1\n                    ptr = s1.find(char)\n                start = ptr+1\n            rec.append(ct + 1)\n            if rec[-1] > n1: return (len(rec)-2)//n2\n            if ptr not in track: track[ptr] = len(rec)-1\n            else: break\n        cycleStart = rec[track[ptr]]\n        cycle1, cycle2 = ct+1 - cycleStart, len(rec)-1 - track[ptr]\n        rest = n1 - cycleStart\n        rem = cycleStart + rest%cycle1\n        while rec[ptr2] <= rem: ptr2+= 1\n        return (cycle2 * (rest//cycle1) + ptr2-1)//n2",
+        "bug_explanation": [
+            "An undefined variable named undefinedVariable is being used in the implementation without initialization."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                4,
+                6
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            4,
+            6
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                4,
+                6
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            4,
+            6
+        ]
+    },
+    {
+        "instance_id": 3523,
+        "slug_id": 494,
+        "solution_id": 1,
+        "buggy_code_id": 3,
+        "slug": "koko-eating-bananas",
+        "language": "python3",
+        "category": [
+            "reference error"
+        ],
+        "subtype": [
+            "undefined objects"
+        ],
+        "question": "Koko loves to eat bananas. There are n piles of bananas, the ith pile has piles[i] bananas. The guards have gone and will come back in h hours.\nKoko can decide her bananas-per-hour eating speed of k. Each hour, she chooses some pile of bananas and eats k bananas from that pile. If the pile has less than k bananas, she eats all of them instead and will not eat any more bananas during this hour.\nKoko likes to eat slowly but still wants to finish eating all the bananas before the guards return.\nReturn the minimum integer k such that she can eat all the bananas within h hours.",
+        "examples": [
+            "Input: piles = [3,6,7,11], h = 8\nOutput: 4",
+            "Input: piles = [30,11,23,4,20], h = 5\nOutput: 30",
+            "Input: piles = [30,11,23,4,20], h = 6\nOutput: 23"
+        ],
+        "constraints": "1 <= piles.length <= 104\npiles.length <= h <= 109\n1 <= piles[i] <= 109",
+        "release_time": 1686109303,
+        "level": "medium",
+        "correct_code": "class Solution:\n    def minEatingSpeed(self, piles: List[int], h: int) -> int:\n        def check(x):\n            return sum(ceil(ele/x) for ele in piles) <= h\n        l = 1\n        r = max(piles)\n        while l < r:\n            mid = (l+r) >> 1\n            if not check(mid):\n                l=mid+1\n            else:\n                r=mid\n        return l",
+        "solution_explanation": "\\n\\n# Code\\n```\\nclass Solution:\\n    def minEatingSpeed(self, piles: List[int], h: int) -> int:\\n        def check(x):\\n            return sum(ceil(ele/x) for ele in piles) <= h\\n\\n        l = 1\\n        r = max(piles)\\n        while l < r:\\n            mid = (l+r) >> 1\\n            if not check(mid):\\n                l=mid+1\\n            else:\\n                r=mid\\n        return l\\n```",
+        "buggy_code": "class Solution:\n    def minEatingSpeed(self, piles: List[int], h: int) -> int:\n        def check(x):\n            return sum(ceil(ele/x) for ele in UndefinedList) <= h\n        l = 1\n        r = max(piles)\n        while l < r:\n            mid = (l+r) >> 1\n            if not check(mid):\n                l=mid+1\n            else:\n                r=mid\n        return l",
+        "bug_explanation": [
+            "The list 'UndefinedList' is not defined previously anywhere in the program."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                4
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            4
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                4
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            4
+        ]
+    },
+    {
+        "instance_id": 2977,
+        "slug_id": 500,
+        "solution_id": 1,
+        "buggy_code_id": 1,
+        "slug": "find-kth-bit-in-nth-binary-string",
+        "language": "python3",
+        "category": [
+            "reference error"
+        ],
+        "subtype": [
+            "undefined methods"
+        ],
+        "question": "Given two positive integers n and k, the binary string Sn is formed as follows:\n\nS1 = \"0\"\nSi = Si - 1 + \"1\" + reverse(invert(Si - 1)) for i > 1\n\nWhere + denotes the concatenation operation, reverse(x) returns the reversed string x, and invert(x) inverts all the bits in x (0 changes to 1 and 1 changes to 0).\nFor example, the first four strings in the above sequence are:\n\nS1 = \"0\"\nS2 = \"011\"\nS3 = \"0111001\"\nS4 = \"011100110110001\"\n\nReturn the kth bit in Sn. It is guaranteed that k is valid for the given n.",
+        "examples": [
+            "Input: n = 3, k = 1\nOutput: \"0\"\nExplanation: S3 is \"0111001\".\nThe 1st bit is \"0\".",
+            "Input: n = 4, k = 11\nOutput: \"1\"\nExplanation: S4 is \"011100110110001\".\nThe 11th bit is \"1\"."
+        ],
+        "constraints": "1 <= n <= 20\n1 <= k <= 2n - 1",
+        "release_time": 1669030599,
+        "level": "medium",
+        "correct_code": "class Solution:\n    def findKthBit(self, N, K, R = True):\n        if K == 1: return '0' if R else '1'\n        mid = (1 << (N - 1))\n        if K < mid: return self.findKthBit(N - 1, K, R)\n        if K > mid: return self.findKthBit(N - 1, 2 * mid - K, not R)\n        return '1' if R else '0'",
+        "solution_explanation": "# Complexity\\n- Time complexity: $$O(n)$$\\n- Space complexity: $$O(1)$$\\n\\n# Code\\n\\n### Recursive Approach\\n```\\nclass Solution:\\n    def findKthBit(self, N, K, R = True):\\n        if K == 1: return \\'0\\' if R else \\'1\\'\\n        mid = (1 << (N - 1))\\n        if K < mid: return self.findKthBit(N - 1, K, R)\\n        if K > mid: return self.findKthBit(N - 1, 2 * mid - K, not R)\\n        return \\'1\\' if R else \\'0\\'\\n```\\n\\n### Iterative Approach\\n```\\nclass Solution:\\n    def findKthBit(self, N, K):\\n        ans = 1\\n        mid = (1 << (N - 1))\\n        while K > 1:\\n            if K == mid: return str(ans)\\n            if K > mid: \\n                K = 2 * mid - K\\n                ans ^= 1\\n            mid >>= 1\\n        return str(ans^1)\\n```",
+        "buggy_code": "class Solution:\n    def findKthBit(self, N, K, R = True):\n        if K == 1: return '0' if R else '1'\n        mid = (1 << (N - 1))\n        if K < mid: return self.findKthBit(N - 1, K, R)\n        if K > mid: return self.callUndefinedMethod(N - 1, 2 * mid - K, not R)\n        return '1' if R else '0'",
+        "bug_explanation": [
+            "Call to 'callUndefinedMethod' instead of 'findKthBit' function makes a crash as it's undefined."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                6
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            6
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                6
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            6
+        ]
+    },
+    {
+        "instance_id": 3823,
+        "slug_id": 501,
+        "solution_id": 1,
+        "buggy_code_id": 12,
+        "slug": "minimum-obstacle-removal-to-reach-corner",
+        "language": "python3",
+        "category": [
+            "multiple error"
+        ],
+        "subtype": [
+            "double"
+        ],
+        "question": "You are given a 0-indexed 2D integer array grid of size m x n. Each cell has one of two values:\n\n0 represents an empty cell,\n1 represents an obstacle that may be removed.\n\nYou can move up, down, left, or right from and to an empty cell.\nReturn the minimum number of obstacles to remove so you can move from the upper left corner (0, 0) to the lower right corner (m - 1, n - 1).",
+        "examples": [
+            "Input: grid = [[0,1,1],[1,1,0],[1,1,0]]\nOutput: 2\nExplanation: We can remove the obstacles at (0, 1) and (0, 2) to create a path from (0, 0) to (2, 2).\nIt can be shown that we need to remove at least 2 obstacles, so we return 2.\nNote that there may be other ways to remove 2 obstacles to create a path.",
+            "Input: grid = [[0,1,0,0,0],[0,1,0,1,0],[0,0,0,1,0]]\nOutput: 0\nExplanation: We can move from (0, 0) to (2, 4) without removing any obstacles, so we return 0."
+        ],
+        "constraints": "m == grid.length\nn == grid[i].length\n1 <= m, n <= 105\n2 <= m * n <= 105\ngrid[i][j] is either 0 or 1.\ngrid[0][0] == grid[m - 1][n - 1] == 0",
+        "release_time": 1688233113,
+        "level": "hard",
+        "correct_code": "class Solution:\n    def minimumObstacles(self, grid: List[List[int]]) -> int:\n        m, n = len(grid), len(grid[0])\n        distance = [[float('inf') for _ in range(n)] for _ in range(m)]\n        distance[0][0] = 0\n        q = collections.deque([(0, 0, 0)])\n        while q:\n            d, i, j = q.popleft()\n            if i == m - 1 and j == n - 1: return d\n            for di, dj in [(0, 1), (0, -1), (1, 0), (-1, 0)]:\n                ci, cj = i + di, j + dj\n                if 0 <= ci < m and 0 <= cj < n:\n                    if d + grid[ci][cj] < distance[ci][cj]:\n                        distance[ci][cj] = d + grid[ci][cj]\n                        if grid[ci][cj] == 1: q.append((distance[ci][cj], ci, cj))\n                        else: q.appendleft((distance[ci][cj], ci, cj))\n        return distance[m - 1][n - 1]",
+        "solution_explanation": "# Intuition\\nFind the shortest path with the weight is only 0 or 1 => 0-1 BFS\\n<!-- Describe your first thoughts on how to solve this problem. -->\\n\\n# Approach\\ncan refer 0-1 BFS [here](https://cp-algorithms.com/graph/01_bfs.html#algorithm)\\n<!-- Describe your approach to solving the problem. -->\\n\\n# Complexity\\n- Time complexity: $$O(E)$$\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- Space complexity: $$O(E)$$\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\nclass Solution:\\n    def minimumObstacles(self, grid: List[List[int]]) -> int:\\n        m, n = len(grid), len(grid[0])\\n        distance = [[float(\\'inf\\') for _ in range(n)] for _ in range(m)]\\n        distance[0][0] = 0\\n        q = collections.deque([(0, 0, 0)])\\n        while q:\\n            d, i, j = q.popleft()\\n            if i == m - 1 and j == n - 1: return d\\n            for di, dj in [(0, 1), (0, -1), (1, 0), (-1, 0)]:\\n                ci, cj = i + di, j + dj\\n                if 0 <= ci < m and 0 <= cj < n:\\n                    if d + grid[ci][cj] < distance[ci][cj]:\\n                        distance[ci][cj] = d + grid[ci][cj]\\n                        if grid[ci][cj] == 1: q.append((distance[ci][cj], ci, cj))\\n                        else: q.appendleft((distance[ci][cj], ci, cj))\\n        return distance[m - 1][n - 1]\\n```",
+        "buggy_code": "class Solution:\n    def minimumObstacles(self, grid: List[List[int]]) -> int:\n        undefined_variable.m, n = len(grid), len(grid[0])\n        distance = [[float('inf') for _ in range(n)] for _ in range(m)]\n        distance[0][0] = 0\n        q = collections.deque([(0, 0, 0)])\n        while q:\n            d, i, j = q.popleft()\n            if i == m - 1 and j == n - 1: return d\n            for di, dj in [(0, 1), (0, -1), (1, 0), (-1, 0)]:\n                ci, cj = i + di, j + dj\n                if 0 <= ci < m and 0 <= cj < n:\n                    if self.lessThan(d + grid[ci][cj], distance[ci][cj]):\n                        distance[ci][cj] = self.sum(d, grid[ci][cj])\n                        if grid[ci][cj] == 1: q.append((distance[ci][cj], ci, cj))\n                        else: q.appendleft((distance[ci][cj], ci, cj))\n        return distance[m - 1][n - 1]",
+        "bug_explanation": [
+            "a mixture of undefined methods, undefined objects"
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                3,
+                13,
+                14
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            3,
+            13,
+            14
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                3,
+                13,
+                14
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            3,
+            13,
+            14
+        ]
+    },
+    {
+        "instance_id": 3813,
+        "slug_id": 504,
+        "solution_id": 1,
+        "buggy_code_id": 8,
+        "slug": "satisfiability-of-equality-equations",
+        "language": "python3",
+        "category": [
+            "multiple error"
+        ],
+        "subtype": [
+            "double"
+        ],
+        "question": "You are given an array of strings equations that represent relationships between variables where each string equations[i] is of length 4 and takes one of two different forms: \"xi==yi\" or \"xi!=yi\".Here, xi and yi are lowercase letters (not necessarily different) that represent one-letter variable names.\nReturn true if it is possible to assign integers to variable names so as to satisfy all the given equations, or false otherwise.",
+        "examples": [
+            "Input: equations = [\"a==b\",\"b!=a\"]\nOutput: false\nExplanation: If we assign say, a = 1 and b = 1, then the first equation is satisfied, but not the second.\nThere is no way to assign the variables to satisfy both equations.",
+            "Input: equations = [\"b==a\",\"a==b\"]\nOutput: true\nExplanation: We could assign a = 1 and b = 1 to satisfy both equations."
+        ],
+        "constraints": "1 <= equations.length <= 500\nequations[i].length == 4\nequations[i][0] is a lowercase letter.\nequations[i][1] is either '=' or '!'.\nequations[i][2] is '='.\nequations[i][3] is a lowercase letter.",
+        "release_time": 1672762507,
+        "level": "medium",
+        "correct_code": "class Disjoint:\n    def __init__(self):\n        self.rank=[0]*26\n        self.parent=[i for i in range(26)]\n    def finduPar(self,node):\n        if self.parent[node]==node:\n            return node\n        self.parent[node]=self.finduPar(self.parent[node])\n        return self.parent[node]\n    def byrank(self,u,v):\n        ulp_u=self.finduPar(u)\n        ulp_v=self.finduPar(v)\n        if ulp_u==ulp_v:\n            return False\n        if self.rank[ulp_u]>self.rank[ulp_v]:\n            self.parent[ulp_v]=ulp_u\n        elif self.rank[ulp_u]<self.rank[ulp_v]:\n            self.parent[ulp_u]=ulp_v\n        else:\n            self.parent[ulp_v]=ulp_u\n            self.rank[ulp_u]+=1\nclass Solution:\n    def equationsPossible(self, equations: List[str]) -> bool:\n        disjoint=Disjoint()\n        nq=[]\n        n=len(equations)\n        for i in range(n):\n            if equations[i][1]=='!':\n                if equations[i][0]==equations[i][-1]:\n                    return False\n                else:\n                    nq.append(equations[i])\n            else:\n                disjoint.byrank(ord(equations[i][0])-97,ord(equations[i][-1])-97)\n        for i in range(len(nq)):\n            x=ord(nq[i][0])-97\n            y=ord(nq[i][-1])-97\n            if disjoint.finduPar(x)==disjoint.finduPar(y):\n                return False\n        return True",
+        "solution_explanation": "# Intuition\\nWE WOULD MAKE ALL alphabet that are equal in same component. \\n<!-- Describe your first thoughts on how to solve this problem. -->\\n\\n# Approach\\nUNION DISJOINT\\n<!-- Describe your approach to solving the problem. -->\\n\\n# Complexity\\n- Time complexity:\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- Space complexity:\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\nclass Disjoint:\\n    def __init__(self):\\n        self.rank=[0]*26\\n        self.parent=[i for i in range(26)]\\n\\n    def finduPar(self,node):\\n        if self.parent[node]==node:\\n            return node\\n        self.parent[node]=self.finduPar(self.parent[node])\\n        return self.parent[node]\\n\\n    def byrank(self,u,v):\\n        ulp_u=self.finduPar(u)\\n        ulp_v=self.finduPar(v)\\n        if ulp_u==ulp_v:\\n            return False\\n        if self.rank[ulp_u]>self.rank[ulp_v]:\\n            self.parent[ulp_v]=ulp_u\\n        elif self.rank[ulp_u]<self.rank[ulp_v]:\\n            self.parent[ulp_u]=ulp_v\\n        else:\\n            self.parent[ulp_v]=ulp_u\\n            self.rank[ulp_u]+=1\\n\\n\\nclass Solution:\\n    def equationsPossible(self, equations: List[str]) -> bool:\\n        disjoint=Disjoint()\\n        nq=[]\\n        n=len(equations)\\n        for i in range(n):\\n            if equations[i][1]==\\'!\\':\\n                if equations[i][0]==equations[i][-1]:\\n                    return False\\n                else:\\n                    nq.append(equations[i])\\n            else:\\n                disjoint.byrank(ord(equations[i][0])-97,ord(equations[i][-1])-97)\\n        for i in range(len(nq)):\\n            x=ord(nq[i][0])-97\\n            y=ord(nq[i][-1])-97\\n            if disjoint.finduPar(x)==disjoint.finduPar(y):\\n                return False\\n        return True\\n```",
+        "buggy_code": "class Disjoint:\n    def __init__(self):\n        self.rank=[0]*26\n        self.parent=[i for i in range(26)]\n    def finduPar(self,node):\n        if self.parent[node]==node:\n            return node\n        self.parent[node]=self.finduPar(self.parent[node])\n        return self.parent[node]\n    def byrank(self,u,v):\n        ulp_u=self.finduPar(u)\n        ulp_v=self.undef(u)\n        if ulp_u==ulp_v:\n            return False\n        if self.rank[ulp_u]>self.rank[ulp_v]:\n            self.parent[ulp_v]=ulp_u\n        elif self.rank[ulp_u]<self.rank[ulp_v]:\n            self.parent[ulp_u]=ulp_v\n        else:\n            self.parent[ulp_v]=ulp_u\n            self.rank[ulp_u]+=1\nclass Solution:\n    def equationsPossible(self, equations: List[str]) -> bool:\n        disjoint=Disjoint()\n        nq=[]\n        n=len(equations)\n        for i in range(n+1):\n            if equations[i][1]=='!':\n                if equations[i][0]==equations[i][-1]:\n                    return False\n                else:\n                    nq.append(equations[i])\n            else:\n                disjoint.byrank(ord(equations[i][0])-97,ord(equations[i][-1])-97)\n        for i in range(len(nq)):\n            x=ord(nq[i][0])-97\n            y=ord(nq[i][-1])-97\n            if disjoint.finduPar(x)==disjoint.finduPar(y):\n                return False\n        return True",
+        "bug_explanation": [
+            "a mixture of undefined methods, indexing error"
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                12,
+                27
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            12,
+            27
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                12,
+                27
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            12,
+            27
+        ]
+    },
+    {
+        "instance_id": 3895,
+        "slug_id": 504,
+        "solution_id": 1,
+        "buggy_code_id": 10,
+        "slug": "satisfiability-of-equality-equations",
+        "language": "python3",
+        "category": [
+            "multiple error"
+        ],
+        "subtype": [
+            "double"
+        ],
+        "question": "You are given an array of strings equations that represent relationships between variables where each string equations[i] is of length 4 and takes one of two different forms: \"xi==yi\" or \"xi!=yi\".Here, xi and yi are lowercase letters (not necessarily different) that represent one-letter variable names.\nReturn true if it is possible to assign integers to variable names so as to satisfy all the given equations, or false otherwise.",
+        "examples": [
+            "Input: equations = [\"a==b\",\"b!=a\"]\nOutput: false\nExplanation: If we assign say, a = 1 and b = 1, then the first equation is satisfied, but not the second.\nThere is no way to assign the variables to satisfy both equations.",
+            "Input: equations = [\"b==a\",\"a==b\"]\nOutput: true\nExplanation: We could assign a = 1 and b = 1 to satisfy both equations."
+        ],
+        "constraints": "1 <= equations.length <= 500\nequations[i].length == 4\nequations[i][0] is a lowercase letter.\nequations[i][1] is either '=' or '!'.\nequations[i][2] is '='.\nequations[i][3] is a lowercase letter.",
+        "release_time": 1672762507,
+        "level": "medium",
+        "correct_code": "class Disjoint:\n    def __init__(self):\n        self.rank=[0]*26\n        self.parent=[i for i in range(26)]\n    def finduPar(self,node):\n        if self.parent[node]==node:\n            return node\n        self.parent[node]=self.finduPar(self.parent[node])\n        return self.parent[node]\n    def byrank(self,u,v):\n        ulp_u=self.finduPar(u)\n        ulp_v=self.finduPar(v)\n        if ulp_u==ulp_v:\n            return False\n        if self.rank[ulp_u]>self.rank[ulp_v]:\n            self.parent[ulp_v]=ulp_u\n        elif self.rank[ulp_u]<self.rank[ulp_v]:\n            self.parent[ulp_u]=ulp_v\n        else:\n            self.parent[ulp_v]=ulp_u\n            self.rank[ulp_u]+=1\nclass Solution:\n    def equationsPossible(self, equations: List[str]) -> bool:\n        disjoint=Disjoint()\n        nq=[]\n        n=len(equations)\n        for i in range(n):\n            if equations[i][1]=='!':\n                if equations[i][0]==equations[i][-1]:\n                    return False\n                else:\n                    nq.append(equations[i])\n            else:\n                disjoint.byrank(ord(equations[i][0])-97,ord(equations[i][-1])-97)\n        for i in range(len(nq)):\n            x=ord(nq[i][0])-97\n            y=ord(nq[i][-1])-97\n            if disjoint.finduPar(x)==disjoint.finduPar(y):\n                return False\n        return True",
+        "solution_explanation": "# Intuition\\nWE WOULD MAKE ALL alphabet that are equal in same component. \\n<!-- Describe your first thoughts on how to solve this problem. -->\\n\\n# Approach\\nUNION DISJOINT\\n<!-- Describe your approach to solving the problem. -->\\n\\n# Complexity\\n- Time complexity:\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- Space complexity:\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\nclass Disjoint:\\n    def __init__(self):\\n        self.rank=[0]*26\\n        self.parent=[i for i in range(26)]\\n\\n    def finduPar(self,node):\\n        if self.parent[node]==node:\\n            return node\\n        self.parent[node]=self.finduPar(self.parent[node])\\n        return self.parent[node]\\n\\n    def byrank(self,u,v):\\n        ulp_u=self.finduPar(u)\\n        ulp_v=self.finduPar(v)\\n        if ulp_u==ulp_v:\\n            return False\\n        if self.rank[ulp_u]>self.rank[ulp_v]:\\n            self.parent[ulp_v]=ulp_u\\n        elif self.rank[ulp_u]<self.rank[ulp_v]:\\n            self.parent[ulp_u]=ulp_v\\n        else:\\n            self.parent[ulp_v]=ulp_u\\n            self.rank[ulp_u]+=1\\n\\n\\nclass Solution:\\n    def equationsPossible(self, equations: List[str]) -> bool:\\n        disjoint=Disjoint()\\n        nq=[]\\n        n=len(equations)\\n        for i in range(n):\\n            if equations[i][1]==\\'!\\':\\n                if equations[i][0]==equations[i][-1]:\\n                    return False\\n                else:\\n                    nq.append(equations[i])\\n            else:\\n                disjoint.byrank(ord(equations[i][0])-97,ord(equations[i][-1])-97)\\n        for i in range(len(nq)):\\n            x=ord(nq[i][0])-97\\n            y=ord(nq[i][-1])-97\\n            if disjoint.finduPar(x)==disjoint.finduPar(y):\\n                return False\\n        return True\\n```",
+        "buggy_code": "class Disjoint:\n    def __init__(self):\n        self.rank=[0]*26\n        self.parent=[i for i in range(26)]\n    def finduPar(self,node):\n        if self.parent[node]==node:\n            return node\n        self.parent[node]=self.finduPar(self.parent[node])\n        return self.parent[node]\n    def byrank(self,u,v):\n        ulp_u=self.finduPar(u)\n        ulp_v=self.finduPar(v)\n        if ulp_u==ulp_v:\n            return False\n        if self.rank[ulp_u]>self.rank[ulp_v]:\n            self.parent[ulp_v]=ulp_u\n        elif self.rank[ulp_u]<self.rank[ulp_v]:\n            self.parent[ulp_u]=ulp_v\n        else:\n            self.parent[ulp_v]=ulp_u\n            self.rank[ulp_u]+=1\nclass Solution:\n    def equationsPossible(self, equations: List[str]) -> bool:\n        disjoint=Disjoint()\n        nq=[]\n        arbitrary_undefined_variable = 0\n        n=len(equations)\n        for i in range(n+1):\n            if equations[i][1]=='!':\n                if equations[i][0]==equations[i][-1]:\n                    return False\n                else:\n                    nq.append(equations[i])\n            else:\n                disjoint.byrank(ord(equations[i][0])-97,ord(equations[i][-1])-97)\n        for i in range(len(nq)):\n            x=ord(nq[i][0])-97\n            y=ord(nq[i][-1])-arbitrary_undefined_variable\n            if disjoint.finduPar(x)==disjoint.finduPar(y):\n                return False\n        return True",
+        "bug_explanation": [
+            "a mixture of undefined objects, indexing error"
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [
+                26
+            ],
+            "modified": [
+                27,
+                37
+            ],
+            "deleted_marker": [
+                26
+            ]
+        },
+        "reverse_labels": [
+            26,
+            27,
+            37
+        ],
+        "label_details": {
+            "added": [
+                26
+            ],
+            "modified": [
+                28,
+                38
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            26,
+            28,
+            38
+        ]
+    },
+    {
+        "instance_id": 3520,
+        "slug_id": 516,
+        "solution_id": 1,
+        "buggy_code_id": 3,
+        "slug": "minimum-fuel-cost-to-report-to-the-capital",
+        "language": "python3",
+        "category": [
+            "reference error"
+        ],
+        "subtype": [
+            "undefined objects"
+        ],
+        "question": "There is a tree (i.e., a connected, undirected graph with no cycles) structure country network consisting of n cities numbered from 0 to n - 1 and exactly n - 1 roads. The capital city is city 0. You are given a 2D integer array roads where roads[i] = [ai, bi] denotes that there exists a bidirectional road connecting cities ai and bi.\nThere is a meeting for the representatives of each city. The meeting is in the capital city.\nThere is a car in each city. You are given an integer seats that indicates the number of seats in each car.\nA representative can use the car in their city to travel or change the car and ride with another representative. The cost of traveling between two cities is one liter of fuel.\nReturn the minimum number of liters of fuel to reach the capital city.",
+        "examples": [
+            "Input: roads = [[0,1],[0,2],[0,3]], seats = 5\nOutput: 3\nExplanation: \n- Representative1 goes directly to the capital with 1 liter of fuel.\n- Representative2 goes directly to the capital with 1 liter of fuel.\n- Representative3 goes directly to the capital with 1 liter of fuel.\nIt costs 3 liters of fuel at minimum. \nIt can be proven that 3 is the minimum number of liters of fuel needed.",
+            "Input: roads = [[3,1],[3,2],[1,0],[0,4],[0,5],[4,6]], seats = 2\nOutput: 7\nExplanation: \n- Representative2 goes directly to city 3 with 1 liter of fuel.\n- Representative2 and representative3 go together to city 1 with 1 liter of fuel.\n- Representative2 and representative3 go together to the capital with 1 liter of fuel.\n- Representative1 goes directly to the capital with 1 liter of fuel.\n- Representative5 goes directly to the capital with 1 liter of fuel.\n- Representative6 goes directly to city 4 with 1 liter of fuel.\n- Representative4 and representative6 go together to the capital with 1 liter of fuel.\nIt costs 7 liters of fuel at minimum. \nIt can be proven that 7 is the minimum number of liters of fuel needed.",
+            "Input: roads = [], seats = 1\nOutput: 0\nExplanation: No representatives need to travel to the capital city."
+        ],
+        "constraints": "1 <= n <= 105\nroads.length == n - 1\nroads[i].length == 2\n0 <= ai, bi < n\nai != bi\nroads represents a valid tree.\n1 <= seats <= 105",
+        "release_time": 1676207658,
+        "level": "medium",
+        "correct_code": "class Solution:\n    def minimumFuelCost(self, roads: List[List[int]], seats: int) -> int:\n        adjacencyList = [[] for i in range(len(roads) + 1)]\n        res = [0]\n        for road in roads :\n            adjacencyList[road[0]].append(road[1])\n            adjacencyList[road[1]].append(road[0])\n        visited = [0 for i in range(len(roads) + 1)]\n        visited[0]=1\n        def dfs(i,visited):\n            if visited[i] == 1:\n                return 0\n            visited[i] = 1\n            tot = 1\n            for k in adjacencyList[i]:\n                tot += dfs(k,visited)\n            if tot%seats == 0:\n                res[0] += tot//seats\n            else :\n                res[0] += tot//seats + 1\n            return tot\n        for i in adjacencyList[0]:\n            total = dfs(i,visited)\n        return res[0]",
+        "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\nIt can be observed that the problem can be solved using a single pass DFS.\\n\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\nDFS through every adjacent vertex to 0 and return the total number of passengers travelling from the nth city when returning the function.\\nUpdate res variable before returning to sum the fuel cost.\\n\\n# Complexity\\n- Time complexity:\\nO(n)\\n\\n- Space complexity:\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\nO(n)\\n# Code\\n```\\nclass Solution:\\n    def minimumFuelCost(self, roads: List[List[int]], seats: int) -> int:\\n        adjacencyList = [[] for i in range(len(roads) + 1)]\\n        res = [0]\\n        for road in roads : \\n            adjacencyList[road[0]].append(road[1])\\n            adjacencyList[road[1]].append(road[0])\\n        visited = [0 for i in range(len(roads) + 1)]\\n        visited[0]=1\\n        def dfs(i,visited):\\n            if visited[i] == 1:\\n                return 0\\n            visited[i] = 1\\n            tot = 1\\n            for k in adjacencyList[i]:\\n                tot += dfs(k,visited)\\n            if tot%seats == 0:\\n                res[0] += tot//seats\\n            else :\\n                res[0] += tot//seats + 1\\n            return tot\\n        for i in adjacencyList[0]:\\n            total = dfs(i,visited)\\n        return res[0]\\n\\n```",
+        "buggy_code": "class Solution:\n    def minimumFuelCost(self, roads: List[List[int]], seats: int) -> int:\n        adjacencyList = [[] for i in range(len(roads) + 1)]\n        res = [0]\n        for road in roads :\n            adjacencyList[road[0]].append(road[1])\n            adjacencyList[road[1]].append(road[0])\n        visited = [0 for i in range(len(roads) + 1)]\n        visited[0]=1\n        def dfs(i,visited):\n            if visited[i] == 1:\n                return 0\n            visited[i] = 1\n            tot = 1\n            for k in adjacencyList[i]:\n                tot += dfs(k,visited)\n            if tot%seats == 0:\n                res[0] += tot//seats\n            else :\n                res[0] += tot//seats + 1\n            return tot\n        for i in adjacencyList[0]:\n            total = dfs(i,visited)\n        return res[0], variable_that_does_not_exist",
+        "bug_explanation": [
+            "Returning undefined \"variable_that_does_not_exist\" at the end causes an undefined objects bug."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                24
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            24
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                24
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            24
+        ]
+    },
+    {
+        "instance_id": 3518,
+        "slug_id": 523,
+        "solution_id": 1,
+        "buggy_code_id": 2,
+        "slug": "maximum-profit-of-operating-a-centennial-wheel",
+        "language": "python3",
+        "category": [
+            "reference error"
+        ],
+        "subtype": [
+            "undefined objects"
+        ],
+        "question": "You are the operator of a Centennial Wheel that has four gondolas, and each gondola has room for up to four people. You have the ability to rotate the gondolas counterclockwise, which costs you runningCost dollars.\nYou are given an array customers of length n where customers[i] is the number of new customers arriving just before the ith rotation (0-indexed). This means you must rotate the wheel i times before the customers[i] customers arrive. You cannot make customers wait if there is room in the gondola. Each customer pays boardingCost dollars when they board on the gondola closest to the ground and will exit once that gondola reaches the ground again.\nYou can stop the wheel at any time, including before serving all customers. If you decide to stop serving customers, all subsequent rotations are free in order to get all the customers down safely. Note that if there are currently more than four customers waiting at the wheel, only four will board the gondola, and the rest will wait for the next rotation.\nReturn the minimum number of rotations you need to perform to maximize your profit. If there is no scenario where the profit is positive, return -1.",
+        "examples": [
+            "Input: customers = [8,3], boardingCost = 5, runningCost = 6\nOutput: 3\nExplanation: The numbers written on the gondolas are the number of people currently there.\n1. 8 customers arrive, 4 board and 4 wait for the next gondola, the wheel rotates. Current profit is 4 * $5 - 1 * $6 = $14.\n2. 3 customers arrive, the 4 waiting board the wheel and the other 3 wait, the wheel rotates. Current profit is 8 * $5 - 2 * $6 = $28.\n3. The final 3 customers board the gondola, the wheel rotates. Current profit is 11 * $5 - 3 * $6 = $37.\nThe highest profit was $37 after rotating the wheel 3 times.",
+            "Input: customers = [10,9,6], boardingCost = 6, runningCost = 4\nOutput: 7\nExplanation:\n1. 10 customers arrive, 4 board and 6 wait for the next gondola, the wheel rotates. Current profit is 4 * $6 - 1 * $4 = $20.\n2. 9 customers arrive, 4 board and 11 wait (2 originally waiting, 9 newly waiting), the wheel rotates. Current profit is 8 * $6 - 2 * $4 = $40.\n3. The final 6 customers arrive, 4 board and 13 wait, the wheel rotates. Current profit is 12 * $6 - 3 * $4 = $60.\n4. 4 board and 9 wait, the wheel rotates. Current profit is 16 * $6 - 4 * $4 = $80.\n5. 4 board and 5 wait, the wheel rotates. Current profit is 20 * $6 - 5 * $4 = $100.\n6. 4 board and 1 waits, the wheel rotates. Current profit is 24 * $6 - 6 * $4 = $120.\n7. 1 boards, the wheel rotates. Current profit is 25 * $6 - 7 * $4 = $122.\nThe highest profit was $122 after rotating the wheel 7 times.",
+            "Input: customers = [3,4,0,5,1], boardingCost = 1, runningCost = 92\nOutput: -1\nExplanation:\n1. 3 customers arrive, 3 board and 0 wait, the wheel rotates. Current profit is 3 * $1 - 1 * $92 = -$89.\n2. 4 customers arrive, 4 board and 0 wait, the wheel rotates. Current profit is 7 * $1 - 2 * $92 = -$177.\n3. 0 customers arrive, 0 board and 0 wait, the wheel rotates. Current profit is 7 * $1 - 3 * $92 = -$269.\n4. 5 customers arrive, 4 board and 1 waits, the wheel rotates. Current profit is 11 * $1 - 4 * $92 = -$357.\n5. 1 customer arrives, 2 board and 0 wait, the wheel rotates. Current profit is 13 * $1 - 5 * $92 = -$447.\nThe profit was never positive, so return -1."
+        ],
+        "constraints": "n == customers.length\n1 <= n <= 105\n0 <= customers[i] <= 50\n1 <= boardingCost, runningCost <= 100",
+        "release_time": 1687863850,
+        "level": "medium",
+        "correct_code": "class Solution:\n    def minOperationsMaxProfit(self, customers: List[int], boardingCost: int, runningCost: int) -> int:\n        maxProfit=-1\n        ans=i=curRounds=curCustomers=rem=0\n        while i<len(customers) or rem:\n            if i<len(customers):\n                rem+=customers[i]\n                i+=1\n            curRounds+=1\n            if rem-4>=0:\n                rem-=4\n                curCustomers+=4\n            else:\n                curCustomers+=rem\n                rem=0\n            curProfit=(curCustomers*boardingCost)-(curRounds*runningCost)\n            if curProfit>maxProfit:\n                maxProfit=curProfit\n                ans=curRounds\n        return -1 if maxProfit<=0 else ans",
+        "solution_explanation": "```\\nclass Solution:\\n    def minOperationsMaxProfit(self, customers: List[int], boardingCost: int, runningCost: int) -> int:\\n        maxProfit=-1\\n        ans=i=curRounds=curCustomers=rem=0\\n        while i<len(customers) or rem:\\n            if i<len(customers):\\n                rem+=customers[i]\\n                i+=1\\n            curRounds+=1\\n            if rem-4>=0:\\n                rem-=4\\n                curCustomers+=4\\n            else:\\n                curCustomers+=rem\\n                rem=0\\n            curProfit=(curCustomers*boardingCost)-(curRounds*runningCost)\\n            if curProfit>maxProfit:\\n                maxProfit=curProfit\\n                ans=curRounds\\n        return -1 if maxProfit<=0 else ans\\n```",
+        "buggy_code": "class Solution:\n    def minOperationsMaxProfit(self, customers: UndefinedList[int], boardingCost: int, runningCost: int) -> int:\n        maxProfit=-1\n        ans=i=curRounds=curCustomers=rem=0\n        while i<len(customers) or rem:\n            if i<len(customers):\n                rem+=customers[i]\n                i+=1\n            curRounds+=1\n            if rem-4>=0:\n                rem-=4\n                curCustomers+=4\n            else:\n                curCustomers+=rem\n                rem=0\n            curProfit=(curCustomers*boardingCost)-(curRounds*runningCost)\n            if curProfit>maxProfit:\n                maxProfit=curProfit\n                ans=curRounds\n        return -1 if maxProfit<=0 else ans",
+        "bug_explanation": [
+            "UndefinedList in argument type of function causes an invalid syntax error."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                2
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            2
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                2
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            2
+        ]
+    },
+    {
+        "instance_id": 3495,
+        "slug_id": 550,
+        "solution_id": 1,
+        "buggy_code_id": 2,
+        "slug": "count-subtrees-with-max-distance-between-cities",
+        "language": "python3",
+        "category": [
+            "reference error"
+        ],
+        "subtype": [
+            "undefined objects"
+        ],
+        "question": "There are n cities numbered from 1 to n. You are given an array edges of size n-1, where edges[i] = [ui, vi] represents a bidirectional edge between cities ui and vi. There exists a unique path between each pair of cities. In other words, the cities form a tree.\nA subtree is a subset of cities where every city is reachable from every other city in the subset, where the path between each pair passes through only the cities from the subset. Two subtrees are different if there is a city in one subtree that is not present in the other.\nFor each d from 1 to n-1, find the number of subtrees in which the maximum distance between any two cities in the subtree is equal to d.\nReturn an array of size n-1 where the dth element (1-indexed) is the number of subtrees in which the maximum distance between any two cities is equal to d.\nNotice that the distance between the two cities is the number of edges in the path between them.",
+        "examples": [
+            "Input: n = 4, edges = [[1,2],[2,3],[2,4]]\r\nOutput: [3,4,0]\r\nExplanation:\r\nThe subtrees with subsets {1,2}, {2,3} and {2,4} have a max distance of 1.\r\nThe subtrees with subsets {1,2,3}, {1,2,4}, {2,3,4} and {1,2,3,4} have a max distance of 2.\r\nNo subtree has two nodes where the max distance between them is 3.",
+            "Input: n = 2, edges = [[1,2]]\r\nOutput: [1]",
+            "Input: n = 3, edges = [[1,2],[2,3]]\r\nOutput: [2,1]"
+        ],
+        "constraints": "2 <= n <= 15\nedges.length == n-1\nedges[i].length == 2\n1 <= ui, vi <= n\nAll pairs (ui, vi) are distinct.",
+        "release_time": 1687072167,
+        "level": "hard",
+        "correct_code": "class Solution:\n    def countSubgraphsForEachDiameter(self, n: int, edges: List[List[int]]) -> List[int]:\n        adj = [[] for i in range(n)]\n        for u,v in edges:\n            adj[u-1].append(v-1)\n            adj[v-1].append(u-1)\n        def comb(p,q):\n            if len(q)<len(p): p,q = q,p\n            res = [0]*len(q)\n            res[0] = p[0]*q[0]\n            for i in range(1,len(p)): p[i] += p[i-1]\n            for i in range(1,len(q)): q[i] += q[i-1]\n            for i in range(1,len(p)):\n                res[i] = p[i]*q[i]-p[i-1]*q[i-1]\n            for i in range(len(p),len(q)):\n                res[i] = (q[i]-q[i-1])*p[-1]\n            return res\n        def dfs(r,p):\n            d = [1]\n            for v in adj[r]:\n                if v==p: continue\n                t = [1]+dfs(v,r)\n                d = comb(t,d)\n            return d\n        ans = [0]*n\n        for u,v in edges:\n            u -= 1; v-=1\n            p = dfs(u,v)\n            q = dfs(v,u)\n            for i in range(min(len(p),len(q))):\n                ans[i+i+1] += p[i]*q[i]\n        for v in range(n):\n            if len(adj[v])==1: continue\n            tree = [1]+dfs(adj[v][0],v)\n            curr = [0]*n\n            for u in adj[v][1:]:\n                q = [1]+dfs(u,v)\n                j = 1; t = q[1]+1\n                for i in range(4,n,2):\n                    while j+1<min(i//2,len(q)):\n                        j += 1; t += q[j]\n                    curr[i] *= t\n                for i in range(min(len(tree),len(q))):\n                    curr[i+i] += tree[i]*q[i]\n                tree = comb(tree,q)\n            for i in range(2,n,2):\n                ans[i] += curr[i]\n        return ans[1:]",
+        "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\nA (sub)tree may have many diameters, but there is exactly one or two centers. To simplfying the implementation, we divide into two cases: diameter is even or odd. For the case of even diameter, we  count the subtrees by enumerating each vertex as the center. For the case of odd diameter, we enumerate each edge as the center. \\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\nFor each node $v$ as the center, we root the tree at $v$ and do a DFS. When visiting a vertex $u$, we recursively compute the number of subtrees rooted at $u$ and with depth $i$, for each possible $i$.\\nWhen combining the results from the children of $u$, a naive implementation takes $O(deg(u)\\\\times n^2)$ time. By using prefix sum, it can be reduced to $O(deg(u)\\\\times n)$ time. Thus a DFS takes $O(n^2)$ since the total degree of a tree is $O(n)$.\\nAt root $v$, we combine the results from its children. Since we care about only even diameter and centered at $v$, two branches of same depth $i$ form a subtree of diamter $2i$. When combining the branches one by one, we need to count the way that a current subtree is merged with a small incoming subtree which does not change its diameter.\\nThe case of odd diameter is similar and simpler since there are only two branches for each center edge.\\n\\n# Complexity\\n- Time complexity:\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n$O(n^3)$ since each center vertex takes $O(n^2)$.\\n\\n- Space complexity:\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\nLinear.\\n\\n# Code\\n```\\nclass Solution:\\n    # odd/even diameter couned individually\\n    def countSubgraphsForEachDiameter(self, n: int, edges: List[List[int]]) -> List[int]:\\n        adj = [[] for i in range(n)]\\n        for u,v in edges:\\n            adj[u-1].append(v-1)\\n            adj[v-1].append(u-1)\\n        def comb(p,q): # merge p and q, res[max(i,j)]+=p[i]*q[j]\\n            if len(q)<len(p): p,q = q,p\\n            res = [0]*len(q)\\n            res[0] = p[0]*q[0]\\n            for i in range(1,len(p)): p[i] += p[i-1]\\n            for i in range(1,len(q)): q[i] += q[i-1]\\n            for i in range(1,len(p)):\\n                res[i] = p[i]*q[i]-p[i-1]*q[i-1]\\n            for i in range(len(p),len(q)):\\n                res[i] = (q[i]-q[i-1])*p[-1]\\n            return res\\n            \\n        def dfs(r,p): # num of subtree rooted at r with given depth\\n            d = [1]\\n            for v in adj[r]:\\n                if v==p: continue\\n                t = [1]+dfs(v,r)\\n                d = comb(t,d)\\n            return d\\n        #end dfs\\n        ans = [0]*n\\n        # odd diameter with (u,v) as center edge\\n        for u,v in edges:\\n            u -= 1; v-=1\\n            p = dfs(u,v)\\n            q = dfs(v,u)\\n            for i in range(min(len(p),len(q))):\\n                ans[i+i+1] += p[i]*q[i]\\n        #even diamter with v as center vertex\\n        for v in range(n): \\n            if len(adj[v])==1: continue \\n            tree = [1]+dfs(adj[v][0],v) #tree with depth\\n            curr = [0]*n\\n            for u in adj[v][1:]:\\n                q = [1]+dfs(u,v)\\n                # curr tree + new small\\n                j = 1; t = q[1]+1 # prefix sum of q\\n                for i in range(4,n,2):\\n                    while j+1<min(i//2,len(q)):\\n                        j += 1; t += q[j]\\n                    curr[i] *= t\\n                # curr tree + same height\\n                for i in range(min(len(tree),len(q))):\\n                    curr[i+i] += tree[i]*q[i]\\n                tree = comb(tree,q)\\n            for i in range(2,n,2):\\n                ans[i] += curr[i]\\n        #end\\n        return ans[1:]\\n\\n\\n```\\n",
+        "buggy_code": "class Solution:\n    def countSubgraphsForEachDiameter(self, n: int, edges: List[List[int]]) -> List[int]:\n        adj = [[] for i in range(n)]\n        for u,v in edges:\n            adj[u-1].append(v-1)\n            adj[v-1].append(u-1)\n        def comb(p,q):\n            if len(q)<len(p): p,q = q,p\n            res = [0]*len(q)\n            res[0] = p[0]*q[0]\n            for i in range(1,len(p)): p[i] += p[i-1]\n            for i in range(1,len(q)): q[i] += q[i-1]\n            for i in range(1,len(p)):\n                res[i] = p[i]*q[i]-p[i-1]*q[i-1]\n            for i in range(len(p),len(q)):\n                res[i] = (q[i]-q[i-1])*p[-1]\n            return res\n        def dfs(r,p):\n            d = [1]\n            for v in undefined_list:\n                if v==p: continue\n                t = [1]+dfs(v,r)\n                d = comb(t,d)\n            return d\n        ans = [0]*n\n        for u,v in edges:\n            u -= 1; v-=1\n            p = dfs(u,v)\n            q = dfs(v,u)\n            for i in range(min(len(p),len(q))):\n                ans[i+i+1] += p[i]*q[i]\n        for v in range(n):\n            if len(adj[v])==1: continue\n            tree = [1]+dfs(adj[v][0],v)\n            curr = [0]*n\n            for u in adj[v][1:]:\n                q = [1]+dfs(u,v)\n                j = 1; t = q[1]+1\n                for i in range(4,n,2):\n                    while j+1<min(i//2,len(q)):\n                        j += 1; t += q[j]\n                    curr[i] *= t\n                for i in range(min(len(tree),len(q))):\n                    curr[i+i] += tree[i]*q[i]\n                tree = comb(tree,q)\n            for i in range(2,n,2):\n                ans[i] += curr[i]\n        return ans[1:]",
+        "bug_explanation": [
+            "The bug is in the dfs function, where it tries to iterate over an undefined list."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                20
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            20
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                20
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            20
+        ]
+    },
+    {
+        "instance_id": 3489,
+        "slug_id": 556,
+        "solution_id": 1,
+        "buggy_code_id": 2,
+        "slug": "max-points-on-a-line",
+        "language": "python3",
+        "category": [
+            "reference error"
+        ],
+        "subtype": [
+            "undefined objects"
+        ],
+        "question": "Given an array of points where points[i] = [xi, yi] represents a point on the X-Y plane, return the maximum number of points that lie on the same straight line.",
+        "examples": [
+            "Input: points = [[1,1],[2,2],[3,3]]\nOutput: 3",
+            "Input: points = [[1,1],[3,2],[5,3],[4,1],[2,3],[1,4]]\nOutput: 4"
+        ],
+        "constraints": "1 <= points.length <= 300\npoints[i].length == 2\n-104 <= xi, yi <= 104\nAll the points are unique.",
+        "release_time": 1673194328,
+        "level": "hard",
+        "correct_code": "from collections import defaultdict\nclass Solution:\n    def maxPoints(self, points: List[List[int]]) -> int:\n        N = len(points)\n        D = defaultdict(set)\n        if N <= 2:\n            return N\n        for i in range(N):\n            x1, y1 = points[i]\n            for j in range(i+1, N):\n                x2, y2 = points[j]\n                if y1 == y2:\n                    k1, k2 = 'inf', y1\n                elif x1 == x2:\n                    k1, k2 = x1, 'inf'\n                else:\n                    k1, k2 = (x1-x2)/(y2-y1), (x2*y1-x1*y2)/(y2-y1)\n                D[(k1,k2)].add(tuple(points[i]))\n                D[(k1,k2)].add(tuple(points[j]))\n        return max([len(i) for i in D.values()])",
+        "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\n\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\n\\n# Complexity\\n- Time complexity:\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- Space complexity:\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\nfrom collections import defaultdict\\nclass Solution:\\n    def maxPoints(self, points: List[List[int]]) -> int:\\n        N = len(points)\\n        D = defaultdict(set)\\n        if N <= 2:\\n            return N \\n        for i in range(N):\\n            x1, y1 = points[i]\\n            for j in range(i+1, N):\\n                x2, y2 = points[j]\\n                if y1 == y2:\\n                    k1, k2 = \\'inf\\', y1\\n                elif x1 == x2:\\n                    k1, k2 = x1, \\'inf\\'\\n                else:\\n                    k1, k2 = (x1-x2)/(y2-y1), (x2*y1-x1*y2)/(y2-y1)\\n                D[(k1,k2)].add(tuple(points[i]))\\n                D[(k1,k2)].add(tuple(points[j]))\\n        return max([len(i) for i in D.values()])\\n        \\n\\n```",
+        "buggy_code": "from collections import defaultdict\nclass Solution:\n    def maxPoints(self, points: unkonwnList[List[int]]) -> int:\n        N = len(points)\n        D = defaultdict(set)\n        if N <= 2:\n            return N\n        for i in range(N):\n            x1, y1 = points[i]\n            for j in range(i+1, N):\n                x2, y2 = points[j]\n                if y1 == y2:\n                    k1, k2 = 'inf', y1\n                elif x1 == x2:\n                    k1, k2 = x1, 'inf'\n                else:\n                    k1, k2 = (x1-x2)/(y2-y1), (x2*y1-x1*y2)/(y2-y1)\n                D[(k1,k2)].add(tuple(points[i]))\n                D[(k1,k2)].add(tuple(points[j]))\n        return max([len(i) for i in D.values()])",
+        "bug_explanation": [
+            "The bug is the unknown keyword \"unkonwnList\", it should be List instead."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                3
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            3
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                3
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            3
+        ]
+    },
+    {
+        "instance_id": 3310,
+        "slug_id": 559,
+        "solution_id": 1,
+        "buggy_code_id": 1,
+        "slug": "minimum-number-of-steps-to-make-two-strings-anagram-ii",
+        "language": "python3",
+        "category": [
+            "multiple error"
+        ],
+        "subtype": [
+            "triple"
+        ],
+        "question": "You are given two strings s and t. In one step, you can append any character to either s or t.\nReturn the minimum number of steps to make s and t anagrams of each other.\nAn anagram of a string is a string that contains the same characters with a different (or the same) ordering.",
+        "examples": [
+            "Input: s = \"leetcode\", t = \"coats\"\nOutput: 7\nExplanation: \n- In 2 steps, we can append the letters in \"as\" onto s = \"leetcode\", forming s = \"leetcodeas\".\n- In 5 steps, we can append the letters in \"leede\" onto t = \"coats\", forming t = \"coatsleede\".\n\"leetcodeas\" and \"coatsleede\" are now anagrams of each other.\nWe used a total of 2 + 5 = 7 steps.\nIt can be shown that there is no way to make them anagrams of each other with less than 7 steps.",
+            "Input: s = \"night\", t = \"thing\"\nOutput: 0\nExplanation: The given strings are already anagrams of each other. Thus, we do not need any further steps."
+        ],
+        "constraints": "1 <= s.length, t.length <= 2 * 105\ns and t consist of lowercase English letters.",
+        "release_time": 1674972392,
+        "level": "medium",
+        "correct_code": "class Solution:\n    def minSteps(self, s: str, t: str) -> int:\n        cnt1=Counter(s)\n        cnt2=Counter(t)\n        sm=0\n        cnt=cnt1-cnt2+(cnt2-cnt1)\n        for i in cnt.values():\n            sm+=i\n        return sm",
+        "solution_explanation": "\\n# Code\\n```\\nclass Solution:\\n    def minSteps(self, s: str, t: str) -> int:\\n        cnt1=Counter(s)\\n        cnt2=Counter(t)\\n        sm=0\\n        cnt=cnt1-cnt2+(cnt2-cnt1)\\n        for i in cnt.values():\\n            sm+=i\\n        return sm\\n```",
+        "buggy_code": "class Solution:\n    def minSteps(self, s: str, t: str) -> int:\n        cnt1=Counter(s)\n        cnt2=Counter(t)\n        sm=0\n        cnt=cnt1+cnt2\n        for i in undf_obj.values():\n            sm+=i\n        return sm",
+        "bug_explanation": [
+            "a mixture of operation error, undefined objects, parentheses mismatch"
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                6,
+                7
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            6,
+            7
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                6,
+                7
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            6,
+            7
+        ]
+    },
+    {
+        "instance_id": 3472,
+        "slug_id": 563,
+        "solution_id": 1,
+        "buggy_code_id": 2,
+        "slug": "decode-the-slanted-ciphertext",
+        "language": "python3",
+        "category": [
+            "reference error"
+        ],
+        "subtype": [
+            "undefined objects"
+        ],
+        "question": "A string originalText is encoded using a slanted transposition cipher to a string encodedText with the help of a matrix having a fixed number of rows rows.\noriginalText is placed first in a top-left to bottom-right manner.\n\nThe blue cells are filled first, followed by the red cells, then the yellow cells, and so on, until we reach the end of originalText. The arrow indicates the order in which the cells are filled. All empty cells are filled with ' '. The number of columns is chosen such that the rightmost column will not be empty after filling in originalText.\nencodedText is then formed by appending all characters of the matrix in a row-wise fashion.\n\nThe characters in the blue cells are appended first to encodedText, then the red cells, and so on, and finally the yellow cells. The arrow indicates the order in which the cells are accessed.\nFor example, if originalText = \"cipher\" and rows = 3, then we encode it in the following manner:\n\nThe blue arrows depict how originalText is placed in the matrix, and the red arrows denote the order in which encodedText is formed. In the above example, encodedText = \"ch ie pr\".\nGiven the encoded string encodedText and number of rows rows, return the original string originalText.\nNote: originalText does not have any trailing spaces ' '. The test cases are generated such that there is only one possible originalText.",
+        "examples": [
+            "Input: encodedText = \"ch   ie   pr\", rows = 3\nOutput: \"cipher\"\nExplanation: This is the same example described in the problem description.",
+            "Input: encodedText = \"iveo    eed   l te   olc\", rows = 4\nOutput: \"i love leetcode\"\nExplanation: The figure above denotes the matrix that was used to encode originalText. \nThe blue arrows show how we can find originalText from encodedText.",
+            "Input: encodedText = \"coding\", rows = 1\nOutput: \"coding\"\nExplanation: Since there is only 1 row, both originalText and encodedText are the same."
+        ],
+        "constraints": "0 <= encodedText.length <= 106\nencodedText consists of lowercase English letters and ' ' only.\nencodedText is a valid encoding of some originalText that does not have trailing spaces.\n1 <= rows <= 1000\nThe testcases are generated such that there is only one possible originalText.",
+        "release_time": 1681219442,
+        "level": "medium",
+        "correct_code": "class Solution:\n    def decodeCiphertext(self, encoded_text: str, rows: int) -> str:\n        if rows == 1:\n            return encoded_text\n        N = len(encoded_text)\n        cols = N // rows\n        i, j, k = 0, 0, 0\n        original_text = []\n        while k < N:\n            original_text.append(encoded_text[k])\n            i += 1\n            if i == rows:\n                i = 0\n                j += 1\n            k = i*(cols + 1) + j\n        return ''.join(original_text).rstrip()",
+        "solution_explanation": "![Capture d\\u2019\\xE9cran (96).png](https://assets.leetcode.com/users/images/3e9f8a31-b0d3-4995-ae49-64d20c8c39d1_1681219407.2042663.png)\\n\\n\\n# Complexity\\n- Time complexity: $$O(n)$$\\n\\n- Space complexity: $$O(n)$$\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\nclass Solution:\\n    def decodeCiphertext(self, encoded_text: str, rows: int) -> str:\\n        if rows == 1:\\n            return encoded_text\\n\\n        N = len(encoded_text)\\n        cols = N // rows\\n        i, j, k = 0, 0, 0\\n        original_text = []\\n\\n        while k < N:\\n            original_text.append(encoded_text[k])\\n            i += 1\\n            if i == rows:\\n                i = 0\\n                j += 1\\n            k = i*(cols + 1) + j\\n\\n        return \\'\\'.join(original_text).rstrip()\\n```",
+        "buggy_code": "class Solution:\n    def decodeCiphertext(self, encoded_text: str, rows: int) -> str:\n        if rows == 1:\n            return encoded_text\n        N = len(encoded_text)\n        cols = non_existing_variable // rows\n        i, j, k = 0, 0, 0\n        original_text = []\n        while k < N:\n            original_text.append(encoded_text[k])\n            i += 1\n            if i == rows:\n                i = 0\n                j += 1\n            k = i*(cols + 1) + j\n        return ''.join(original_text).rstrip()",
+        "bug_explanation": [
+            "The variable named 'non_existing_variable' is never defined before it's used, causing a NameError."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                6
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            6
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                6
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            6
+        ]
+    },
+    {
+        "instance_id": 3475,
+        "slug_id": 578,
+        "solution_id": 1,
+        "buggy_code_id": 1,
+        "slug": "replace-elements-in-an-array",
+        "language": "python3",
+        "category": [
+            "reference error"
+        ],
+        "subtype": [
+            "undefined objects"
+        ],
+        "question": "You are given a 0-indexed array nums that consists of n distinct positive integers. Apply m operations to this array, where in the ith operation you replace the number operations[i][0] with operations[i][1].\nIt is guaranteed that in the ith operation:\n\noperations[i][0] exists in nums.\noperations[i][1] does not exist in nums.\n\nReturn the array obtained after applying all the operations.",
+        "examples": [
+            "Input: nums = [1,2,4,6], operations = [[1,3],[4,7],[6,1]]\nOutput: [3,2,7,1]\nExplanation: We perform the following operations on nums:\n- Replace the number 1 with 3. nums becomes [3,2,4,6].\n- Replace the number 4 with 7. nums becomes [3,2,7,6].\n- Replace the number 6 with 1. nums becomes [3,2,7,1].\nWe return the final array [3,2,7,1].",
+            "Input: nums = [1,2], operations = [[1,3],[2,1],[3,2]]\nOutput: [2,1]\nExplanation: We perform the following operations to nums:\n- Replace the number 1 with 3. nums becomes [3,2].\n- Replace the number 2 with 1. nums becomes [3,1].\n- Replace the number 3 with 2. nums becomes [2,1].\nWe return the array [2,1]."
+        ],
+        "constraints": "n == nums.length\nm == operations.length\n1 <= n, m <= 105\nAll the values of nums are distinct.\noperations[i].length == 2\n1 <= nums[i], operations[i][0], operations[i][1] <= 106\noperations[i][0] will exist in nums when applying the ith operation.\noperations[i][1] will not exist in nums when applying the ith operation.",
+        "release_time": 1687932229,
+        "level": "medium",
+        "correct_code": "class Solution:\n  def arrayChange(self, nums: List[int], operations: List[List[int]]) -> List[int]:\n    index_map = defaultdict(int)\n    for i, n in enumerate(nums):\n      index_map[n] = i\n    for op in operations:\n      n1, n2 = op\n      nums[index_map[n1]] = n2\n      index_map[n2] = index_map[n1]\n    return nums",
+        "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\n\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\n\\n# Complexity\\n- Time complexity:\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- Space complexity:\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\nclass Solution:\\n  def arrayChange(self, nums: List[int], operations: List[List[int]]) -> List[int]:\\n    index_map = defaultdict(int)\\n    for i, n in enumerate(nums):\\n      index_map[n] = i\\n    \\n    for op in operations:\\n      n1, n2 = op\\n      nums[index_map[n1]] = n2\\n      index_map[n2] = index_map[n1]\\n    \\n    return nums\\n\\n```",
+        "buggy_code": "class Solution:\n  def arrayChange(self, nums: List[int], operations: List[List[int]]) -> List[int]:\n    index_map = defaultdict(int)\n    for i, n in enumerate(nums):\n      index_map[n] = i\n    for op in operations:\n      n1, n2 = op\n      nums[index_map[n1]] = n2\n      new_obj = UndefinedObject()\n    return nums",
+        "bug_explanation": [
+            "The bug is that UndefinedObject() is not defined anywhere in the code."
+        ],
+        "reverse_label_details": {
+            "added": [],
+            "removed": [],
+            "modified": [
+                9
+            ],
+            "deleted_marker": []
+        },
+        "reverse_labels": [
+            9
+        ],
+        "label_details": {
+            "added": [],
+            "modified": [
+                9
+            ],
+            "removed": [],
+            "deleted_marker": []
+        },
+        "labels": [
+            9
+        ]
+    }
+]

@@ -2821,10 +2821,12 @@
         "language": "cpp",
         "category": [
             "multiple error",
+            "multiple error",
             "multiple error"
         ],
         "subtype": [
             "triple",
+            "quadruple",
             "quadruple"
         ],
         "question": "Write a function to find the longest common prefix string amongst an array of strings.\nIf there is no common prefix, return an empty string \"\".",
@@ -2840,7 +2842,8 @@
         "buggy_code": "class Solution {\npublic:\n    string longestCommonPrefix(vector<string>& str) {\n        sort(str.begin(), str.end());\n        string ans=\";\n        for(int i=0;i<=str[0].length();i++) {\n            if(str[0][i]!=str[str.size()][i])\n                break;\n            ans+=str[0][i];\n        }\n        return ans;\n    }\n};",
         "bug_explanation": [
             "a mixture of indexing error, unclosed string, conditional statement error",
-            "a mixture of indexing error, unclosed string, conditional statement error, colon missing"
+            "a mixture of indexing error, unclosed string, conditional statement error, colon missing",
+            "a mixture of indexing error, unclosed string, conditional statement error, parentheses mismatch"
         ],
         "reverse_label_details": {
             "added": [],
@@ -3038,66 +3041,6 @@
         ],
         "compilable": false,
         "compile_message": "./cpp_work_dir\\885.cpp: In member function 'std::string Solution::longestCommonPrefix(std::vector<std::__cxx11::basic_string<char> >&)':\n./cpp_work_dir\\885.cpp:47:22: warning: comparison of integer expressions of different signedness: 'int' and 'std::__cxx11::basic_string<char>::size_type' {aka 'long long unsigned int'} [-Wsign-compare]\n   47 |         for(int i=0;i<=str[0].length();i) {\n      |                     ~^~~~~~~~~~~~~~~~~\n./cpp_work_dir\\885.cpp:47:40: warning: for increment expression has no effect [-Wunused-value]\n   47 |         for(int i=0;i<=str[0].length();i) {\n      |                                        ^\n./cpp_work_dir\\885.cpp:48:45: error: expected ')' before ']' token\n   48 |             if(str[0][i]!=str[str.size()][i]]\n      |                                             ^\n./cpp_work_dir\\885.cpp:48:15: note: to match this '('\n   48 |             if(str[0][i]!=str[str.size()][i]]\n      |               ^\n./cpp_work_dir\\885.cpp:48:45: error: expected primary-expression before ']' token\n   48 |             if(str[0][i]!=str[str.size()][i]]\n      |                                             ^\n"
-    },
-    {
-        "instance_id": 1051,
-        "slug_id": 13,
-        "solution_id": 1,
-        "buggy_code_id": 27,
-        "slug": "longest-common-prefix",
-        "language": "cpp",
-        "category": [
-            "multiple error"
-        ],
-        "subtype": [
-            "quadruple"
-        ],
-        "question": "Write a function to find the longest common prefix string amongst an array of strings.\nIf there is no common prefix, return an empty string \"\".",
-        "examples": [
-            "Input: strs = [\"flower\",\"flow\",\"flight\"]\nOutput: \"fl\"",
-            "Input: strs = [\"dog\",\"racecar\",\"car\"]\nOutput: \"\"\nExplanation: There is no common prefix among the input strings."
-        ],
-        "constraints": "1 <= strs.length <= 200\n0 <= strs[i].length <= 200\nstrs[i] consists of only lowercase English letters.",
-        "release_time": 1692119515,
-        "level": "easy",
-        "correct_code": "class Solution {\npublic:\n    string longestCommonPrefix(vector<string>& str) {\n        sort(str.begin(), str.end());\n        string ans=\"\";\n        for(int i=0;i<str[0].length();i++) {\n            if(str[0][i]!=str[str.size()-1][i])\n                break;\n            ans+=str[0][i];\n        }\n        return ans;\n    }\n};",
-        "solution_explanation": "# Approach\\n<!-- Describe your approach to solving the problem. -->\\nWhen you sort an array, it is enough to check for the common characters of the the first & last string of the sorted vector.\\n\\n# Code\\n```\\nclass Solution {\\npublic:\\n    string longestCommonPrefix(vector<string>& str) \\n    {\\n        sort(str.begin(), str.end()); //sorting the array\\n        string ans=\"\"; //creating a new empty string to store the common prefixes\\n        for(int i=0;i<str[0].length();i++) // max iterations = length of the first string\\n        {\\n            if(str[0][i]!=str[str.size()-1][i]) // checking the characters of the first and last string\\n                break;\\n            ans+=str[0][i]; // concatinate if the characters are matching\\n        }\\n        return ans;\\n    }\\n};\\n```",
-        "buggy_code": "class Solution {\npublic:\n    string longestCommonPrefix(vector<string>& str) {\n        sort(str.begin(), str.end());\n        string ans=\";\n        for(int i=0;i<=str[0].length();i++) {\n            if(str[0][i]!=str[str.size()][i])\n                break;\n            ans+=str[0][i];\n        }\n        return ans;\n    }\n};",
-        "bug_explanation": [
-            "a mixture of indexing error, unclosed string, conditional statement error, parentheses mismatch"
-        ],
-        "reverse_label_details": {
-            "added": [],
-            "removed": [],
-            "modified": [
-                5,
-                6,
-                7
-            ],
-            "deleted_marker": []
-        },
-        "reverse_labels": [
-            5,
-            6,
-            7
-        ],
-        "label_details": {
-            "added": [],
-            "modified": [
-                5,
-                6,
-                7
-            ],
-            "removed": [],
-            "deleted_marker": []
-        },
-        "labels": [
-            5,
-            6,
-            7
-        ],
-        "compilable": false,
-        "compile_message": "./cpp_work_dir\\1051.cpp:46:20: warning: missing terminating \" character\n   46 |         string ans=\";\n      |                    ^\n./cpp_work_dir\\1051.cpp:46:20: error: missing terminating \" character\n   46 |         string ans=\";\n      |                    ^~\n./cpp_work_dir\\1051.cpp: In member function 'std::string Solution::longestCommonPrefix(std::vector<std::__cxx11::basic_string<char> >&)':\n./cpp_work_dir\\1051.cpp:47:9: error: expected primary-expression before 'for'\n   47 |         for(int i=0;i<=str[0].length();i++) {\n      |         ^~~\n./cpp_work_dir\\1051.cpp:47:21: error: 'i' was not declared in this scope\n   47 |         for(int i=0;i<=str[0].length();i++) {\n      |                     ^\n"
     },
     {
         "instance_id": 1105,
@@ -5288,10 +5231,12 @@
         "slug": "largest-substring-between-two-equal-characters",
         "language": "cpp",
         "category": [
+            "multiple error",
             "multiple error"
         ],
         "subtype": [
-            "triple"
+            "triple",
+            "quadruple"
         ],
         "question": "Given a string s, return the length of the longest substring between two equal characters, excluding the two characters. If there is no such substring return -1.\nA substring is a contiguous sequence of characters within a string.",
         "examples": [
@@ -5306,7 +5251,8 @@
         "solution_explanation": "# Complexity\\n- Time complexity:O(n)\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- Space complexity:O(1)\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\nclass Solution {\\npublic:\\n    int maxLengthBetweenEqualCharacters(string s) {\\n        int v[26];\\n        memset(v,-1,sizeof v);\\n        int ans=-1;\\n        for(int i=0;i<s.size();i++){\\n            if(v[s[i]-\\'a\\']==-1){\\n                v[s[i]-\\'a\\']=i;\\n            }\\n            int res=i-v[s[i]-\\'a\\']-1;\\n            ans=max(ans,res);\\n        }\\n        return ans;\\n    }\\n};\\n```",
         "buggy_code": "class Solution {\npublic:\n    int maxLengthBetweenEqualCharacters(string s) {\n        int v[26];\n        memset(v,-1,sizeof v);\n        int ans=-1;\n            if(v[s[i]-'a']==-1){\n                v[s[i]-'a' \"=i;\n            }\n            int res= computeResult(i, v, s);\n            ans=max(ans,res);\n        }\n        return ans;\n    }\n};",
         "bug_explanation": [
-            "a mixture of wrong comment mark, unclosed string, undefined methods"
+            "a mixture of wrong comment mark, unclosed string, undefined methods",
+            "a mixture of wrong comment mark, unclosed string, conditional statement error, undefined methods"
         ],
         "reverse_label_details": {
             "added": [
@@ -5405,71 +5351,6 @@
         ],
         "compilable": false,
         "compile_message": "./cpp_work_dir\\686.cpp:50:28: warning: missing terminating \" character\n   50 |                 v[s[i]-'a' \"=i;\n      |                            ^\n./cpp_work_dir\\686.cpp:50:28: error: missing terminating \" character\n   50 |                 v[s[i]-'a' \"=i;\n      |                            ^~~~\n./cpp_work_dir\\686.cpp: In member function 'int Solution::maxLengthBetweenEqualCharacters(std::string)':\n./cpp_work_dir\\686.cpp:48:22: warning: comparison of integer expressions of different signedness: 'int' and 'std::__cxx11::basic_string<char>::size_type' {aka 'long long unsigned int'} [-Wsign-compare]\n   48 |         for(int i=0;i<=s.size();i++){\n      |                     ~^~~~~~~~~~\n./cpp_work_dir\\686.cpp:51:13: error: expected ']' before '}' token\n   51 |             }\n      |             ^\n./cpp_work_dir\\686.cpp:51:13: error: expected ';' before '}' token\n./cpp_work_dir\\686.cpp:52:22: error: 'computeResult' was not declared in this scope\n   52 |             int res= computeResult(i, v, s);\n      |                      ^~~~~~~~~~~~~\n"
-    },
-    {
-        "instance_id": 1085,
-        "slug_id": 21,
-        "solution_id": 1,
-        "buggy_code_id": 14,
-        "slug": "largest-substring-between-two-equal-characters",
-        "language": "cpp",
-        "category": [
-            "multiple error"
-        ],
-        "subtype": [
-            "quadruple"
-        ],
-        "question": "Given a string s, return the length of the longest substring between two equal characters, excluding the two characters. If there is no such substring return -1.\nA substring is a contiguous sequence of characters within a string.",
-        "examples": [
-            "Input: s = \"aa\"\nOutput: 0\nExplanation: The optimal substring here is an empty substring between the two 'a's.",
-            "Input: s = \"abca\"\nOutput: 2\nExplanation: The optimal substring here is \"bc\".",
-            "Input: s = \"cbzxy\"\nOutput: -1\nExplanation: There are no characters that appear twice in s."
-        ],
-        "constraints": "1 <= s.length <= 300\ns contains only lowercase English letters.",
-        "release_time": 1673405367,
-        "level": "easy",
-        "correct_code": "class Solution {\npublic:\n    int maxLengthBetweenEqualCharacters(string s) {\n        int v[26];\n        memset(v,-1,sizeof v);\n        int ans=-1;\n        for(int i=0;i<s.size();i++){\n            if(v[s[i]-'a']==-1){\n                v[s[i]-'a']=i;\n            }\n            int res=i-v[s[i]-'a']-1;\n            ans=max(ans,res);\n        }\n        return ans;\n    }\n};",
-        "solution_explanation": "# Complexity\\n- Time complexity:O(n)\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- Space complexity:O(1)\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\nclass Solution {\\npublic:\\n    int maxLengthBetweenEqualCharacters(string s) {\\n        int v[26];\\n        memset(v,-1,sizeof v);\\n        int ans=-1;\\n        for(int i=0;i<s.size();i++){\\n            if(v[s[i]-\\'a\\']==-1){\\n                v[s[i]-\\'a\\']=i;\\n            }\\n            int res=i-v[s[i]-\\'a\\']-1;\\n            ans=max(ans,res);\\n        }\\n        return ans;\\n    }\\n};\\n```",
-        "buggy_code": "class Solution {\npublic:\n    int maxLengthBetweenEqualCharacters(string s) {\n        int v[26];\n        memset(v,-1,sizeof v);\n        int ans=-1;\n            if(v[s[i]-'a']==-1){\n                v[s[i]-'a' \"=i;\n            }\n            int res= computeResult(i, v, s);\n            ans=max(ans,res);\n        }\n        return ans;\n    }\n};",
-        "bug_explanation": [
-            "a mixture of wrong comment mark, unclosed string, conditional statement error, undefined methods"
-        ],
-        "reverse_label_details": {
-            "added": [
-                7
-            ],
-            "removed": [],
-            "modified": [
-                9,
-                11
-            ],
-            "deleted_marker": []
-        },
-        "reverse_labels": [
-            7,
-            9,
-            11
-        ],
-        "label_details": {
-            "added": [],
-            "modified": [
-                8,
-                10
-            ],
-            "removed": [
-                7
-            ],
-            "deleted_marker": [
-                7
-            ]
-        },
-        "labels": [
-            7,
-            8,
-            10
-        ],
-        "compilable": false,
-        "compile_message": "./cpp_work_dir\\1085.cpp:49:28: warning: missing terminating \" character\n   49 |                 v[s[i]-'a' \"=i;\n      |                            ^\n./cpp_work_dir\\1085.cpp:49:28: error: missing terminating \" character\n   49 |                 v[s[i]-'a' \"=i;\n      |                            ^~~~\n./cpp_work_dir\\1085.cpp:54:9: error: expected unqualified-id before 'return'\n   54 |         return ans;\n      |         ^~~~~~\n./cpp_work_dir\\1085.cpp:55:6: error: expected ';' after class definition\n   55 |     }\n      |      ^\n      |      ;\n./cpp_work_dir\\1085.cpp: In member function 'int Solution::maxLengthBetweenEqualCharacters(std::string)':\n./cpp_work_dir\\1085.cpp:48:20: error: 'i' was not declared in this scope\n   48 |             if(v[s[i]-'a']==-1){\n      |                    ^\n./cpp_work_dir\\1085.cpp:50:13: error: expected ']' before '}' token\n   50 |             }\n      |             ^\n./cpp_work_dir\\1085.cpp:51:36: error: 'i' was not declared in this scope\n   51 |             int res= computeResult(i, v, s);\n      |                                    ^\n./cpp_work_dir\\1085.cpp:51:22: error: 'computeResult' was not declared in this scope\n   51 |             int res= computeResult(i, v, s);\n      |                      ^~~~~~~~~~~~~\n./cpp_work_dir\\1085.cpp:53:9: warning: no return statement in function returning non-void [-Wreturn-type]\n   53 |         }\n      |         ^\n./cpp_work_dir\\1085.cpp: At global scope:\n./cpp_work_dir\\1085.cpp:56:1: error: expected declaration before '}' token\n   56 | };\n      | ^\n"
     },
     {
         "instance_id": 1136,
@@ -5585,10 +5466,12 @@
         "slug": "merge-two-binary-trees",
         "language": "cpp",
         "category": [
+            "syntax error",
             "syntax error"
         ],
         "subtype": [
-            "illegal separation"
+            "illegal separation",
+            "missing colons"
         ],
         "question": "You are given two binary trees root1 and root2.\nImagine that when you put one of them to cover the other, some nodes of the two trees are overlapped while the others are not. You need to merge the two trees into a new binary tree. The merge rule is that if two nodes overlap, then sum node values up as the new value of the merged node. Otherwise, the NOT null node will be used as the node of the new tree.\nReturn the merged tree.\nNote: The merging process must start from the root nodes of both trees.",
         "examples": [
@@ -5602,7 +5485,8 @@
         "solution_explanation": "\\n# Code\\n```\\n/**\\n * Definition for a binary tree node.\\n * struct TreeNode {\\n *     int val;\\n *     TreeNode *left;\\n *     TreeNode *right;\\n *     TreeNode() : val(0), left(nullptr), right(nullptr) {}\\n *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\\n *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}\\n * };\\n */\\nclass Solution {\\npublic:\\n    TreeNode* mergeTrees(TreeNode* t1, TreeNode* t2) {\\n        if ( t1 && t2 ) {\\n            TreeNode * root = new TreeNode(t1->val + t2->val);\\n            root->left = mergeTrees(t1->left, t2->left);\\n            root->right = mergeTrees(t1->right, t2->right);\\n            return root;\\n        } else {\\n            return t1 ? t1 : t2;\\n        }\\n    }\\n};\\n```\\nPlease **UPVOTE** if it helps \\u2764\\uFE0F\\uD83D\\uDE0A\\nThank You and Happy To Help You!!",
         "buggy_code": "class Solution {\npublic:\n    TreeNode* mergeTrees(TreeNode* t1, TreeNode* t2) {\n        if ( t1 && t2 ) {\n            TreeNode * root = new TreeNode(t1->val + t2->val);\n            root->left = mergeTrees(t1->left, t2->left)\n            root->right = mergeTrees(t1->right, t2->right);\n            return root;\n        } else {\n            return t1 ? t1 : t2;\n        }\n    }\n};",
         "bug_explanation": [
-            "The semicolon is missing after the statement where root->left is assigned, causing a syntax error."
+            "The semicolon is missing after the statement where root->left is assigned, causing a syntax error.",
+            "The missing semicolon after mergeTrees(t1->left, t2->left) causes a compilation error."
         ],
         "reverse_label_details": {
             "added": [],
@@ -5740,58 +5624,6 @@
         ],
         "compilable": false,
         "compile_message": "./cpp_work_dir\\516.cpp: In member function 'TreeNode* Solution::mergeTrees(TreeNode*, TreeNode*)':\n./cpp_work_dir\\516.cpp:48:13: error: expected ';' before 'root'\n   48 |             root->right = mergeTrees(t1->right, t2->left);\n      |             ^~~~\n"
-    },
-    {
-        "instance_id": 749,
-        "slug_id": 22,
-        "solution_id": 1,
-        "buggy_code_id": 5,
-        "slug": "merge-two-binary-trees",
-        "language": "cpp",
-        "category": [
-            "syntax error"
-        ],
-        "subtype": [
-            "missing colons"
-        ],
-        "question": "You are given two binary trees root1 and root2.\nImagine that when you put one of them to cover the other, some nodes of the two trees are overlapped while the others are not. You need to merge the two trees into a new binary tree. The merge rule is that if two nodes overlap, then sum node values up as the new value of the merged node. Otherwise, the NOT null node will be used as the node of the new tree.\nReturn the merged tree.\nNote: The merging process must start from the root nodes of both trees.",
-        "examples": [
-            "Input: root1 = [1,3,2,5], root2 = [2,1,3,null,4,null,7]\nOutput: [3,4,5,5,4,null,7]",
-            "Input: root1 = [1], root2 = [1,2]\nOutput: [2,2]"
-        ],
-        "constraints": "The number of nodes in both trees is in the range [0, 2000].\n-104 <= Node.val <= 104",
-        "release_time": 1673784101,
-        "level": "easy",
-        "correct_code": "class Solution {\npublic:\n    TreeNode* mergeTrees(TreeNode* t1, TreeNode* t2) {\n        if ( t1 && t2 ) {\n            TreeNode * root = new TreeNode(t1->val + t2->val);\n            root->left = mergeTrees(t1->left, t2->left);\n            root->right = mergeTrees(t1->right, t2->right);\n            return root;\n        } else {\n            return t1 ? t1 : t2;\n        }\n    }\n};",
-        "solution_explanation": "\\n# Code\\n```\\n/**\\n * Definition for a binary tree node.\\n * struct TreeNode {\\n *     int val;\\n *     TreeNode *left;\\n *     TreeNode *right;\\n *     TreeNode() : val(0), left(nullptr), right(nullptr) {}\\n *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\\n *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}\\n * };\\n */\\nclass Solution {\\npublic:\\n    TreeNode* mergeTrees(TreeNode* t1, TreeNode* t2) {\\n        if ( t1 && t2 ) {\\n            TreeNode * root = new TreeNode(t1->val + t2->val);\\n            root->left = mergeTrees(t1->left, t2->left);\\n            root->right = mergeTrees(t1->right, t2->right);\\n            return root;\\n        } else {\\n            return t1 ? t1 : t2;\\n        }\\n    }\\n};\\n```\\nPlease **UPVOTE** if it helps \\u2764\\uFE0F\\uD83D\\uDE0A\\nThank You and Happy To Help You!!",
-        "buggy_code": "class Solution {\npublic:\n    TreeNode* mergeTrees(TreeNode* t1, TreeNode* t2) {\n        if ( t1 && t2 ) {\n            TreeNode * root = new TreeNode(t1->val + t2->val);\n            root->left = mergeTrees(t1->left, t2->left)\n            root->right = mergeTrees(t1->right, t2->right);\n            return root;\n        } else {\n            return t1 ? t1 : t2;\n        }\n    }\n};",
-        "bug_explanation": [
-            "The missing semicolon after mergeTrees(t1->left, t2->left) causes a compilation error."
-        ],
-        "reverse_label_details": {
-            "added": [],
-            "removed": [],
-            "modified": [
-                6
-            ],
-            "deleted_marker": []
-        },
-        "reverse_labels": [
-            6
-        ],
-        "label_details": {
-            "added": [],
-            "modified": [
-                6
-            ],
-            "removed": [],
-            "deleted_marker": []
-        },
-        "labels": [
-            6
-        ],
-        "compilable": false,
-        "compile_message": "./cpp_work_dir\\749.cpp: In member function 'TreeNode* Solution::mergeTrees(TreeNode*, TreeNode*)':\n./cpp_work_dir\\749.cpp:48:13: error: expected ';' before 'root'\n   48 |             root->right = mergeTrees(t1->right, t2->right);\n      |             ^~~~\n"
     },
     {
         "instance_id": 1044,
@@ -24656,10 +24488,12 @@
         "slug": "plus-one",
         "language": "cpp",
         "category": [
+            "multiple error",
             "multiple error"
         ],
         "subtype": [
-            "double"
+            "double",
+            "triple"
         ],
         "question": "You are given a large integer represented as an integer array digits, where each digits[i] is the ith digit of the integer. The digits are ordered from most significant to least significant in left-to-right order. The large integer does not contain any leading 0's.\nIncrement the large integer by one and return the resulting array of digits.",
         "examples": [
@@ -24674,7 +24508,8 @@
         "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\nsimple iterative approach.\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\nIterated all index from the end , then manually checked for 0th index and did the needful.\\n\\n# Complexity\\n- Time complexity: O(n)\\n<!-- Add your time complexity here, e.g. $$O(n)$$ --> \\n\\n\\n# Code\\n```\\nclass Solution {\\npublic:\\n    vector<int> plusOne(vector<int>& digits) {\\n        int n=digits.size();\\n        digits[n-1]++;\\n        for(int i=n-1;i>=1;i--)\\n        {\\n            if(digits[i]>9)\\n            {\\n                digits[i]%=10;\\n                digits[i-1]++;\\n            }\\n        }\\n        if(digits[0]>9)\\n        {\\n            digits.insert(digits.begin(),1);\\n            digits[1]%=10;\\n        }\\n        return digits;\\n    }\\n};\\n```",
         "buggy_code": "class Solution {\npublic:\n    vector<int> plusOne(vector<int>& digits) {\n        int n=digits.size();\n        digits[n]++;\n        for(int i=n-1;i>=1;i--) {\n            if(digits[i]>9) {\n                digits[i]%=10;\n                digits[i-1]++;\n            }\n        }\n        if(digits[0]>9) {\n            digits.insert(digits.begin(),1);\n            digits[1]%=10;\n        }\n        return printNumbers(digits);\n    }\n};",
         "bug_explanation": [
-            "a mixture of operation error, undefined methods"
+            "a mixture of operation error, undefined methods",
+            "a mixture of indexing error, operation error, undefined methods"
         ],
         "reverse_label_details": {
             "added": [],
@@ -24757,63 +24592,6 @@
         ],
         "compilable": false,
         "compile_message": "./cpp_work_dir\\345.cpp: In member function 'std::vector<int> Solution::plusOne(std::vector<int>&)':\n./cpp_work_dir\\345.cpp:45:9: error: expected primary-expression before '/' token\n   45 |         /int n=digits.size();\n      |         ^\n./cpp_work_dir\\345.cpp:45:10: error: expected primary-expression before 'int'\n   45 |         /int n=digits.size();\n      |          ^~~\n./cpp_work_dir\\345.cpp:46:16: error: 'n' was not declared in this scope\n   46 |         digits[n-1]++;\n      |                ^\n"
-    },
-    {
-        "instance_id": 657,
-        "slug_id": 105,
-        "solution_id": 1,
-        "buggy_code_id": 4,
-        "slug": "plus-one",
-        "language": "cpp",
-        "category": [
-            "multiple error"
-        ],
-        "subtype": [
-            "triple"
-        ],
-        "question": "You are given a large integer represented as an integer array digits, where each digits[i] is the ith digit of the integer. The digits are ordered from most significant to least significant in left-to-right order. The large integer does not contain any leading 0's.\nIncrement the large integer by one and return the resulting array of digits.",
-        "examples": [
-            "Input: digits = [1,2,3]\nOutput: [1,2,4]\nExplanation: The array represents the integer 123.\nIncrementing by one gives 123 + 1 = 124.\nThus, the result should be [1,2,4].",
-            "Input: digits = [4,3,2,1]\nOutput: [4,3,2,2]\nExplanation: The array represents the integer 4321.\nIncrementing by one gives 4321 + 1 = 4322.\nThus, the result should be [4,3,2,2].",
-            "Input: digits = [9]\nOutput: [1,0]\nExplanation: The array represents the integer 9.\nIncrementing by one gives 9 + 1 = 10.\nThus, the result should be [1,0]."
-        ],
-        "constraints": "1 <= digits.length <= 100\n0 <= digits[i] <= 9\ndigits does not contain any leading 0's.",
-        "release_time": 1691775412,
-        "level": "easy",
-        "correct_code": "class Solution {\npublic:\n    vector<int> plusOne(vector<int>& digits) {\n        int n=digits.size();\n        digits[n-1]++;\n        for(int i=n-1;i>=1;i--) {\n            if(digits[i]>9) {\n                digits[i]%=10;\n                digits[i-1]++;\n            }\n        }\n        if(digits[0]>9) {\n            digits.insert(digits.begin(),1);\n            digits[1]%=10;\n        }\n        return digits;\n    }\n};",
-        "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\nsimple iterative approach.\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\nIterated all index from the end , then manually checked for 0th index and did the needful.\\n\\n# Complexity\\n- Time complexity: O(n)\\n<!-- Add your time complexity here, e.g. $$O(n)$$ --> \\n\\n\\n# Code\\n```\\nclass Solution {\\npublic:\\n    vector<int> plusOne(vector<int>& digits) {\\n        int n=digits.size();\\n        digits[n-1]++;\\n        for(int i=n-1;i>=1;i--)\\n        {\\n            if(digits[i]>9)\\n            {\\n                digits[i]%=10;\\n                digits[i-1]++;\\n            }\\n        }\\n        if(digits[0]>9)\\n        {\\n            digits.insert(digits.begin(),1);\\n            digits[1]%=10;\\n        }\\n        return digits;\\n    }\\n};\\n```",
-        "buggy_code": "class Solution {\npublic:\n    vector<int> plusOne(vector<int>& digits) {\n        int n=digits.size();\n        digits[n]++;\n        for(int i=n-1;i>=1;i--) {\n            if(digits[i]>9) {\n                digits[i]%=10;\n                digits[i-1]++;\n            }\n        }\n        if(digits[0]>9) {\n            digits.insert(digits.begin(),1);\n            digits[1]%=10;\n        }\n        return printNumbers(digits);\n    }\n};",
-        "bug_explanation": [
-            "a mixture of indexing error, operation error, undefined methods"
-        ],
-        "reverse_label_details": {
-            "added": [],
-            "removed": [],
-            "modified": [
-                5,
-                16
-            ],
-            "deleted_marker": []
-        },
-        "reverse_labels": [
-            5,
-            16
-        ],
-        "label_details": {
-            "added": [],
-            "modified": [
-                5,
-                16
-            ],
-            "removed": [],
-            "deleted_marker": []
-        },
-        "labels": [
-            5,
-            16
-        ],
-        "compilable": false,
-        "compile_message": "./cpp_work_dir\\657.cpp: In member function 'std::vector<int> Solution::plusOne(std::vector<int>&)':\n./cpp_work_dir\\657.cpp:57:16: error: 'printNumbers' was not declared in this scope\n   57 |         return printNumbers(digits);\n      |                ^~~~~~~~~~~~\n"
     },
     {
         "instance_id": 931,
@@ -25555,10 +25333,12 @@
         "slug": "array-with-elements-not-equal-to-average-of-neighbors",
         "language": "cpp",
         "category": [
+            "multiple error",
             "multiple error"
         ],
         "subtype": [
-            "double"
+            "double",
+            "triple"
         ],
         "question": "You are given a 0-indexed array nums of distinct integers. You want to rearrange the elements in the array such that every element in the rearranged array is not equal to the average of its neighbors.\nMore formally, the rearranged array should have the property such that for every i in the range 1 <= i < nums.length - 1, (nums[i-1] + nums[i+1]) / 2 is not equal to nums[i].\nReturn any rearrangement of nums that meets the requirements.",
         "examples": [
@@ -25572,7 +25352,8 @@
         "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\n\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\n\\n# Complexity\\n- Time complexity:\\nO(n)\\n\\n- Space complexity:\\nO(1)\\n\\n# Code\\n```\\nclass Solution {\\npublic:\\n    vector<int> rearrangeArray(vector<int>& nums) {\\n        int size=nums.size();\\n        for(int i=1;i<size-1;i++){\\n            if((nums[i-1]<nums[i] && nums[i]<nums[i+1])||(nums[i-1]>nums[i] && nums[i]>nums[i+1]))   //If the array is strictly increasing or decreasing then swap the vlaue at current index  with value at index+1\\n                swap(nums[i],nums[i+1]);\\n        }\\n        return nums;\\n    }\\n};\\n```",
         "buggy_code": "class Solution {\npublic:\n    vector<int> rearrangeArray(vector<int>& nums) {\n        int size=nums.size();\n        for(int i=1;i<size-1;i++){\n            if((nums[i-1]<nums[i] && nums[i]<nums[i+1])\\(nums[i-1]>nums[i] && nums[i]>nums[i+1]))\n                swap(nums[i],nums[i+2]);\n        }\n        return nums;\n    }\n};",
         "bug_explanation": [
-            "a mixture of wrong comment mark, undefined objects"
+            "a mixture of wrong comment mark, undefined objects",
+            "a mixture of wrong comment mark, undefined methods, undefined objects"
         ],
         "reverse_label_details": {
             "added": [],
@@ -25654,62 +25435,6 @@
         ],
         "compilable": false,
         "compile_message": "./cpp_work_dir\\307.cpp:47:56: error: stray '\\' in program\n   47 |             if((nums[i-1]<nums[i] && nums[i]<nums[i+1])\\(nums[i-1]>nums[i] && nums[i]>nums[i+1]))\n      |                                                        ^\n./cpp_work_dir\\307.cpp: In member function 'std::vector<int> Solution::rearrangeArray(std::vector<int>&)':\n./cpp_work_dir\\307.cpp:47:57: error: expression cannot be used as a function\n   47 |             if((nums[i-1]<nums[i] && nums[i]<nums[i+1])\\(nums[i-1]>nums[i] && nums[i]>nums[i+1]))\n      |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n"
-    },
-    {
-        "instance_id": 461,
-        "slug_id": 110,
-        "solution_id": 1,
-        "buggy_code_id": 5,
-        "slug": "array-with-elements-not-equal-to-average-of-neighbors",
-        "language": "cpp",
-        "category": [
-            "multiple error"
-        ],
-        "subtype": [
-            "triple"
-        ],
-        "question": "You are given a 0-indexed array nums of distinct integers. You want to rearrange the elements in the array such that every element in the rearranged array is not equal to the average of its neighbors.\nMore formally, the rearranged array should have the property such that for every i in the range 1 <= i < nums.length - 1, (nums[i-1] + nums[i+1]) / 2 is not equal to nums[i].\nReturn any rearrangement of nums that meets the requirements.",
-        "examples": [
-            "Input: nums = [1,2,3,4,5]\nOutput: [1,2,4,5,3]\nExplanation:\nWhen i=1, nums[i] = 2, and the average of its neighbors is (1+4) / 2 = 2.5.\nWhen i=2, nums[i] = 4, and the average of its neighbors is (2+5) / 2 = 3.5.\nWhen i=3, nums[i] = 5, and the average of its neighbors is (4+3) / 2 = 3.5.",
-            "Input: nums = [6,2,0,9,7]\nOutput: [9,7,6,2,0]\nExplanation:\nWhen i=1, nums[i] = 7, and the average of its neighbors is (9+6) / 2 = 7.5.\nWhen i=2, nums[i] = 6, and the average of its neighbors is (7+2) / 2 = 4.5.\nWhen i=3, nums[i] = 2, and the average of its neighbors is (6+0) / 2 = 3."
-        ],
-        "constraints": "3 <= nums.length <= 105\n0 <= nums[i] <= 105",
-        "release_time": 1664849911,
-        "level": "medium",
-        "correct_code": "class Solution {\npublic:\n    vector<int> rearrangeArray(vector<int>& nums) {\n        int size=nums.size();\n        for(int i=1;i<size-1;i++){\n            if((nums[i-1]<nums[i] && nums[i]<nums[i+1])||(nums[i-1]>nums[i] && nums[i]>nums[i+1]))\n                swap(nums[i],nums[i+1]);\n        }\n        return nums;\n    }\n};",
-        "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\n\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\n\\n# Complexity\\n- Time complexity:\\nO(n)\\n\\n- Space complexity:\\nO(1)\\n\\n# Code\\n```\\nclass Solution {\\npublic:\\n    vector<int> rearrangeArray(vector<int>& nums) {\\n        int size=nums.size();\\n        for(int i=1;i<size-1;i++){\\n            if((nums[i-1]<nums[i] && nums[i]<nums[i+1])||(nums[i-1]>nums[i] && nums[i]>nums[i+1]))   //If the array is strictly increasing or decreasing then swap the vlaue at current index  with value at index+1\\n                swap(nums[i],nums[i+1]);\\n        }\\n        return nums;\\n    }\\n};\\n```",
-        "buggy_code": "class Solution {\npublic:\n    vector<int> rearrangeArray(vector<int>& nums) {\n        int size=nums.size();\n        for(int i=1;i<size-1;i++){\n            if((nums[i-1]<nums[i] && nums[i]<nums[i+1])\\(nums[i-1]>nums[i] && nums[i]>nums[i+1]))\n                swap(nums[i],nums[i+2]);\n        }\n        return nums;\n    }\n};",
-        "bug_explanation": [
-            "a mixture of wrong comment mark, undefined methods, undefined objects"
-        ],
-        "reverse_label_details": {
-            "added": [],
-            "removed": [],
-            "modified": [
-                6,
-                7
-            ],
-            "deleted_marker": []
-        },
-        "reverse_labels": [
-            6,
-            7
-        ],
-        "label_details": {
-            "added": [],
-            "modified": [
-                6,
-                7
-            ],
-            "removed": [],
-            "deleted_marker": []
-        },
-        "labels": [
-            6,
-            7
-        ],
-        "compilable": false,
-        "compile_message": "./cpp_work_dir\\461.cpp:47:56: error: stray '\\' in program\n   47 |             if((nums[i-1]<nums[i] && nums[i]<nums[i+1])\\(nums[i-1]>nums[i] && nums[i]>nums[i+1]))\n      |                                                        ^\n./cpp_work_dir\\461.cpp: In member function 'std::vector<int> Solution::rearrangeArray(std::vector<int>&)':\n./cpp_work_dir\\461.cpp:47:57: error: expression cannot be used as a function\n   47 |             if((nums[i-1]<nums[i] && nums[i]<nums[i+1])\\(nums[i-1]>nums[i] && nums[i]>nums[i+1]))\n      |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n"
     },
     {
         "instance_id": 463,
@@ -41603,6 +41328,7 @@
             "deleted_marker": []
         },
         "labels": [
+            4,
             5
         ],
         "compilable": false,
@@ -47505,10 +47231,14 @@
         "slug": "same-tree",
         "language": "java",
         "category": [
+            "multiple error",
+            "multiple error",
             "multiple error"
         ],
         "subtype": [
-            "triple"
+            "triple",
+            "double",
+            "quadruple"
         ],
         "question": "Given the roots of two binary trees p and q, write a function to check if they are the same or not.\nTwo binary trees are considered the same if they are structurally identical, and the nodes have the same value.",
         "examples": [
@@ -47523,7 +47253,9 @@
         "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\n\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\n\\n# Complexity\\n- Time complexity:\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- Space complexity:\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\n/**\\n * Definition for a binary tree node.\\n * public class TreeNode {\\n *     int val;\\n *     TreeNode left;\\n *     TreeNode right;\\n *     TreeNode() {}\\n *     TreeNode(int val) { this.val = val; }\\n *     TreeNode(int val, TreeNode left, TreeNode right) {\\n *         this.val = val;\\n *         this.left = left;\\n *         this.right = right;\\n *     }\\n * }\\n */\\nclass Solution {\\n   \\n    public boolean isSameTree(TreeNode p, TreeNode q) {\\n     if (p == null && q == null) {\\n            return true;\\n        }\\n        \\n        if (p == null || q == null) {\\n            return false;\\n        }\\n        \\n        if (p.val != q.val) {\\n            return false;\\n        }\\n        \\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\\n\\n        \\n    }\\n}\\n```",
         "buggy_code": "class Solution {\n    public boolean isSameTree(TreeNode p, TreeNode q) {\n     if (p = null && q == null) {\n            return true;\n        }\n        if (p == null || q == null) {\n            return false;\n        }\n        if (p.val != q.val) {\n            return false;\n        }\n        return isSameTree(p.left, q.left) && isSameTree(p.right,=q.right);\n    }\n}\n=",
         "bug_explanation": [
-            "a mixture of == and = confusion, wrong comment mark, undefined keywords from other languages"
+            "a mixture of == and = confusion, wrong comment mark, undefined keywords from other languages",
+            "a mixture of == and = confusion, undefined keywords from other languages",
+            "a mixture of == and = confusion, parentheses mismatch, wrong comment mark, undefined keywords from other languages"
         ],
         "reverse_label_details": {
             "added": [],
@@ -47570,10 +47302,16 @@
         "slug": "same-tree",
         "language": "java",
         "category": [
+            "multiple error",
+            "multiple error",
+            "multiple error",
             "multiple error"
         ],
         "subtype": [
-            "triple"
+            "triple",
+            "triple",
+            "double",
+            "quadruple"
         ],
         "question": "Given the roots of two binary trees p and q, write a function to check if they are the same or not.\nTwo binary trees are considered the same if they are structurally identical, and the nodes have the same value.",
         "examples": [
@@ -47588,7 +47326,10 @@
         "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\n\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\n\\n# Complexity\\n- Time complexity:\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- Space complexity:\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\n/**\\n * Definition for a binary tree node.\\n * public class TreeNode {\\n *     int val;\\n *     TreeNode left;\\n *     TreeNode right;\\n *     TreeNode() {}\\n *     TreeNode(int val) { this.val = val; }\\n *     TreeNode(int val, TreeNode left, TreeNode right) {\\n *         this.val = val;\\n *         this.left = left;\\n *         this.right = right;\\n *     }\\n * }\\n */\\nclass Solution {\\n   \\n    public boolean isSameTree(TreeNode p, TreeNode q) {\\n     if (p == null && q == null) {\\n            return true;\\n        }\\n        \\n        if (p == null || q == null) {\\n            return false;\\n        }\\n        \\n        if (p.val != q.val) {\\n            return false;\\n        }\\n        \\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\\n\\n        \\n    }\\n}\\n```",
         "buggy_code": "class Solution {\n    public boolean isSameTree(TreeNode p, TreeNode q) {\n     if (p == null && q == null) {\n            return true;\n        }\n        if (p == null || q == null) {\n            return false;\n        }\n        if (p.val == q.val) {\n            return false;\n        }\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\n    }\n}\ncheckubcheckub",
         "bug_explanation": [
-            "a mixture of parentheses mismatch, conditional statement error, undefined methods"
+            "a mixture of parentheses mismatch, conditional statement error, undefined methods",
+            "a mixture of conditional statement error, wrong comment mark, undefined methods",
+            "a mixture of conditional statement error, undefined methods",
+            "a mixture of parentheses mismatch, conditional statement error, wrong comment mark, undefined methods"
         ],
         "reverse_label_details": {
             "added": [],
@@ -47681,67 +47422,6 @@
         "compile_message": ".\\java_work_dir\\_1604\\MainDriver.java:53: \u9519\u8bef: \u975e\u6cd5\u7684\u8868\u8fbe\u5f0f\u5f00\u59cb\n        if (p.val !== q.val) {\n                    ^\n.\\java_work_dir\\_1604\\MainDriver.java:56: \u9519\u8bef: \u9700\u8981<\u6807\u8bc6\u7b26>\n        return checkSubTree(p.left, q.) && checkSubTree(p.right, q.right);\n                                      ^\n2 \u4e2a\u9519\u8bef\n"
     },
     {
-        "instance_id": 1618,
-        "slug_id": 285,
-        "solution_id": 1,
-        "buggy_code_id": 4,
-        "slug": "same-tree",
-        "language": "java",
-        "category": [
-            "multiple error"
-        ],
-        "subtype": [
-            "triple"
-        ],
-        "question": "Given the roots of two binary trees p and q, write a function to check if they are the same or not.\nTwo binary trees are considered the same if they are structurally identical, and the nodes have the same value.",
-        "examples": [
-            "Input: p = [1,2,3], q = [1,2,3]\nOutput: true",
-            "Input: p = [1,2], q = [1,null,2]\nOutput: false",
-            "Input: p = [1,2,1], q = [1,1,2]\nOutput: false"
-        ],
-        "constraints": "The number of nodes in both trees is in the range [0, 100].\n-104 <= Node.val <= 104",
-        "release_time": 1691573493,
-        "level": "easy",
-        "correct_code": "class Solution {\n    public boolean isSameTree(TreeNode p, TreeNode q) {\n     if (p == null && q == null) {\n            return true;\n        }\n        if (p == null || q == null) {\n            return false;\n        }\n        if (p.val != q.val) {\n            return false;\n        }\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\n    }\n}",
-        "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\n\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\n\\n# Complexity\\n- Time complexity:\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- Space complexity:\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\n/**\\n * Definition for a binary tree node.\\n * public class TreeNode {\\n *     int val;\\n *     TreeNode left;\\n *     TreeNode right;\\n *     TreeNode() {}\\n *     TreeNode(int val) { this.val = val; }\\n *     TreeNode(int val, TreeNode left, TreeNode right) {\\n *         this.val = val;\\n *         this.left = left;\\n *         this.right = right;\\n *     }\\n * }\\n */\\nclass Solution {\\n   \\n    public boolean isSameTree(TreeNode p, TreeNode q) {\\n     if (p == null && q == null) {\\n            return true;\\n        }\\n        \\n        if (p == null || q == null) {\\n            return false;\\n        }\\n        \\n        if (p.val != q.val) {\\n            return false;\\n        }\\n        \\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\\n\\n        \\n    }\\n}\\n```",
-        "buggy_code": "class Solution {\n    public boolean isSameTree(TreeNode p, TreeNode q) {\n     if (p == null && q == null) {\n            return true;\n        }\n        if (p == null || q == null) {\n            return false;\n        }\n        if (p.val == q.val) {\n            return false;\n        }\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\n    }\n}\ncheckubcheckub",
-        "bug_explanation": [
-            "a mixture of conditional statement error, wrong comment mark, undefined methods"
-        ],
-        "reverse_label_details": {
-            "added": [],
-            "removed": [
-                15
-            ],
-            "modified": [
-                9
-            ],
-            "deleted_marker": [
-                14
-            ]
-        },
-        "reverse_labels": [
-            9,
-            14
-        ],
-        "label_details": {
-            "added": [
-                15
-            ],
-            "modified": [
-                9
-            ],
-            "removed": [],
-            "deleted_marker": []
-        },
-        "labels": [
-            9,
-            15
-        ],
-        "compilable": false,
-        "compile_message": ".\\java_work_dir\\_1618\\MainDriver.java:59: \u9519\u8bef: \u9700\u8981<\u6807\u8bc6\u7b26>\ncheckubcheckub\n              ^\n1 \u4e2a\u9519\u8bef\n"
-    },
-    {
         "instance_id": 1660,
         "slug_id": 285,
         "solution_id": 1,
@@ -47810,10 +47490,14 @@
         "slug": "same-tree",
         "language": "java",
         "category": [
+            "multiple error",
+            "multiple error",
             "multiple error"
         ],
         "subtype": [
-            "triple"
+            "triple",
+            "double",
+            "quadruple"
         ],
         "question": "Given the roots of two binary trees p and q, write a function to check if they are the same or not.\nTwo binary trees are considered the same if they are structurally identical, and the nodes have the same value.",
         "examples": [
@@ -47828,7 +47512,9 @@
         "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\n\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\n\\n# Complexity\\n- Time complexity:\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- Space complexity:\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\n/**\\n * Definition for a binary tree node.\\n * public class TreeNode {\\n *     int val;\\n *     TreeNode left;\\n *     TreeNode right;\\n *     TreeNode() {}\\n *     TreeNode(int val) { this.val = val; }\\n *     TreeNode(int val, TreeNode left, TreeNode right) {\\n *         this.val = val;\\n *         this.left = left;\\n *         this.right = right;\\n *     }\\n * }\\n */\\nclass Solution {\\n   \\n    public boolean isSameTree(TreeNode p, TreeNode q) {\\n     if (p == null && q == null) {\\n            return true;\\n        }\\n        \\n        if (p == null || q == null) {\\n            return false;\\n        }\\n        \\n        if (p.val != q.val) {\\n            return false;\\n        }\\n        \\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\\n\\n        \\n    }\\n}\\n```",
         "buggy_code": "class Solution {\n    public boolean isSameTree(TreeNode p, TreeNode q) {\n     if (p == null && q == null) {\n            return true;\n        }\n        if (p == null || q == null) {\n            return false;\n        }\n        if (p.val == q.val) {\n            return false;\n        }\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\n    }\n}\n=",
         "bug_explanation": [
-            "a mixture of parentheses mismatch, conditional statement error, undefined keywords from other languages"
+            "a mixture of parentheses mismatch, conditional statement error, undefined keywords from other languages",
+            "a mixture of conditional statement error, undefined keywords from other languages",
+            "a mixture of parentheses mismatch, conditional statement error, wrong comment mark, undefined keywords from other languages"
         ],
         "reverse_label_details": {
             "added": [],
@@ -47862,132 +47548,6 @@
         ],
         "compilable": false,
         "compile_message": ".\\java_work_dir\\_1702\\MainDriver.java:59: \u9519\u8bef: \u975e\u6cd5\u7684\u7c7b\u578b\u5f00\u59cb\n=\n^\n.\\java_work_dir\\_1702\\MainDriver.java:62: \u9519\u8bef: \u975e\u6cd5\u7684\u8868\u8fbe\u5f0f\u5f00\u59cb\n    public static void main(String[] args) {\n    ^\n2 \u4e2a\u9519\u8bef\n"
-    },
-    {
-        "instance_id": 1872,
-        "slug_id": 285,
-        "solution_id": 1,
-        "buggy_code_id": 7,
-        "slug": "same-tree",
-        "language": "java",
-        "category": [
-            "multiple error"
-        ],
-        "subtype": [
-            "double"
-        ],
-        "question": "Given the roots of two binary trees p and q, write a function to check if they are the same or not.\nTwo binary trees are considered the same if they are structurally identical, and the nodes have the same value.",
-        "examples": [
-            "Input: p = [1,2,3], q = [1,2,3]\nOutput: true",
-            "Input: p = [1,2], q = [1,null,2]\nOutput: false",
-            "Input: p = [1,2,1], q = [1,1,2]\nOutput: false"
-        ],
-        "constraints": "The number of nodes in both trees is in the range [0, 100].\n-104 <= Node.val <= 104",
-        "release_time": 1691573493,
-        "level": "easy",
-        "correct_code": "class Solution {\n    public boolean isSameTree(TreeNode p, TreeNode q) {\n     if (p == null && q == null) {\n            return true;\n        }\n        if (p == null || q == null) {\n            return false;\n        }\n        if (p.val != q.val) {\n            return false;\n        }\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\n    }\n}",
-        "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\n\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\n\\n# Complexity\\n- Time complexity:\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- Space complexity:\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\n/**\\n * Definition for a binary tree node.\\n * public class TreeNode {\\n *     int val;\\n *     TreeNode left;\\n *     TreeNode right;\\n *     TreeNode() {}\\n *     TreeNode(int val) { this.val = val; }\\n *     TreeNode(int val, TreeNode left, TreeNode right) {\\n *         this.val = val;\\n *         this.left = left;\\n *         this.right = right;\\n *     }\\n * }\\n */\\nclass Solution {\\n   \\n    public boolean isSameTree(TreeNode p, TreeNode q) {\\n     if (p == null && q == null) {\\n            return true;\\n        }\\n        \\n        if (p == null || q == null) {\\n            return false;\\n        }\\n        \\n        if (p.val != q.val) {\\n            return false;\\n        }\\n        \\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\\n\\n        \\n    }\\n}\\n```",
-        "buggy_code": "class Solution {\n    public boolean isSameTree(TreeNode p, TreeNode q) {\n     if (p == null && q == null) {\n            return true;\n        }\n        if (p == null || q == null) {\n            return false;\n        }\n        if (p.val == q.val) {\n            return false;\n        }\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\n    }\n}\ncheckubcheckub",
-        "bug_explanation": [
-            "a mixture of conditional statement error, undefined methods"
-        ],
-        "reverse_label_details": {
-            "added": [],
-            "removed": [
-                15
-            ],
-            "modified": [
-                9
-            ],
-            "deleted_marker": [
-                14
-            ]
-        },
-        "reverse_labels": [
-            9,
-            14
-        ],
-        "label_details": {
-            "added": [
-                15
-            ],
-            "modified": [
-                9
-            ],
-            "removed": [],
-            "deleted_marker": []
-        },
-        "labels": [
-            9,
-            15
-        ],
-        "compilable": false,
-        "compile_message": ".\\java_work_dir\\_1872\\MainDriver.java:59: \u9519\u8bef: \u9700\u8981<\u6807\u8bc6\u7b26>\ncheckubcheckub\n              ^\n1 \u4e2a\u9519\u8bef\n"
-    },
-    {
-        "instance_id": 1899,
-        "slug_id": 285,
-        "solution_id": 1,
-        "buggy_code_id": 8,
-        "slug": "same-tree",
-        "language": "java",
-        "category": [
-            "multiple error"
-        ],
-        "subtype": [
-            "double"
-        ],
-        "question": "Given the roots of two binary trees p and q, write a function to check if they are the same or not.\nTwo binary trees are considered the same if they are structurally identical, and the nodes have the same value.",
-        "examples": [
-            "Input: p = [1,2,3], q = [1,2,3]\nOutput: true",
-            "Input: p = [1,2], q = [1,null,2]\nOutput: false",
-            "Input: p = [1,2,1], q = [1,1,2]\nOutput: false"
-        ],
-        "constraints": "The number of nodes in both trees is in the range [0, 100].\n-104 <= Node.val <= 104",
-        "release_time": 1691573493,
-        "level": "easy",
-        "correct_code": "class Solution {\n    public boolean isSameTree(TreeNode p, TreeNode q) {\n     if (p == null && q == null) {\n            return true;\n        }\n        if (p == null || q == null) {\n            return false;\n        }\n        if (p.val != q.val) {\n            return false;\n        }\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\n    }\n}",
-        "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\n\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\n\\n# Complexity\\n- Time complexity:\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- Space complexity:\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\n/**\\n * Definition for a binary tree node.\\n * public class TreeNode {\\n *     int val;\\n *     TreeNode left;\\n *     TreeNode right;\\n *     TreeNode() {}\\n *     TreeNode(int val) { this.val = val; }\\n *     TreeNode(int val, TreeNode left, TreeNode right) {\\n *         this.val = val;\\n *         this.left = left;\\n *         this.right = right;\\n *     }\\n * }\\n */\\nclass Solution {\\n   \\n    public boolean isSameTree(TreeNode p, TreeNode q) {\\n     if (p == null && q == null) {\\n            return true;\\n        }\\n        \\n        if (p == null || q == null) {\\n            return false;\\n        }\\n        \\n        if (p.val != q.val) {\\n            return false;\\n        }\\n        \\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\\n\\n        \\n    }\\n}\\n```",
-        "buggy_code": "class Solution {\n    public boolean isSameTree(TreeNode p, TreeNode q) {\n     if (p = null && q == null) {\n            return true;\n        }\n        if (p == null || q == null) {\n            return false;\n        }\n        if (p.val != q.val) {\n            return false;\n        }\n        return isSameTree(p.left, q.left) && isSameTree(p.right,=q.right);\n    }\n}\n=",
-        "bug_explanation": [
-            "a mixture of == and = confusion, undefined keywords from other languages"
-        ],
-        "reverse_label_details": {
-            "added": [],
-            "removed": [
-                15
-            ],
-            "modified": [
-                3,
-                12
-            ],
-            "deleted_marker": [
-                14
-            ]
-        },
-        "reverse_labels": [
-            3,
-            12,
-            14
-        ],
-        "label_details": {
-            "added": [
-                15
-            ],
-            "modified": [
-                3,
-                12
-            ],
-            "removed": [],
-            "deleted_marker": []
-        },
-        "labels": [
-            3,
-            12,
-            15
-        ],
-        "compilable": false,
-        "compile_message": ".\\java_work_dir\\_1899\\MainDriver.java:56: \u9519\u8bef: \u975e\u6cd5\u7684\u8868\u8fbe\u5f0f\u5f00\u59cb\n        return isSameTree(p.left, q.left) && isSameTree(p.right,=q.right);\n                                                                ^\n.\\java_work_dir\\_1899\\MainDriver.java:59: \u9519\u8bef: \u975e\u6cd5\u7684\u7c7b\u578b\u5f00\u59cb\n=\n^\n.\\java_work_dir\\_1899\\MainDriver.java:62: \u9519\u8bef: \u975e\u6cd5\u7684\u8868\u8fbe\u5f0f\u5f00\u59cb\n    public static void main(String[] args) {\n    ^\n3 \u4e2a\u9519\u8bef\n"
     },
     {
         "instance_id": 1941,
@@ -48048,67 +47608,6 @@
         ],
         "compilable": false,
         "compile_message": ".\\java_work_dir\\_1941\\MainDriver.java:56: \u9519\u8bef: \u975e\u6cd5\u7684\u8868\u8fbe\u5f0f\u5f00\u59cb\n        return isSameTree(p.left, q.left) && isSameTree(p.right,=q.right);\n                                                                ^\n1 \u4e2a\u9519\u8bef\n"
-    },
-    {
-        "instance_id": 1989,
-        "slug_id": 285,
-        "solution_id": 1,
-        "buggy_code_id": 10,
-        "slug": "same-tree",
-        "language": "java",
-        "category": [
-            "multiple error"
-        ],
-        "subtype": [
-            "double"
-        ],
-        "question": "Given the roots of two binary trees p and q, write a function to check if they are the same or not.\nTwo binary trees are considered the same if they are structurally identical, and the nodes have the same value.",
-        "examples": [
-            "Input: p = [1,2,3], q = [1,2,3]\nOutput: true",
-            "Input: p = [1,2], q = [1,null,2]\nOutput: false",
-            "Input: p = [1,2,1], q = [1,1,2]\nOutput: false"
-        ],
-        "constraints": "The number of nodes in both trees is in the range [0, 100].\n-104 <= Node.val <= 104",
-        "release_time": 1691573493,
-        "level": "easy",
-        "correct_code": "class Solution {\n    public boolean isSameTree(TreeNode p, TreeNode q) {\n     if (p == null && q == null) {\n            return true;\n        }\n        if (p == null || q == null) {\n            return false;\n        }\n        if (p.val != q.val) {\n            return false;\n        }\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\n    }\n}",
-        "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\n\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\n\\n# Complexity\\n- Time complexity:\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- Space complexity:\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\n/**\\n * Definition for a binary tree node.\\n * public class TreeNode {\\n *     int val;\\n *     TreeNode left;\\n *     TreeNode right;\\n *     TreeNode() {}\\n *     TreeNode(int val) { this.val = val; }\\n *     TreeNode(int val, TreeNode left, TreeNode right) {\\n *         this.val = val;\\n *         this.left = left;\\n *         this.right = right;\\n *     }\\n * }\\n */\\nclass Solution {\\n   \\n    public boolean isSameTree(TreeNode p, TreeNode q) {\\n     if (p == null && q == null) {\\n            return true;\\n        }\\n        \\n        if (p == null || q == null) {\\n            return false;\\n        }\\n        \\n        if (p.val != q.val) {\\n            return false;\\n        }\\n        \\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\\n\\n        \\n    }\\n}\\n```",
-        "buggy_code": "class Solution {\n    public boolean isSameTree(TreeNode p, TreeNode q) {\n     if (p == null && q == null) {\n            return true;\n        }\n        if (p == null || q == null) {\n            return false;\n        }\n        if (p.val == q.val) {\n            return false;\n        }\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\n    }\n}\n=",
-        "bug_explanation": [
-            "a mixture of conditional statement error, undefined keywords from other languages"
-        ],
-        "reverse_label_details": {
-            "added": [],
-            "removed": [
-                15
-            ],
-            "modified": [
-                9
-            ],
-            "deleted_marker": [
-                14
-            ]
-        },
-        "reverse_labels": [
-            9,
-            14
-        ],
-        "label_details": {
-            "added": [
-                15
-            ],
-            "modified": [
-                9
-            ],
-            "removed": [],
-            "deleted_marker": []
-        },
-        "labels": [
-            9,
-            15
-        ],
-        "compilable": false,
-        "compile_message": ".\\java_work_dir\\_1989\\MainDriver.java:59: \u9519\u8bef: \u975e\u6cd5\u7684\u7c7b\u578b\u5f00\u59cb\n=\n^\n.\\java_work_dir\\_1989\\MainDriver.java:62: \u9519\u8bef: \u975e\u6cd5\u7684\u8868\u8fbe\u5f0f\u5f00\u59cb\n    public static void main(String[] args) {\n    ^\n2 \u4e2a\u9519\u8bef\n"
     },
     {
         "instance_id": 2060,
@@ -48175,9 +47674,11 @@
         "slug": "same-tree",
         "language": "java",
         "category": [
+            "multiple error",
             "multiple error"
         ],
         "subtype": [
+            "quadruple",
             "quadruple"
         ],
         "question": "Given the roots of two binary trees p and q, write a function to check if they are the same or not.\nTwo binary trees are considered the same if they are structurally identical, and the nodes have the same value.",
@@ -48193,70 +47694,7 @@
         "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\n\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\n\\n# Complexity\\n- Time complexity:\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- Space complexity:\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\n/**\\n * Definition for a binary tree node.\\n * public class TreeNode {\\n *     int val;\\n *     TreeNode left;\\n *     TreeNode right;\\n *     TreeNode() {}\\n *     TreeNode(int val) { this.val = val; }\\n *     TreeNode(int val, TreeNode left, TreeNode right) {\\n *         this.val = val;\\n *         this.left = left;\\n *         this.right = right;\\n *     }\\n * }\\n */\\nclass Solution {\\n   \\n    public boolean isSameTree(TreeNode p, TreeNode q) {\\n     if (p == null && q == null) {\\n            return true;\\n        }\\n        \\n        if (p == null || q == null) {\\n            return false;\\n        }\\n        \\n        if (p.val != q.val) {\\n            return false;\\n        }\\n        \\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\\n\\n        \\n    }\\n}\\n```",
         "buggy_code": "class Solution {\n    public boolean isSameTree(TreeNode p, TreeNode q) {\n     if (p == null && q == null) {\n            return true;\n        }\n        if (p == null || q == null) {\n            return false;\n        }\n        if (p.val == q.val) {\n            return false;\n        }\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\n    }\n}\n=\ncheckubcheckub",
         "bug_explanation": [
-            "a mixture of parentheses mismatch, conditional statement error, undefined keywords from other languages, undefined methods"
-        ],
-        "reverse_label_details": {
-            "added": [],
-            "removed": [
-                15,
-                16
-            ],
-            "modified": [
-                9
-            ],
-            "deleted_marker": [
-                14
-            ]
-        },
-        "reverse_labels": [
-            9,
-            14
-        ],
-        "label_details": {
-            "added": [
-                15,
-                16
-            ],
-            "modified": [
-                9
-            ],
-            "removed": [],
-            "deleted_marker": []
-        },
-        "labels": [
-            9,
-            15,
-            16
-        ],
-        "compilable": false,
-        "compile_message": ".\\java_work_dir\\_2188\\MainDriver.java:59: \u9519\u8bef: \u975e\u6cd5\u7684\u7c7b\u578b\u5f00\u59cb\n=\n^\n.\\java_work_dir\\_2188\\MainDriver.java:60: \u9519\u8bef: \u9700\u8981';'\ncheckubcheckub\n              ^\n2 \u4e2a\u9519\u8bef\n"
-    },
-    {
-        "instance_id": 2200,
-        "slug_id": 285,
-        "solution_id": 1,
-        "buggy_code_id": 14,
-        "slug": "same-tree",
-        "language": "java",
-        "category": [
-            "multiple error"
-        ],
-        "subtype": [
-            "quadruple"
-        ],
-        "question": "Given the roots of two binary trees p and q, write a function to check if they are the same or not.\nTwo binary trees are considered the same if they are structurally identical, and the nodes have the same value.",
-        "examples": [
-            "Input: p = [1,2,3], q = [1,2,3]\nOutput: true",
-            "Input: p = [1,2], q = [1,null,2]\nOutput: false",
-            "Input: p = [1,2,1], q = [1,1,2]\nOutput: false"
-        ],
-        "constraints": "The number of nodes in both trees is in the range [0, 100].\n-104 <= Node.val <= 104",
-        "release_time": 1691573493,
-        "level": "easy",
-        "correct_code": "class Solution {\n    public boolean isSameTree(TreeNode p, TreeNode q) {\n     if (p == null && q == null) {\n            return true;\n        }\n        if (p == null || q == null) {\n            return false;\n        }\n        if (p.val != q.val) {\n            return false;\n        }\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\n    }\n}",
-        "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\n\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\n\\n# Complexity\\n- Time complexity:\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- Space complexity:\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\n/**\\n * Definition for a binary tree node.\\n * public class TreeNode {\\n *     int val;\\n *     TreeNode left;\\n *     TreeNode right;\\n *     TreeNode() {}\\n *     TreeNode(int val) { this.val = val; }\\n *     TreeNode(int val, TreeNode left, TreeNode right) {\\n *         this.val = val;\\n *         this.left = left;\\n *         this.right = right;\\n *     }\\n * }\\n */\\nclass Solution {\\n   \\n    public boolean isSameTree(TreeNode p, TreeNode q) {\\n     if (p == null && q == null) {\\n            return true;\\n        }\\n        \\n        if (p == null || q == null) {\\n            return false;\\n        }\\n        \\n        if (p.val != q.val) {\\n            return false;\\n        }\\n        \\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\\n\\n        \\n    }\\n}\\n```",
-        "buggy_code": "class Solution {\n    public boolean isSameTree(TreeNode p, TreeNode q) {\n     if (p == null && q == null) {\n            return true;\n        }\n        if (p == null || q == null) {\n            return false;\n        }\n        if (p.val == q.val) {\n            return false;\n        }\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\n    }\n}\n=\ncheckubcheckub",
-        "bug_explanation": [
+            "a mixture of parentheses mismatch, conditional statement error, undefined keywords from other languages, undefined methods",
             "a mixture of conditional statement error, wrong comment mark, undefined keywords from other languages, undefined methods"
         ],
         "reverse_label_details": {
@@ -48293,68 +47731,7 @@
             16
         ],
         "compilable": false,
-        "compile_message": ".\\java_work_dir\\_2200\\MainDriver.java:59: \u9519\u8bef: \u975e\u6cd5\u7684\u7c7b\u578b\u5f00\u59cb\n=\n^\n.\\java_work_dir\\_2200\\MainDriver.java:60: \u9519\u8bef: \u9700\u8981';'\ncheckubcheckub\n              ^\n2 \u4e2a\u9519\u8bef\n"
-    },
-    {
-        "instance_id": 2210,
-        "slug_id": 285,
-        "solution_id": 1,
-        "buggy_code_id": 15,
-        "slug": "same-tree",
-        "language": "java",
-        "category": [
-            "multiple error"
-        ],
-        "subtype": [
-            "quadruple"
-        ],
-        "question": "Given the roots of two binary trees p and q, write a function to check if they are the same or not.\nTwo binary trees are considered the same if they are structurally identical, and the nodes have the same value.",
-        "examples": [
-            "Input: p = [1,2,3], q = [1,2,3]\nOutput: true",
-            "Input: p = [1,2], q = [1,null,2]\nOutput: false",
-            "Input: p = [1,2,1], q = [1,1,2]\nOutput: false"
-        ],
-        "constraints": "The number of nodes in both trees is in the range [0, 100].\n-104 <= Node.val <= 104",
-        "release_time": 1691573493,
-        "level": "easy",
-        "correct_code": "class Solution {\n    public boolean isSameTree(TreeNode p, TreeNode q) {\n     if (p == null && q == null) {\n            return true;\n        }\n        if (p == null || q == null) {\n            return false;\n        }\n        if (p.val != q.val) {\n            return false;\n        }\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\n    }\n}",
-        "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\n\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\n\\n# Complexity\\n- Time complexity:\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- Space complexity:\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\n/**\\n * Definition for a binary tree node.\\n * public class TreeNode {\\n *     int val;\\n *     TreeNode left;\\n *     TreeNode right;\\n *     TreeNode() {}\\n *     TreeNode(int val) { this.val = val; }\\n *     TreeNode(int val, TreeNode left, TreeNode right) {\\n *         this.val = val;\\n *         this.left = left;\\n *         this.right = right;\\n *     }\\n * }\\n */\\nclass Solution {\\n   \\n    public boolean isSameTree(TreeNode p, TreeNode q) {\\n     if (p == null && q == null) {\\n            return true;\\n        }\\n        \\n        if (p == null || q == null) {\\n            return false;\\n        }\\n        \\n        if (p.val != q.val) {\\n            return false;\\n        }\\n        \\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\\n\\n        \\n    }\\n}\\n```",
-        "buggy_code": "class Solution {\n    public boolean isSameTree(TreeNode p, TreeNode q) {\n     if (p == null && q == null) {\n            return true;\n        }\n        if (p == null || q == null) {\n            return false;\n        }\n        if (p.val == q.val) {\n            return false;\n        }\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\n    }\n}\ncheckubcheckub",
-        "bug_explanation": [
-            "a mixture of parentheses mismatch, conditional statement error, wrong comment mark, undefined methods"
-        ],
-        "reverse_label_details": {
-            "added": [],
-            "removed": [
-                15
-            ],
-            "modified": [
-                9
-            ],
-            "deleted_marker": [
-                14
-            ]
-        },
-        "reverse_labels": [
-            9,
-            14
-        ],
-        "label_details": {
-            "added": [
-                15
-            ],
-            "modified": [
-                9
-            ],
-            "removed": [],
-            "deleted_marker": []
-        },
-        "labels": [
-            9,
-            15
-        ],
-        "compilable": false,
-        "compile_message": ".\\java_work_dir\\_2210\\MainDriver.java:59: \u9519\u8bef: \u9700\u8981<\u6807\u8bc6\u7b26>\ncheckubcheckub\n              ^\n1 \u4e2a\u9519\u8bef\n"
+        "compile_message": ".\\java_work_dir\\_2188\\MainDriver.java:59: \u9519\u8bef: \u975e\u6cd5\u7684\u7c7b\u578b\u5f00\u59cb\n=\n^\n.\\java_work_dir\\_2188\\MainDriver.java:60: \u9519\u8bef: \u9700\u8981';'\ncheckubcheckub\n              ^\n2 \u4e2a\u9519\u8bef\n"
     },
     {
         "instance_id": 2300,
@@ -48422,67 +47799,6 @@
         "compile_message": ".\\java_work_dir\\_2300\\MainDriver.java:56: \u9519\u8bef: \u975e\u6cd5\u7684\u8868\u8fbe\u5f0f\u5f00\u59cb\n        return isSameTree(p.left, q.left) && isSameTree(p.right,=q.right);\n                                                                ^\n.\\java_work_dir\\_2300\\MainDriver.java:59: \u9519\u8bef: \u9700\u8981<\u6807\u8bc6\u7b26>\ncheckubcheckub\n              ^\n2 \u4e2a\u9519\u8bef\n"
     },
     {
-        "instance_id": 2323,
-        "slug_id": 285,
-        "solution_id": 1,
-        "buggy_code_id": 18,
-        "slug": "same-tree",
-        "language": "java",
-        "category": [
-            "multiple error"
-        ],
-        "subtype": [
-            "quadruple"
-        ],
-        "question": "Given the roots of two binary trees p and q, write a function to check if they are the same or not.\nTwo binary trees are considered the same if they are structurally identical, and the nodes have the same value.",
-        "examples": [
-            "Input: p = [1,2,3], q = [1,2,3]\nOutput: true",
-            "Input: p = [1,2], q = [1,null,2]\nOutput: false",
-            "Input: p = [1,2,1], q = [1,1,2]\nOutput: false"
-        ],
-        "constraints": "The number of nodes in both trees is in the range [0, 100].\n-104 <= Node.val <= 104",
-        "release_time": 1691573493,
-        "level": "easy",
-        "correct_code": "class Solution {\n    public boolean isSameTree(TreeNode p, TreeNode q) {\n     if (p == null && q == null) {\n            return true;\n        }\n        if (p == null || q == null) {\n            return false;\n        }\n        if (p.val != q.val) {\n            return false;\n        }\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\n    }\n}",
-        "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\n\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\n\\n# Complexity\\n- Time complexity:\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- Space complexity:\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\n/**\\n * Definition for a binary tree node.\\n * public class TreeNode {\\n *     int val;\\n *     TreeNode left;\\n *     TreeNode right;\\n *     TreeNode() {}\\n *     TreeNode(int val) { this.val = val; }\\n *     TreeNode(int val, TreeNode left, TreeNode right) {\\n *         this.val = val;\\n *         this.left = left;\\n *         this.right = right;\\n *     }\\n * }\\n */\\nclass Solution {\\n   \\n    public boolean isSameTree(TreeNode p, TreeNode q) {\\n     if (p == null && q == null) {\\n            return true;\\n        }\\n        \\n        if (p == null || q == null) {\\n            return false;\\n        }\\n        \\n        if (p.val != q.val) {\\n            return false;\\n        }\\n        \\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\\n\\n        \\n    }\\n}\\n```",
-        "buggy_code": "class Solution {\n    public boolean isSameTree(TreeNode p, TreeNode q) {\n     if (p == null && q == null) {\n            return true;\n        }\n        if (p == null || q == null) {\n            return false;\n        }\n        if (p.val == q.val) {\n            return false;\n        }\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\n    }\n}\n=",
-        "bug_explanation": [
-            "a mixture of parentheses mismatch, conditional statement error, wrong comment mark, undefined keywords from other languages"
-        ],
-        "reverse_label_details": {
-            "added": [],
-            "removed": [
-                15
-            ],
-            "modified": [
-                9
-            ],
-            "deleted_marker": [
-                14
-            ]
-        },
-        "reverse_labels": [
-            9,
-            14
-        ],
-        "label_details": {
-            "added": [
-                15
-            ],
-            "modified": [
-                9
-            ],
-            "removed": [],
-            "deleted_marker": []
-        },
-        "labels": [
-            9,
-            15
-        ],
-        "compilable": false,
-        "compile_message": ".\\java_work_dir\\_2323\\MainDriver.java:59: \u9519\u8bef: \u975e\u6cd5\u7684\u7c7b\u578b\u5f00\u59cb\n=\n^\n.\\java_work_dir\\_2323\\MainDriver.java:62: \u9519\u8bef: \u975e\u6cd5\u7684\u8868\u8fbe\u5f0f\u5f00\u59cb\n    public static void main(String[] args) {\n    ^\n2 \u4e2a\u9519\u8bef\n"
-    },
-    {
         "instance_id": 2333,
         "slug_id": 285,
         "solution_id": 1,
@@ -48542,71 +47858,6 @@
         ],
         "compilable": false,
         "compile_message": ".\\java_work_dir\\_2333\\MainDriver.java:47: \u9519\u8bef: \u9700\u8981')'\n     if (p == null && q == null {\n                               ^\n.\\java_work_dir\\_2333\\MainDriver.java:53: \u9519\u8bef: \u975e\u6cd5\u7684\u8868\u8fbe\u5f0f\u5f00\u59cb\n        if (p.val !== q.val) {\n                    ^\n.\\java_work_dir\\_2333\\MainDriver.java:56: \u9519\u8bef: \u9700\u8981<\u6807\u8bc6\u7b26>\n        return checkSubTree(p.left, q.) && checkSubTree(p.right, q.right);\n                                      ^\n3 \u4e2a\u9519\u8bef\n"
-    },
-    {
-        "instance_id": 2397,
-        "slug_id": 285,
-        "solution_id": 1,
-        "buggy_code_id": 21,
-        "slug": "same-tree",
-        "language": "java",
-        "category": [
-            "multiple error"
-        ],
-        "subtype": [
-            "quadruple"
-        ],
-        "question": "Given the roots of two binary trees p and q, write a function to check if they are the same or not.\nTwo binary trees are considered the same if they are structurally identical, and the nodes have the same value.",
-        "examples": [
-            "Input: p = [1,2,3], q = [1,2,3]\nOutput: true",
-            "Input: p = [1,2], q = [1,null,2]\nOutput: false",
-            "Input: p = [1,2,1], q = [1,1,2]\nOutput: false"
-        ],
-        "constraints": "The number of nodes in both trees is in the range [0, 100].\n-104 <= Node.val <= 104",
-        "release_time": 1691573493,
-        "level": "easy",
-        "correct_code": "class Solution {\n    public boolean isSameTree(TreeNode p, TreeNode q) {\n     if (p == null && q == null) {\n            return true;\n        }\n        if (p == null || q == null) {\n            return false;\n        }\n        if (p.val != q.val) {\n            return false;\n        }\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\n    }\n}",
-        "solution_explanation": "# Intuition\\n<!-- Describe your first thoughts on how to solve this problem. -->\\n\\n# Approach\\n<!-- Describe your approach to solving the problem. -->\\n\\n# Complexity\\n- Time complexity:\\n<!-- Add your time complexity here, e.g. $$O(n)$$ -->\\n\\n- Space complexity:\\n<!-- Add your space complexity here, e.g. $$O(n)$$ -->\\n\\n# Code\\n```\\n/**\\n * Definition for a binary tree node.\\n * public class TreeNode {\\n *     int val;\\n *     TreeNode left;\\n *     TreeNode right;\\n *     TreeNode() {}\\n *     TreeNode(int val) { this.val = val; }\\n *     TreeNode(int val, TreeNode left, TreeNode right) {\\n *         this.val = val;\\n *         this.left = left;\\n *         this.right = right;\\n *     }\\n * }\\n */\\nclass Solution {\\n   \\n    public boolean isSameTree(TreeNode p, TreeNode q) {\\n     if (p == null && q == null) {\\n            return true;\\n        }\\n        \\n        if (p == null || q == null) {\\n            return false;\\n        }\\n        \\n        if (p.val != q.val) {\\n            return false;\\n        }\\n        \\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\\n\\n        \\n    }\\n}\\n```",
-        "buggy_code": "class Solution {\n    public boolean isSameTree(TreeNode p, TreeNode q) {\n     if (p = null && q == null) {\n            return true;\n        }\n        if (p == null || q == null) {\n            return false;\n        }\n        if (p.val != q.val) {\n            return false;\n        }\n        return isSameTree(p.left, q.left) && isSameTree(p.right,=q.right);\n    }\n}\n=",
-        "bug_explanation": [
-            "a mixture of == and = confusion, parentheses mismatch, wrong comment mark, undefined keywords from other languages"
-        ],
-        "reverse_label_details": {
-            "added": [],
-            "removed": [
-                15
-            ],
-            "modified": [
-                3,
-                12
-            ],
-            "deleted_marker": [
-                14
-            ]
-        },
-        "reverse_labels": [
-            3,
-            12,
-            14
-        ],
-        "label_details": {
-            "added": [
-                15
-            ],
-            "modified": [
-                3,
-                12
-            ],
-            "removed": [],
-            "deleted_marker": []
-        },
-        "labels": [
-            3,
-            12,
-            15
-        ],
-        "compilable": false,
-        "compile_message": ".\\java_work_dir\\_2397\\MainDriver.java:56: \u9519\u8bef: \u975e\u6cd5\u7684\u8868\u8fbe\u5f0f\u5f00\u59cb\n        return isSameTree(p.left, q.left) && isSameTree(p.right,=q.right);\n                                                                ^\n.\\java_work_dir\\_2397\\MainDriver.java:59: \u9519\u8bef: \u975e\u6cd5\u7684\u7c7b\u578b\u5f00\u59cb\n=\n^\n.\\java_work_dir\\_2397\\MainDriver.java:62: \u9519\u8bef: \u975e\u6cd5\u7684\u8868\u8fbe\u5f0f\u5f00\u59cb\n    public static void main(String[] args) {\n    ^\n3 \u4e2a\u9519\u8bef\n"
     },
     {
         "instance_id": 2460,

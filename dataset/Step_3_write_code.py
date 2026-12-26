@@ -1,7 +1,7 @@
 import json
 import os
 
-with open("./DebugBench/DebugBench_need_review.json", "r", encoding="utf-8") as file:
+with open("./DebugBench/DebugBench_need_review_step2.json", "r", encoding="utf-8") as file:
     data = json.load(file)
 
 output_path = "./temp/"
